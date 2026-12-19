@@ -635,3 +635,79 @@ footer button:focus-visible,.action-card:focus-visible,.room-hotspot:focus-visib
 @media(prefers-reduced-motion:reduce){
   .event-choice,.action-card,footer button{transition:none!important}
 }
+
+
+/* --- The game world is the interface: location map, in-world event and action dock --- */
+.room-panel{overflow:hidden;padding:14px;background:linear-gradient(180deg,#1b1b31,#141827);border-color:#494663;border-radius:4px;box-shadow:4px 4px 0 #090b18}
+.room-topline{padding:2px 3px 4px}
+.room-topline span:first-child{color:#c6b8d7;font-weight:700}
+.room-scene{position:relative;overflow:hidden;border:3px solid #625a7b!important;border-radius:3px!important;box-shadow:4px 4px 0 #090b18}
+.room-art-picture,.room-art-picture .room-art{image-rendering:pixelated}
+.location-nav{position:absolute;z-index:10;left:2%;right:2%;top:11%;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.location-nav button{min-height:31px;padding:6px 10px;border:2px solid #75698c;border-radius:3px;background:#17172eeF;color:#eee8df;font:700 10px 'Space Mono',monospace;box-shadow:2px 2px 0 #090b18;cursor:pointer}
+.location-nav button[aria-pressed="true"]{border-color:#e6b47a;background:#40304a;color:#ffe0ae}
+.location-nav button:focus-visible{outline:2px solid #f0c48d;outline-offset:2px}
+.room-scene>.event-card{position:absolute;z-index:9;top:23%;right:2%;width:min(36%,360px);max-height:42%;overflow:auto;display:flex;flex-wrap:wrap;align-items:flex-start;gap:7px;margin:0;padding:9px;border:2px solid #8a704f;border-radius:3px;background:#17172eeF;box-shadow:3px 3px 0 #090b18}
+.room-scene>.event-card .event-icon{width:25px;height:25px;border-radius:2px;font-size:13px}
+.room-scene>.event-card>div:nth-child(2){flex:1;min-width:0}
+.room-scene>.event-card .eyebrow{font-size:8px}
+.room-scene>.event-card p{margin:2px 0 0;font-size:10px;line-height:1.35}
+.room-scene>.event-card .event-choices{padding:0;display:grid;grid-template-columns:1fr;gap:5px}
+.room-scene>.event-card .event-choice{min-height:30px;padding:6px 7px;font-size:9px;line-height:1.25}
+.room-scene>.room-caption{max-width:39%;left:2%;bottom:2%;padding:7px 9px}
+.room-scene>.scene-action-label{top:3%;left:2%;right:auto}
+.room-scene.location-work>.door,.room-scene.location-shop>.door,.room-scene.location-street>.door{display:none!important}
+.room-scene.location-work>.room-mess,.room-scene.location-work>.room-trash,.room-scene.location-work>.room-clutter,
+.room-scene.location-shop>.room-mess,.room-scene.location-shop>.room-trash,.room-scene.location-shop>.room-clutter,
+.room-scene.location-street>.room-mess,.room-scene.location-street>.room-trash,.room-scene.location-street>.room-clutter{display:none!important}
+.room-scene.location-work>.character{left:51%;bottom:12%;transform:translateX(-50%) scale(1.05);transform-origin:50% 100%}
+.room-scene.location-shop>.character{left:50%;bottom:12%;transform:translateX(-50%) scale(1.05);transform-origin:50% 100%}
+.room-scene.location-street>.character{left:50%;bottom:12%;transform:translateX(-50%) scale(1.05);transform-origin:50% 100%}
+.room-scene.location-work>.room-caption,.room-scene.location-shop>.room-caption,.room-scene.location-street>.room-caption{max-width:34%}
+.room-scene.location-work>.room-hotspot,.room-scene.location-shop>.room-hotspot,.room-scene.location-street>.room-hotspot{display:none!important}
+.room-panel>.actions-section{margin:12px 0 0;padding:13px;border:2px solid #4d4968;border-radius:3px;background:#17172b;box-shadow:3px 3px 0 #090b18}
+.room-panel>.actions-section .section-heading{margin-bottom:10px}
+.room-panel>.actions-section .section-heading h2{font-size:15px;color:#f1e7d8}
+.room-panel>.actions-section .actions-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.room-panel>.actions-section .action-card{min-height:72px;padding:9px;border:2px solid #4e4b6a;border-radius:3px;background:#22223a;box-shadow:2px 2px 0 #090b18}
+.room-panel>.actions-section .action-card:hover:not(:disabled){transform:translateY(-2px);border-color:#e6b47a;background:#302a46}
+.room-panel>.actions-section .action-icon{font-size:15px;margin-bottom:4px}
+.room-panel>.actions-section .action-name{font-size:11px;line-height:1.2}
+.room-panel>.actions-section .action-card small{font-size:8px;line-height:1.25}
+.room-panel>.bottom-grid{display:none!important;margin-top:12px;grid-template-columns:1fr 1fr;gap:10px}
+.room-panel.journal-open>.bottom-grid{display:grid!important}
+.room-panel>.bottom-grid .panel{border:2px solid #4d4968;border-radius:3px;background:#17172b;box-shadow:3px 3px 0 #090b18}
+.room-panel>.bottom-grid .tasks-panel,.room-panel>.bottom-grid .log-panel{padding:12px}
+#journal-toggle[aria-expanded="true"]{border-color:#e6b47a;background:#40304a;color:#ffe0ae}
+.room-footer{padding:5px 3px 1px}
+.room-footer span{font-size:9px}
+@media(max-width:760px){
+  .room-panel{padding:8px}
+  .room-scene{aspect-ratio:540/760;height:auto;min-height:0}
+  .location-nav{top:10%;left:2%;right:2%;gap:4px}
+  .location-nav button{min-height:28px;padding:5px 7px;font-size:8px}
+  .room-scene>.event-card{top:20%;right:2%;width:57%;max-height:34%;padding:6px;gap:5px}
+  .room-scene>.event-card p{font-size:9px}
+  .room-scene>.event-card .event-choice{font-size:8px;min-height:28px;padding:5px}
+  .room-scene>.room-caption{top:auto;bottom:2%;left:2%;width:40%;max-width:40%;padding:5px 6px}
+  .room-scene>.room-caption b{font-size:9px}
+  .room-scene>.room-caption small{font-size:8px}
+  .room-scene.location-work>.character,.room-scene.location-shop>.character,.room-scene.location-street>.character{left:50%;bottom:10%;transform:translateX(-50%) scale(.9)}
+  .room-panel>.actions-section{padding:9px;margin-top:9px}
+  .room-panel>.actions-section .actions-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .room-panel>.actions-section .action-card{min-height:67px;padding:7px}
+  .room-panel>.actions-section .action-name{font-size:10px}
+  .room-panel>.actions-section .action-card small{font-size:8px}
+  .room-panel>.bottom-grid{grid-template-columns:1fr;gap:8px}
+  .room-panel>.bottom-grid .tasks-panel,.room-panel>.bottom-grid .log-panel{padding:10px}
+  .room-footer{font-size:8px;flex-wrap:wrap}
+}
+@media(max-width:390px){
+  .location-nav{gap:3px}
+  .location-nav button{padding:4px 5px;font-size:7px;min-height:26px}
+  .room-scene>.event-card{width:61%;top:21%}
+  .room-panel>.actions-section .action-card{min-height:64px}
+}
+@media(prefers-reduced-motion:reduce){
+  .location-nav button,.room-panel>.actions-section .action-card{transition:none!important}
+}
