@@ -87,7 +87,7 @@
     if($("location-name"))$("location-name").textContent=meta.label;
     if($("scene-action-label"))$("scene-action-label").textContent=meta.label+" · "+clock();
     if($("home-status"))$("home-status").textContent=meta.status;
-    if($("weather"))$("weather").textContent=meta.weather;
+    if($("weather")&&name!=="home")$("weather").textContent=meta.weather;
     document.querySelectorAll("[data-location]").forEach(button=>{
       const active=button.dataset.location===(locationMeta[name]?name:"home");
       button.setAttribute("aria-pressed",String(active));
