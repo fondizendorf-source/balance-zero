@@ -12,7 +12,7 @@
   <main class="app">
     <header class="topbar">
       <div class="brand"><span class="brand-mark">0%</span><div><strong>БАЛАНС</strong><small>симулятор обычной жизни</small></div></div>
-      <div class="day-chip"><span id="weekday">ПОНЕДЕЛЬНИК</span><b id="day-number">ДЕНЬ 1</b></div>
+      <div class="topbar-tools"><div class="day-chip"><span id="weekday">ПОНЕДЕЛЬНИК</span><b id="day-number">ДЕНЬ 1</b></div><button class="stats-toggle" id="stats-toggle" type="button" aria-controls="resources-panel" aria-expanded="false"><span aria-hidden="true">◷</span><span>Состояние</span></button></div>
     </header>
 
     <section class="room-panel panel">
@@ -45,9 +45,11 @@
       <div class="room-footer"><span><i class="dot"></i> <b id="home-status">ТЫ ДОМА</b></span><span id="weather">ДОЖДЬ ЗА ОКНОМ</span></div>
     </section>
 
-    <section class="resources panel">
-      <div class="section-heading"><div><span class="eyebrow">СОСТОЯНИЕ СИСТЕМЫ</span><h2>Твои ресурсы</h2></div><span class="live-tag">● LIVE</span></div>
-      <div class="resource-grid" id="resource-grid"></div>
+    <section class="resources" id="resources-panel" aria-label="Статистика персонажа" aria-hidden="true">
+      <div class="stats-drawer-content panel">
+        <div class="stats-drawer-heading"><div><span class="eyebrow">СЕЙЧАС</span><h2>Состояние персонажа</h2></div><button class="stats-close" id="stats-close" type="button" aria-label="Закрыть статистику">×</button></div>
+        <div class="resource-grid" id="resource-grid"></div>
+      </div>
     </section>
 
     <section class="event-card panel" id="event-card">
