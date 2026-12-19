@@ -58,7 +58,7 @@ jobs:
       - name: Build standalone release APK with embedded JavaScript
         working-directory: mobile/android
         run: chmod +x gradlew && ./gradlew assembleRelease
-      - name: Upload Android debug APK
+      - name: Upload standalone Android APK
         uses: actions/upload-artifact@v4
         with:
           name: balance-zero-android-apk
@@ -73,7 +73,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: balance-zero-android-debug-apk
+          name: balance-zero-android-apk
           path: artifacts
       - name: Launch APK in Android emulator
         uses: reactivecircus/android-emulator-runner@v2
