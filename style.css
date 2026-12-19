@@ -42,3 +42,27 @@
 .room-scene.scene-morning .room-caption{color:#f0d2a5}
 .room-scene .mug,.room-scene .plant,.room-scene .window,.room-scene .monitor,.room-scene .wall-clock{transition:filter .35s,transform .35s,background .35s,box-shadow .35s}
 @media(prefers-reduced-motion:reduce){.room-scene,.room-scene *{animation:none!important;transition:none!important}}
+
+
+/* --- Атмосфера зависит от эмоционального состояния --- */
+.room-scene{--mood-dim:.12;--mood-warmth:.12;--anxiety-shadow:.12;--anxiety-noise:.02}
+.mood-atmosphere{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:1;
+  background:
+    linear-gradient(115deg,rgba(18,34,52,var(--mood-dim)),rgba(10,14,22,calc(var(--mood-dim) * .8))),
+    linear-gradient(0deg,rgba(3,5,8,var(--anxiety-shadow)),transparent 68%),
+    linear-gradient(125deg,rgba(238,164,92,var(--mood-warmth)),transparent 62%);
+  transition:background .9s ease,opacity .9s ease}
+.mood-atmosphere:after{content:"";position:absolute;inset:0;opacity:var(--anxiety-noise);
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#d8e0e822 4px,transparent 5px 8px);
+  transition:opacity .9s ease}
+.scene-vignette{z-index:2;transition:background .9s ease}
+.room-caption{z-index:4}
+.scene-action-label{z-index:5}
+.scene-transition{z-index:6}
+.room-scene.mood-high .mood-atmosphere{mix-blend-mode:screen}
+.room-scene.mood-low .room-caption{filter:saturate(.65);opacity:.88}
+.room-scene.anxiety-high .scene-vignette{background:radial-gradient(ellipse at 48% 46%,transparent 16%,rgba(3,5,9,.72) 100%)}
+.room-scene.anxiety-critical .scene-vignette{background:radial-gradient(ellipse at 48% 46%,rgba(5,8,13,.08) 0%,rgba(3,4,8,.82) 100%)}
+.room-scene.anxiety-critical .mood-atmosphere:after{animation:anxiety-grain 4s steps(2,end) infinite}
+@keyframes anxiety-grain{0%,100%{transform:translate(0,0);opacity:var(--anxiety-noise)}50%{transform:translate(1px,-1px);opacity:calc(var(--anxiety-noise) * 1.35)}}
+@media(prefers-reduced-motion:reduce){.mood-atmosphere,.mood-atmosphere:after{animation:none!important;transition:none!important}}
