@@ -24,7 +24,7 @@
   function clock(){return String(state.hour).padStart(2,"0")+":"+String(state.minute).padStart(2,"0");}
   function showToast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove("show"),2200);}
   function setEvent(message){$("event-text").textContent=message;$("event-card").classList.add("event-flash");setTimeout(()=>$("event-card").classList.remove("event-flash"),500);}
-  function setScene(name,label){const scene=$("room-scene");if(!scene)return;scene.className="room-scene scene-"+name+" scene-changing";$("scene-action-label").textContent=label;setTimeout(()=>scene.classList.remove("scene-changing"),650);}
+  function setScene(name,label){const scene=$("room-scene");if(!scene)return;scene.classList.remove(...Array.from(scene.classList).filter(c=>c.startsWith("scene-")||c==="scene-changing"));scene.classList.add("scene-"+name,"scene-changing");const character=$("character");if(character){character.className="character anim-"+name;}$("scene-action-label").textContent=label;setTimeout(()=>scene.classList.remove("scene-changing"),650);}
   function applyAtmosphere(){
     const scene=$("room-scene");
     if(!scene)return;
@@ -45,6 +45,13 @@
     scene.classList.toggle("weather-clear",mood>72 && anxiety<40);
     scene.classList.toggle("lamp-flicker",anxiety>82);
     scene.classList.toggle("sunlight",mood>72 && anxiety<40);
+    scene.classList.toggle("clutter-high",state.order<30);
+    scene.classList.toggle("clutter-mid",state.order>=30 && state.order<65);
+    scene.classList.toggle("clutter-low",state.order>=65);
+    scene.classList.remove("time-dawn","time-day","time-evening","time-night");
+    const period=state.hour<7?"night":state.hour<11?"dawn":state.hour<18?"day":state.hour<22?"evening":"night";
+    scene.classList.add("time-"+period);
+    if($("character") && !$("character").className.includes("anim-")) $("character").className="character anim-idle";
   }
   function renderResources(){
     $("resource-grid").innerHTML=resourceMeta.map(r=>{
@@ -93,6 +100,7 @@
   $("start-button").addEventListener("click",()=>{$("intro-modal").style.display="none";state.started=true;save();});
   $("reset-button").addEventListener("click",()=>{if(confirm("Начать игру заново? Текущий прогресс будет удалён.")){state=initial();addLog("Новая история начинается.");save();render();$("intro-modal").style.display="grid";}});
   if(!state.started)$("intro-modal").style.display="grid";else $("intro-modal").style.display="none";
+  if($("character"))$("character").className="character anim-idle";
   if(!state.log.length)addLog("Будильник прозвенел. Пора вставать.");
   save();render();
 })();
