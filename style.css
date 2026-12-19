@@ -722,3 +722,37 @@ footer button:focus-visible,.action-card:focus-visible,.room-hotspot:focus-visib
 .room-panel>footer span:first-child{color:#c1b2d2}
 .room-panel>footer button{border:1px solid #625a7b;border-radius:3px;padding:6px 9px;background:#17172b;color:#d7cde0;text-decoration:none;font-size:9px}
 .room-panel>footer button:hover{border-color:#e6b47a;color:#ffe0ae}
+
+/* --- One persistent room: actions belong to objects, not location tabs --- */
+.location-nav,.room-panel>.actions-section{display:none!important}
+.room-topline{gap:10px}
+#journal-toggle{min-height:30px;padding:5px 9px;border:2px solid #625a7b;border-radius:2px;background:#17172b;color:#d7cde0;font:700 9px 'Space Mono',monospace;cursor:pointer}
+#journal-toggle[aria-expanded="true"]{border-color:#e6b47a;color:#ffe0ae}
+.room-scene.scene-work,.room-scene.scene-shop{background:#25243d!important}
+.room-scene.scene-work .room-art,.room-scene.scene-shop .room-art{filter:none}
+.room-object{position:absolute;z-index:8;min-height:32px;padding:6px 9px;border:2px solid #82709a;border-radius:2px;background:#17172eef;color:#f4eadb;box-shadow:3px 3px 0 #090b18;font:700 9px 'Space Mono',monospace;text-transform:uppercase;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+.room-object span{color:#f0bd7d;margin-right:4px}
+.room-object:hover,.room-object[aria-expanded="true"]{border-color:#f0bd7d;background:#302a46;transform:translateY(-2px)}
+.room-object:focus-visible,#journal-toggle:focus-visible{outline:2px solid #f0c48d;outline-offset:3px}
+.object-kitchen{right:7%;bottom:35%}.object-bed{left:7%;bottom:24%}.object-desk{right:25%;bottom:48%}.object-door{right:2%;bottom:10%}.object-floor{left:39%;bottom:8%}
+.object-menu{display:none;position:absolute;z-index:12;right:2%;bottom:14%;width:min(390px,48%);padding:10px;border:2px solid #8a704f;background:#17172ef5;box-shadow:4px 4px 0 #090b18}
+.object-menu[data-active-object]{display:block}
+.object-menu-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#f0c48d;font:700 10px 'Space Mono',monospace}
+.object-menu-heading button{width:26px;height:26px;border:1px solid #766887;background:#28243b;color:#f2e7d8;font-size:18px;line-height:1;cursor:pointer}
+.object-menu-actions{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.object-menu[data-active-object="floor"] .object-menu-actions[data-object-menu="floor"],.object-menu[data-active-object="bed"] .object-menu-actions[data-object-menu="bed"],.object-menu[data-active-object="desk"] .object-menu-actions[data-object-menu="desk"],.object-menu[data-active-object="door"] .object-menu-actions[data-object-menu="door"],.object-menu[data-active-object="kitchen"] .object-menu-actions[data-object-menu="kitchen"]{display:grid}
+.object-menu-actions button{min-width:0;min-height:48px;padding:8px;border:2px solid #625a7b;border-radius:2px;background:#24233b;color:#f2eadc;text-align:left;font:700 10px Manrope;cursor:pointer}
+.object-menu-actions button:hover:not(:disabled){border-color:#e6b47a;background:#38304b}
+.object-menu-actions button:disabled{opacity:.38;cursor:not-allowed}
+.object-menu-actions small{display:block;margin-top:4px;color:#b8adc5;font-size:8px;font-weight:500}
+.character.object-kitchen{left:72%;bottom:13%}.character.object-bed{left:18%;bottom:13%}.character.object-desk{left:58%;bottom:13%}.character.object-door{left:84%;bottom:13%}.character.object-floor{left:43%;bottom:13%}
+@media(max-width:760px){
+ .room-topline{flex-wrap:wrap}#journal-toggle{min-height:28px;padding:4px 7px;font-size:8px}
+ .room-object{min-height:30px;padding:5px 6px;font-size:8px;box-shadow:2px 2px 0 #090b18}
+ .object-kitchen{right:3%;bottom:28%}.object-bed{left:3%;bottom:22%}.object-desk{right:3%;bottom:48%}.object-door{right:3%;bottom:37%}.object-floor{left:3%;bottom:8%}
+ .object-menu{left:2%;right:2%;bottom:2%;width:auto;padding:7px}
+ .object-menu-heading{margin-bottom:5px;font-size:9px}.object-menu-actions{gap:5px}
+ .object-menu-actions button{min-height:39px;padding:6px;font-size:9px}.object-menu-actions small{font-size:7px}
+}
+@media(max-width:390px){.room-object{font-size:7px;padding:4px 5px}.object-menu-actions button{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.room-object,.object-menu-actions button{transition:none!important}}
