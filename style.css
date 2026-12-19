@@ -266,3 +266,132 @@ body.stats-visible{overflow:hidden}
  .room-mess .dishes{left:63%}
 }
 @media(prefers-reduced-motion:reduce){.room-mess{transition:none!important}}
+
+
+/* --- Ночная пиксельная эстетика: уютная комната и город за окном --- */
+:root{
+  --bg:#0c1119;--panel:#151c26;--panel2:#1d2935;--line:#354354;
+  --muted:#91a0b2;--text:#e9e5d8;--orange:#e8b477;--green:#9dbb9a;--blue:#91b8d0;
+}
+body{
+  background:radial-gradient(ellipse at 50% 0%,#26374a 0,transparent 52%),#0c1119;
+}
+.brand-mark,.stats-toggle,.panel{
+  border-radius:4px;
+  box-shadow:0 5px 0 #070b11,0 12px 30px #0005;
+}
+.brand-mark{background:#292a35;border-color:#92724e}
+.room-panel{background:#17202b;border-color:#3b4b5c;border-radius:5px}
+.room-scene{
+  border:4px solid #4d5360;border-radius:2px;
+  background:linear-gradient(#18283d 0 63%,#4a3a36 63%);
+  image-rendering:pixelated;
+  box-shadow:inset 0 0 0 3px #101722,0 7px 0 #090e16;
+}
+.room-scene:after{
+  height:37%;
+  border-top:5px solid #6b5748;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 54px,#332e31 55px 58px),
+    repeating-linear-gradient(0deg,transparent 0 31px,#29262a 32px 34px),
+    linear-gradient(#51413b,#302a2c);
+}
+.window{
+  border:9px solid #725b4c;
+  border-radius:0;
+  background:linear-gradient(#172b48,#263b59 58%,#34485a);
+  box-shadow:inset 0 0 0 3px #111c2c,0 0 0 3px #293444,0 0 24px #8db8e522;
+}
+.window:before,.window:after{background:#8a6e56}
+.city{
+  height:54%;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 13px,#f5c77a 14px 17px,transparent 18px 27px),
+    repeating-linear-gradient(0deg,transparent 0 12px,#eab96b 13px 16px,transparent 17px 24px),
+    linear-gradient(90deg,#172536 0 13%,#26374b 13% 29%,#1b2a3e 29% 46%,#2d3d50 46% 64%,#19283a 64% 82%,#29394b 82%);
+  background-size:100% 100%,100% 100%,100% 100%;
+  background-blend-mode:screen,screen,normal;
+}
+.room-scene.time-evening .window,
+.room-scene.time-night .window{filter:brightness(.95) saturate(1.15)}
+.room-scene.time-evening .rain,
+.room-scene.time-night .rain{opacity:.08}
+.room-scene.time-evening .window .city,
+.room-scene.time-night .window .city{filter:brightness(1.35)}
+.wall-clock{
+  border:4px solid #82684e;border-radius:2px;
+  background:#e0c99a;color:#3e3540;
+  box-shadow:3px 3px 0 #161a22;
+}
+.shelf{height:8px;background:#876447;box-shadow:0 4px 0 #3d302c}
+.shelf span{color:#d1a36e;text-shadow:2px 2px #26332c}
+.desk{height:12px;background:#966a49;box-shadow:0 5px 0 #49352d}
+.desk:after{background:#654632;box-shadow:175px 0 #654632}
+.monitor{border:5px solid #555d68;border-radius:0;box-shadow:3px 3px 0 #121923}
+.monitor div{background:linear-gradient(135deg,#294b61,#152b40)}
+.bed{border-radius:2px;background:#657b89;box-shadow:0 5px 0 #343c4b}
+.pillow{border-radius:2px;background:#d1c6aa}
+.blanket{border-radius:0;background:#667f91}
+.plant{filter:drop-shadow(3px 3px 0 #18231f)}
+.door{
+  border:7px solid #75533e;border-bottom:0;border-radius:2px 2px 0 0;
+  background:linear-gradient(90deg,#80583d,#b17b50 48%,#704a36);
+  box-shadow:inset 5px 0 0 #513a31,4px 0 0 #202b38;
+}
+.door:before,.door:after{border:3px solid #503b31;border-radius:0}
+.door:before{background:linear-gradient(135deg,#263c51,#142236)}
+.door:after{background:linear-gradient(135deg,#9a704b,#65452f)}
+.door-handle{border-radius:0;background:#f2cb83;box-shadow:2px 2px 0 #59412e}
+.ceiling-lamp i{border-radius:0;background:#c5a16e}
+.ceiling-lamp b{
+  left:-78px;top:38px;width:160px;height:150px;
+  background:radial-gradient(ellipse,rgba(255,202,125,.28),rgba(255,190,108,.08) 42%,transparent 72%);
+  mix-blend-mode:screen;
+}
+.room-scene.time-evening .ceiling-lamp b,
+.room-scene.time-night .ceiling-lamp b{opacity:1;filter:brightness(1.4)}
+.room-caption{
+  border:2px solid #7d6a55;border-radius:2px;
+  background:#111b28e8;box-shadow:3px 3px 0 #080d14;
+}
+.scene-action-label{
+  border:2px solid #7b684f;border-radius:2px;
+  background:#111b28;color:#f0c48d;backdrop-filter:none;
+}
+.room-hotspot{
+  border:2px solid #80674e;border-radius:2px;
+  background:#172231f2;box-shadow:3px 3px 0 #080d14;
+  backdrop-filter:none;
+}
+.room-hotspot:hover{transform:translateY(-2px);border-color:#f0bd7d;background:#2a3543}
+.room-hotspot span{color:#f0bd7d}
+.room-footer{color:#a4b1bd}
+.dot{border-radius:0;box-shadow:2px 0 #9dbb9a,0 2px #9dbb9a}
+.room-mess .laundry,.room-mess .laundry:after,
+.room-mess .papers,.room-mess .dishes,
+.room-trash i,.room-clutter i{border-radius:0;box-shadow:3px 3px 0 #111820}
+.room-mess .laundry{background:#667f91}
+.room-mess .papers{background:#d3bd91}
+.room-mess .dishes{border-radius:0}
+.character{filter:drop-shadow(3px 3px 0 #111820)}
+.char-head,.char-body,.char-arm,.char-leg{border-radius:2px}
+.char-hair{border-radius:2px}
+.char-face{border-radius:0}
+.char-shadow{border-radius:0;filter:none}
+.room-scene.time-evening .scene-vignette,
+.room-scene.time-night .scene-vignette{
+  background:linear-gradient(0deg,#090f1b55,transparent 62%),radial-gradient(ellipse at 47% 44%,transparent 35%,#080e1a88 100%);
+}
+.room-scene.time-evening .mood-atmosphere,
+.room-scene.time-night .mood-atmosphere{mix-blend-mode:normal}
+.room-scene.time-evening .window:after,
+.room-scene.time-night .window:after{box-shadow:0 0 8px #d3b47c55}
+.room-scene.time-evening .room-caption b,
+.room-scene.time-night .room-caption b{color:#f0d6ad}
+@media(max-width:760px){
+  .room-scene{border-width:3px}
+  .room-hotspot{box-shadow:2px 2px 0 #080d14}
+}
+@media(prefers-reduced-motion:reduce){
+  .room-scene .rain,.room-scene.sunlight .sunbeam{animation:none!important}
+}
