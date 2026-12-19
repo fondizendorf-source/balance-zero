@@ -717,3 +717,8 @@ footer button:focus-visible,.action-card:focus-visible,.room-hotspot:focus-visib
 @media(max-width:760px){
   .room-scene>.room-caption{top:auto;bottom:34%;left:2%;width:42%;max-width:42%}
 }
+
+.room-panel>footer{margin-top:11px;padding:8px 10px 2px;border-top:1px solid #494663;color:#918ba6;font-size:9px}
+.room-panel>footer span:first-child{color:#c1b2d2}
+.room-panel>footer button{border:1px solid #625a7b;border-radius:3px;padding:6px 9px;background:#17172b;color:#d7cde0;text-decoration:none;font-size:9px}
+.room-panel>footer button:hover{border-color:#e6b47a;color:#ffe0ae}
