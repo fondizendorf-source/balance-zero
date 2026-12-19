@@ -223,3 +223,28 @@
  .hotspot-sleep{left:4%;bottom:22%}
 }
 @media(max-width:390px){.room-hotspot{font-size:9px;padding:7px}.room-scene{height:430px}.hotspot-clean{left:31%}.hotspot-cook{right:3%}}
+
+
+/* --- Выдвижная статистика: доступна в один клик, не мешает комнате --- */
+.topbar-tools{display:flex;align-items:center;gap:14px}
+.stats-toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #454b4e;border-radius:10px;background:#202528;color:#e9e8e1;font:700 11px Manrope;cursor:pointer;transition:background .18s,border-color .18s}
+.stats-toggle:hover,.stats-toggle[aria-expanded="true"]{background:#302a24;border-color:#a47750}
+.stats-toggle span:first-child{font-size:17px;color:var(--orange)}
+.resources.stats-open{display:flex!important;position:fixed;inset:0;z-index:20;align-items:flex-start;justify-content:flex-end;padding:82px max(24px,calc((100vw - 1240px)/2 + 24px)) 24px;background:#080b0db8;backdrop-filter:blur(3px);border:0;border-radius:0;box-shadow:none;overflow-y:auto}
+.stats-drawer-content{width:min(440px,100%);padding:20px;background:linear-gradient(145deg,#202528,#171b1e);box-shadow:0 20px 70px #0008;animation:stats-in .2s ease-out}
+.stats-drawer-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.stats-drawer-heading h2{margin:5px 0 0;font-size:18px}
+.stats-close{width:34px;height:34px;border:1px solid #454b4e;border-radius:9px;background:#292f33;color:#e8e9e5;font-size:23px;line-height:1;cursor:pointer}
+.stats-drawer-content .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stats-drawer-content .resource{padding:13px}
+.stats-drawer-content .resource-value{font-size:19px}
+@keyframes stats-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+body.stats-visible{overflow:hidden}
+@media(max-width:760px){
+ .topbar-tools{gap:8px}
+ .stats-toggle{padding:8px 9px;font-size:10px}
+ .resources.stats-open{align-items:flex-end;justify-content:center;padding:12px 10px max(12px,env(safe-area-inset-bottom))}
+ .stats-drawer-content{width:100%;border-radius:18px 18px 12px 12px;padding:17px;animation:stats-up .22s ease-out}
+ .stats-drawer-content .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@keyframes stats-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
