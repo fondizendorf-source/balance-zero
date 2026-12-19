@@ -34,16 +34,13 @@
 <path d="M112 486h110v100H112z" fill="#565578"/>
 <path d="M112 510h110m-110 24h110m-110 24h110" stroke="#777391" stroke-width="4"/>
 <rect x="12" y="606" width="232" height="16" fill="#815b4b"/>
-<!-- desk right -->
-<rect x="292" y="432" width="224" height="16" fill="#8a5d43"/>
-<rect x="305" y="448" width="13" height="154" fill="#513a39"/><rect x="490" y="448" width="13" height="154" fill="#513a39"/>
-<rect x="345" y="350" width="126" height="76" fill="#171d30" stroke="#8a7159" stroke-width="8"/>
-<rect x="355" y="360" width="106" height="56" fill="#293a57"/>
-<path d="M365 401h86" stroke="#6a9a9b" stroke-width="4" opacity=".6"/>
-<rect x="330" y="448" width="166" height="10" fill="#b17a50"/>
-<!-- chair -->
-<rect x="365" y="486" width="74" height="78" fill="#27314a"/><rect x="356" y="556" width="92" height="12" fill="#1b2034"/>
-<path d="M402 568v42m-32 0h64" stroke="#9a7a5d" stroke-width="7"/>
+<!-- compact kitchen corner: counter, stove, sink and refrigerator -->
+<rect x="286" y="430" width="238" height="18" fill="#a16f4c" stroke="#49352f" stroke-width="5"/><rect x="298" y="448" width="210" height="148" fill="#6c4a3d" stroke="#382d32" stroke-width="7"/>
+<path d="M368 450v142m72-142v142" stroke="#b1845e" stroke-width="5"/>
+<rect x="305" y="395" width="70" height="30" fill="#33384a" stroke="#9b795d" stroke-width="5"/><circle cx="324" cy="410" r="7" fill="#c6b7a0"/><circle cx="355" cy="410" r="7" fill="#c6b7a0"/>
+<rect x="386" y="402" width="58" height="23" fill="#9bb0b0" stroke="#5d6871" stroke-width="4"/>
+<rect x="448" y="282" width="76" height="144" fill="#8a9a9b" stroke="#394655" stroke-width="7"/><rect x="456" y="290" width="60" height="61" fill="#a9b5ae"/><rect x="456" y="359" width="60" height="59" fill="#76898d"/>
+<path d="M506 306v30m0 38v28" stroke="#3e4d58" stroke-width="4"/>
 <!-- plants -->
 <rect x="244" y="342" width="42" height="32" fill="#a66f50"/>
 <path d="M265 343v-62m0 18l-27-24m27 12l28-28m-28 54l-25-7" stroke="#648d70" stroke-width="11"/>
