@@ -96,7 +96,7 @@ export default function App() {
   return (
     <KeyboardAvoidingView style={styles.root} behavior={Platform.OS==="ios"?"padding":undefined}>
       <StatusBar barStyle="light-content"/>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.content,Platform.OS==="android"&&{paddingTop:(StatusBar.currentHeight??24)+12,paddingBottom:48}]} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
           <View style={styles.brand}><View style={styles.logo}><Text style={styles.logoText}>0%</Text></View><View><Text style={styles.brandTitle}>БАЛАНС</Text><Text style={styles.brandSub}>СИМУЛЯТОР ОБЫЧНОЙ ЖИЗНИ</Text></View></View>
           <View style={styles.dayBadge}><Text style={styles.dayText}>ДЕНЬ {game.day}</Text><Text style={styles.clock}>{clock(game)}</Text></View>
@@ -190,7 +190,7 @@ const styles=StyleSheet.create({
  room:{height:290,backgroundColor:C.wall,borderWidth:2,borderColor:"#74617d",overflow:"hidden",position:"relative"},
  wall:{...StyleSheet.absoluteFill,backgroundColor:C.wall},
  window:{position:"absolute",left:"7%",top:"9%",width:"25%",height:"29%",backgroundColor:"#18273d",borderWidth:5,borderColor:"#8b7b83"},
- windowSky:{...StyleSheet.absoluteFillObject,backgroundColor:"#53677c"},
+ windowSky:{...StyleSheet.absoluteFill,backgroundColor:"#53677c"},
  windowCrossV:{position:"absolute",left:"48%",top:0,bottom:0,width:4,backgroundColor:"#c2a98a"},
  windowCrossH:{position:"absolute",top:"48%",left:0,right:0,height:4,backgroundColor:"#c2a98a"},
  shelf:{position:"absolute",right:"8%",top:"10%",width:"34%",height:12,backgroundColor:"#9b7055",flexDirection:"row",justifyContent:"space-around",borderWidth:2,borderColor:"#503c3c"},
