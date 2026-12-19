@@ -55,7 +55,7 @@
     </section>
 
     <section class="event-card panel" id="event-card">
-      <div class="event-icon">!</div><div><span class="eyebrow">СЕЙЧАС</span><p id="event-text">Телефон молчит. Подозрительно.</p></div>
+      <div class="event-icon">!</div><div><span class="eyebrow">СЕЙЧАС</span><p id="event-text">Телефон молчит. Подозрительно.</p></div><div class="event-choices" id="event-choices"></div>
     </section>
 
     <section class="actions-section">
@@ -68,6 +68,7 @@
         <button class="action-card" data-action="scroll"><span class="action-icon">▤</span><span class="action-name">Посидеть в сети</span><small>−5 сил · время −</small></button>
         <button class="action-card" data-action="tasks"><span class="action-icon">✓</span><span class="action-name">Разобрать задачи</span><small>−12 сил · тревога ↓</small></button>
         <button class="action-card" data-action="shop"><span class="action-icon">▧</span><span class="action-name">Сходить в магазин</span><small>−5 сил · −20 ₽</small></button>
+        <button class="action-card" data-action="plan"><span class="action-icon">▤</span><span class="action-name">Спланировать</span><small>−3 силы · тревога ↓ · 20 мин</small></button>
         <button class="action-card" data-action="sleep"><span class="action-icon">Z</span><span class="action-name">Лечь спать</span><small>Завершить день</small></button>
       </div>
     </section>
@@ -82,7 +83,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="modal-backdrop" id="intro-modal">
-    <div class="modal panel"><span class="eyebrow">ПЕРЕД НАЧАЛОМ</span><h2>Это игра о непростых буднях.</h2><p>Здесь есть темы усталости, тревоги и перегрузки. Игра не ставит диагнозов и не оценивает тебя. Можно поставить её на паузу или закрыть в любой момент — прогресс сохранится.</p><button id="start-button" class="primary-button">Понятно, начать день</button></div>
+    <div class="modal panel"><span class="eyebrow">ПЕРЕД НАЧАЛОМ</span><h2>Это игра о непростых буднях.</h2><p>Здесь есть темы усталости, тревоги и перегрузки. Игра не ставит диагнозов и не оценивает тебя. Можно поставить её на паузу или закрыть в любой момент — прогресс сохранится. Если тебе тяжело в реальной жизни, поговори с близким человеком или обратись за поддержкой к специалисту.</p><button id="start-button" class="primary-button">Понятно, начать день</button></div>
   </div>
   <script src="js/game.js"></script>
 </body>
