@@ -148,3 +148,78 @@
 .character.state-anxious{filter:drop-shadow(0 5px 5px #0005) saturate(.72)}
 .character.state-anxious .char-body{animation:char-nervous .24s ease-in-out 2}
 @keyframes char-nervous{0%,100%{transform:translateX(0)}25%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
+
+
+/* --- Новая композиция: комната — главное игровое поле --- */
+.app{width:min(1240px,100%);padding:20px 24px 30px}
+.topbar{margin-bottom:12px}
+.day-chip{gap:10px}
+.day-chip b{display:none}
+.room-panel{padding:14px 14px 10px;margin-bottom:12px}
+.room-scene{height:clamp(390px,56vw,610px);margin:10px 0 8px;background:linear-gradient(#293943 0 63%,#39342e 63%)}
+.room-scene:after{height:37%}
+.window{left:7%;top:10%;width:26%;height:59%}
+.desk{left:36%;bottom:27%;width:29%;transform:scale(1.05);transform-origin:bottom left}
+.bed{left:5%;bottom:9%;width:28%;height:54px}
+.plant{right:25%;bottom:26%;font-size:58px}
+.wall-clock{right:24%;top:10%;width:52px;height:52px}
+.shelf{right:8%;top:34%;width:22%}
+.room-caption{left:36%;bottom:9%;max-width:38%;padding:10px 12px;border-radius:8px;background:#1014169c;backdrop-filter:blur(4px)}
+.room-caption b{font-size:15px}
+.room-caption small{font-size:11px}
+.scene-action-label{right:14px;top:14px}
+.door{position:absolute;z-index:2;right:7%;bottom:9%;width:13%;height:53%;min-width:72px;max-width:130px;border:7px solid #554638;border-bottom:0;border-radius:7px 7px 0 0;background:linear-gradient(90deg,#684c37,#9b7652 48%,#644831);box-shadow:inset 5px 0 10px #35271f,0 0 0 2px #1c2021}
+.door:before{content:"";position:absolute;left:12%;right:12%;top:12%;height:34%;border:3px solid #4d3a2b;background:linear-gradient(135deg,#40515a,#18232a)}
+.door:after{content:"";position:absolute;left:12%;right:12%;top:53%;height:30%;border:3px solid #4d3a2b;background:linear-gradient(135deg,#795b40,#483526)}
+.door-handle{position:absolute;z-index:2;right:12%;top:48%;width:7px;height:7px;border-radius:50%;background:#d6b36f;box-shadow:0 0 5px #f4d18c}
+.door-glow{position:absolute;inset:-12px 0 0;z-index:-1;background:radial-gradient(ellipse at 50% 70%,#e6b77833,transparent 70%);opacity:.25;transition:opacity .3s}
+.door.open{transform:perspective(300px) rotateY(-48deg);transform-origin:left center;filter:brightness(1.2)}
+.door{transition:transform .65s ease,filter .4s}
+.room-trash{position:absolute;z-index:2;left:35%;bottom:13%;width:34%;height:15%;pointer-events:none;opacity:0;transition:opacity .7s}
+.room-trash i{position:absolute;bottom:0;left:4%;width:18px;height:11px;background:#a18b6e;border-radius:2px;transform:rotate(-18deg);box-shadow:0 2px 3px #0007}
+.room-trash i:nth-child(2){left:22%;bottom:8px;width:13px;height:18px;background:#65757a;transform:rotate(12deg)}
+.room-trash i:nth-child(3){left:44%;bottom:1px;width:22px;height:7px;background:#d0c4aa;transform:rotate(9deg)}
+.room-trash i:nth-child(4){left:64%;bottom:10px;width:17px;height:12px;background:#7d6650;transform:rotate(-25deg)}
+.room-trash i:nth-child(5){left:82%;bottom:0;width:19px;height:9px;background:#596a70;transform:rotate(17deg)}
+.room-trash i:nth-child(6){left:35%;bottom:20px;width:9px;height:9px;border-radius:50%;background:#b4a07d}
+.room-scene.clutter-high .room-trash{opacity:1}
+.room-scene.clutter-mid .room-trash{opacity:.52}
+.room-scene.clutter-low .room-trash{opacity:.05}
+.room-hotspot{position:absolute;z-index:6;border:1px solid #ffffff40;border-radius:9px;padding:10px 13px;background:#15191bd9;color:#f1eee8;font:700 11px Manrope;box-shadow:0 5px 18px #0005;cursor:pointer;backdrop-filter:blur(6px);transition:transform .18s,border-color .18s,background .18s}
+.room-hotspot:hover{transform:translateY(-3px);border-color:#e6a56b;background:#28231edc}
+.room-hotspot span{color:#e6a56b;font-size:15px;margin-right:5px}
+.hotspot-door{right:5%;bottom:5%}
+.hotspot-clean{left:34%;bottom:5%}
+.hotspot-cook{right:27%;bottom:5%}
+.hotspot-rest{left:5%;bottom:5%}
+.hotspot-sleep{left:5%;bottom:26%;opacity:.9}
+.character.anim-exit{animation:character-exit 1.05s cubic-bezier(.5,0,.8,.3) forwards!important}
+.character.anim-enter{animation:character-enter .8s ease-out both!important}
+@keyframes character-exit{0%{left:48%;opacity:1;transform:translateX(-50%)}55%{left:65%;opacity:1;transform:translateX(-50%) scale(.94)}100%{left:88%;opacity:0;transform:translateX(15%) scale(.84)}}
+@keyframes character-enter{0%{left:88%;opacity:0;transform:translateX(15%) scale(.84)}55%{opacity:1}100%{left:48%;opacity:1;transform:translateX(-50%)}}
+.character.anim-clean{left:42%;animation:char-clean .45s ease-in-out 6}
+.character.anim-rest{left:17%}
+.character.anim-cook{left:70%}
+.resources,.event-card,.actions-section,.bottom-grid{display:none!important}
+.day-chip span{font-size:10px}
+.room-footer{font-size:9px}
+@media(max-width:760px){
+ .app{padding:12px 10px 24px}
+ .room-panel{padding:10px 9px 8px}
+ .room-scene{height:clamp(390px,112vw,540px)}
+ .window{left:5%;width:31%}
+ .door{right:4%;width:16%;min-width:64px;height:48%}
+ .desk{left:36%;width:30%}
+ .plant{right:23%;font-size:43px}
+ .wall-clock{right:22%;width:39px;height:39px}
+ .room-caption{left:5%;bottom:18%;max-width:90%;padding:8px 10px}
+ .room-caption b{font-size:12px}
+ .room-caption small{font-size:10px}
+ .room-hotspot{padding:8px 9px;font-size:10px}
+ .hotspot-clean{left:34%;bottom:4%}
+ .hotspot-cook{right:4%;bottom:4%}
+ .hotspot-door{right:4%;bottom:17%}
+ .hotspot-rest{left:4%;bottom:4%}
+ .hotspot-sleep{left:4%;bottom:22%}
+}
+@media(max-width:390px){.room-hotspot{font-size:9px;padding:7px}.room-scene{height:430px}.hotspot-clean{left:31%}.hotspot-cook{right:3%}}
