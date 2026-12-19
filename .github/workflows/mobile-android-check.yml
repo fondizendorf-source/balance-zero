@@ -55,14 +55,14 @@ jobs:
       - name: Generate native Android project
         working-directory: mobile
         run: npx expo prebuild --platform android --no-install
-      - name: Build installable debug APK
+      - name: Build standalone release APK with embedded JavaScript
         working-directory: mobile/android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: chmod +x gradlew && ./gradlew assembleRelease
       - name: Upload Android debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: balance-zero-android-debug-apk
-          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          name: balance-zero-android-apk
+          path: mobile/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
 
@@ -90,7 +90,7 @@ jobs:
           ram-size: 2048M
           heap-size: 512M
           script: |
-            adb install artifacts/app-debug.apk
+            adb install artifacts/app-release.apk
             adb shell monkey -p com.philord.balancezero -c android.intent.category.LAUNCHER 1
             sleep 20
             adb logcat -d -t 5000 > mobile-android-logcat.txt
