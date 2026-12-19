@@ -16,23 +16,33 @@
     </header>
 
     <section class="room-panel panel">
-      <div class="room-topline"><span>ТВОЯ КВАРТИРА</span><span id="clock">08:00</span></div>
-      <div class="room-scene" id="room-scene" aria-label="Иллюстрация комнаты">
+      <div class="room-topline"><span>МОЯ КОМНАТА</span><span id="clock">08:00</span></div>
+      <div class="room-scene" id="room-scene" aria-label="Интерактивная комната">
         <div class="window"><div class="sunbeam"></div><div class="rain"></div><div class="city"></div></div>
         <div class="wall-clock"><span>08</span><i></i></div><div class="ceiling-lamp"><i></i><b></b></div>
         <div class="shelf"><span>▰</span><span>▰</span><span>▰</span></div>
         <div class="desk"><div class="monitor"><div></div></div><div class="mug">☕</div></div>
         <div class="plant">♣</div>
         <div class="bed"><div class="pillow"></div><div class="blanket"></div></div>
-        <div class="scene-vignette"></div><div class="mood-atmosphere" id="mood-atmosphere"></div><div class="scene-action-label" id="scene-action-label">08:00 · ПРОБУЖДЕНИЕ</div><div class="character" id="character" aria-hidden="true">
+        <div class="door" id="room-door"><span class="door-handle"></span><span class="door-glow"></span></div>
+        <div class="room-trash" id="room-trash"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="scene-vignette"></div><div class="mood-atmosphere" id="mood-atmosphere"></div>
+        <div class="scene-action-label" id="scene-action-label">ДОМ · 08:00</div>
+        <div class="character anim-idle" id="character" aria-hidden="true">
           <div class="char-shadow"></div><div class="char-head"><i class="char-hair"></i><i class="char-face"></i></div>
           <div class="char-body"><i class="char-arm arm-left"></i><i class="char-arm arm-right"></i></div>
           <div class="char-leg leg-left"></div><div class="char-leg leg-right"></div>
         </div>
         <div class="room-clutter" id="room-clutter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="room-caption"><b id="room-mood">Новый день. Новые обязательства.</b><small>За окном снова что-то происходит.</small></div><div class="scene-transition" id="scene-transition"></div>
+        <div class="room-caption"><b id="room-mood">Новый день. Можно не спешить.</b><small id="room-event">За окном снова что-то происходит.</small></div>
+        <div class="scene-transition" id="scene-transition"></div>
+        <button class="room-hotspot hotspot-door" id="hotspot-work" type="button"><span>↗</span> Выйти на работу</button>
+        <button class="room-hotspot hotspot-clean" id="hotspot-clean" type="button"><span>✦</span> Убраться</button>
+        <button class="room-hotspot hotspot-cook" id="hotspot-cook" type="button"><span>♨</span> Приготовить</button>
+        <button class="room-hotspot hotspot-rest" id="hotspot-rest" type="button"><span>☾</span> Отдохнуть</button>
+        <button class="room-hotspot hotspot-sleep" id="hotspot-sleep" type="button"><span>Z</span> Спать</button>
       </div>
-      <div class="room-footer"><span><i class="dot"></i> ДОМА</span><span id="weather">ДОЖДЬ ЗА ОКНОМ</span></div>
+      <div class="room-footer"><span><i class="dot"></i> <b id="home-status">ТЫ ДОМА</b></span><span id="weather">ДОЖДЬ ЗА ОКНОМ</span></div>
     </section>
 
     <section class="resources panel">
