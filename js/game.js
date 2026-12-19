@@ -182,7 +182,7 @@
     if(hoursPassed>0)state.order=clamp(state.order-hoursPassed*1.15);
   }
   const actions={
-    eat:{minutes:20,energyCost:0,moneyCost:5,label:"ПЕРЕКУС",scene:"cook",run(){state.energy+=12;state.mood+=4;state.anxiety-=2;return "Небольшой перекус. −5 ₽, немного сил вернулось."; }},
+    eat:{minutes:20,energyCost:0,moneyCost:5,label:"ПЕРЕКУС",scene:"cook",run(){state.money-=5;state.energy+=12;state.mood+=4;state.anxiety-=2;return "Небольшой перекус. −5 ₽, немного сил вернулось."; }},
     work:{minutes:240,energyCost:30,moneyCost:0,label:"РАБОТА",scene:"work",run(){
       state.energy-=30;state.money+=45;state.mood-=12;state.anxiety+=8;
       return "Рабочая смена завершена. +45 ₽, но силы и настроение просели.";
