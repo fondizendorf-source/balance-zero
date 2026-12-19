@@ -135,3 +135,16 @@
 .room-scene.time-dawn .window{filter:sepia(.35) brightness(1.05)}
 @media(max-width:760px){.character{transform:translateX(-50%) scale(.82);transform-origin:50% 100%;bottom:calc(27% - 2px)}.room-clutter{left:34%;width:38%}}
 @media(prefers-reduced-motion:reduce){.character,.character *{animation:none!important}}
+
+
+/* --- Собственные задачи и состояние персонажа --- */
+.add-task-form{display:flex;gap:7px;margin-top:12px}
+.add-task-form input{flex:1;min-width:0;background:#141719;border:1px solid #343b40;border-radius:8px;padding:10px 11px;color:var(--text);font:11px Manrope;outline:none}
+.add-task-form input:focus{border-color:#9c7855}
+.add-task-form button{width:38px;border:1px solid #795b40;border-radius:8px;background:#3a2d23;color:#f0b77e;font:700 20px Manrope;cursor:pointer}
+.character.state-tired .char-head{transform:rotate(7deg) translateY(3px)}
+.character.state-tired .char-body{background:linear-gradient(90deg,#414d53,#647076 52%,#38454b)}
+.character.state-low .char-head{filter:grayscale(.45) brightness(.88)}
+.character.state-anxious{filter:drop-shadow(0 5px 5px #0005) saturate(.72)}
+.character.state-anxious .char-body{animation:char-nervous .24s ease-in-out 2}
+@keyframes char-nervous{0%,100%{transform:translateX(0)}25%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
