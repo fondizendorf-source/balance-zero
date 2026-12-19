@@ -69,14 +69,10 @@
     scene.classList.remove("location-work","location-shop","location-street");
     scene.classList.add("location-home");
     if($("location-name"))$("location-name").textContent="МОЯ КОМНАТА";
-    if($("home-status"))$("home-status").textContent="ТЫ ДОМА";
     if($("scene-action-label"))$("scene-action-label").textContent="КОМНАТА · "+clock();
   }
-  function setLocation(){
-    state.location="home";applyLocation();save();
-  }
   let activeObject=null;
-  const objectTitles={kitchen:"КУХНЯ",bed:"КРОВАТЬ",desk:"РАБОЧИЙ СТОЛ",door:"ЗА ДВЕРЬЮ",floor:"КОМНАТА"};
+  const objectTitles={kitchen:"КУХНЯ",bed:"КРОВАТЬ",desk:"ТЕЛЕФОН",door:"ЗА ДВЕРЬЮ",floor:"КОМНАТА"};
   function openObjectMenu(name){
     if(!objectTitles[name])return;
     const panel=$("object-menu");
@@ -186,6 +182,7 @@
     if(hoursPassed>0)state.order=clamp(state.order-hoursPassed*1.15);
   }
   const actions={
+    eat:{minutes:20,energyCost:0,moneyCost:5,label:"ПЕРЕКУС",scene:"cook",run(){state.energy+=12;state.mood+=4;state.anxiety-=2;return "Небольшой перекус. −5 ₽, немного сил вернулось."; }},
     work:{minutes:240,energyCost:30,moneyCost:0,label:"РАБОТА",scene:"work",run(){
       state.energy-=30;state.money+=45;state.mood-=12;state.anxiety+=8;
       return "Рабочая смена завершена. +45 ₽, но силы и настроение просели.";
@@ -308,7 +305,7 @@
     if(state.day%7===0){state.money=Math.max(0,state.money-30);addLog("Бытовые расходы: −30 ₽.");}
     addLog("Наступил новый день. Сон помог восстановить часть сил.");
     setEvent("День "+state.day+". Начинаем сначала — с новым опытом.");
-    state.location="home";applyLocation();save();render();setTimeout(()=>setScene("morning","08:00 · НОВОЕ УТРО"),850);
+    state.location="home";applyLocation();if($("home-status"))$("home-status").textContent="ТЫ ДОМА";save();render();setTimeout(()=>setScene("morning","08:00 · НОВОЕ УТРО"),850);
     showToast("Новый день начался.");
   }
   const statsPanel=$("resources-panel"),statsToggle=$("stats-toggle");

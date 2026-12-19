@@ -45,7 +45,7 @@
 <path d="M892 207v52m0 65v58" stroke="#3e4d58" stroke-width="5"/><rect x="842" y="234" width="36" height="7" fill="#d0d5c7"/><rect x="842" y="347" width="36" height="7" fill="#d0d5c7"/>
 <!-- plants -->
 <rect x="285" y="290" width="42" height="30" fill="#a66f50"/><path d="M306 291v-65m0 22l-31-28m31 12l30-34m-30 53l-28-7m28-20l26-8" stroke="#648d70" stroke-width="11" stroke-linecap="square"/>
-<rect x="866" y="275" width="52" height="46" fill="#9a634b"/><path d="M890 275v-70m0 25l-29-24m29 10l26-30m-26 56l-25-4" stroke="#66876a" stroke-width="12" stroke-linecap="square"/>
+
 <!-- floor clutter -->
 <rect x="390" y="460" width="68" height="40" fill="#34304b"/><path d="M400 470l48 22m-40-25l34 28" stroke="#74647a" stroke-width="5"/>
 <rect x="482" y="480" width="62" height="25" fill="#8b604d"/><path d="M490 490h45" stroke="#c08a61" stroke-width="5"/>
