@@ -40,7 +40,7 @@
     scene.classList.toggle("mood-low",mood<35);
     scene.classList.toggle("mood-high",mood>70);
     scene.classList.toggle("anxiety-high",anxiety>65);
-    scene.classList.toggle("anxiety-critical",anxiety>85);
+    scene.classList.toggle("anxiety-critical",anxiety>85);\n    scene.classList.toggle("weather-heavy",anxiety>65 || mood<30);\n    scene.classList.toggle("weather-clear",mood>72 && anxiety<40);\n    scene.classList.toggle("lamp-flicker",anxiety>82);\n    scene.classList.toggle("sunlight",mood>72 && anxiety<40);
   }
   function renderResources(){
     $("resource-grid").innerHTML=resourceMeta.map(r=>{
@@ -58,7 +58,7 @@
     $("task-list").innerHTML=state.tasks.map(t=>'<li class="'+(t.done?"done":"")+'"><input type="checkbox" data-task="'+t.id+'" '+(t.done?"checked":"")+'><span>'+escapeHtml(t.text)+'</span></li>').join("");
     $("log-list").innerHTML=state.log.map(l=>'<div class="log-entry"><time>'+l.time+'</time><span>'+escapeHtml(l.message)+'</span></div>').join("")||'<div class="log-entry">Пока тихо. Используй это время.</div>';
     $("room-mood").textContent=state.energy<20?"Режим энергосбережения включён.":state.anxiety>70?"Слишком много всего одновременно.":state.mood>75?"Кажется, сегодня неплохой день.":"Новый день. Новые обязательства.";
-    $("weather").textContent=state.day%4===0?"СЕГОДНЯ ЧУТЬ СВЕТЛЕЕ":"ДОЖДЬ ЗА ОКНОМ";
+    $("weather").textContent=state.mood>72&&state.anxiety<40?"СОЛНЕЧНЫЙ СВЕТ":state.anxiety>65||state.mood<30?"СИЛЬНЫЙ ДОЖДЬ":"ДОЖДЬ ЗА ОКНОМ";
     document.querySelectorAll("[data-action]").forEach(btn=>btn.disabled=btn.dataset.action!=="sleep"&&(state.time<=0||state.hour>=23));
   }
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
