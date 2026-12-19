@@ -504,8 +504,8 @@ body{
   }
   .room-scene>.room-mess,.room-scene>.room-trash,.room-scene>.room-clutter{transform:scale(.8);transform-origin:bottom center}
   .room-scene>.room-caption{
-    top:54%;bottom:auto;left:3%;right:3%;max-width:none;
-    padding:6px 8px;text-align:center;
+    top:46%;bottom:auto;left:3%;right:auto;width:40%;max-width:40%;
+    padding:6px 7px;text-align:left;
   }
   .room-scene>.room-caption b{font-size:10px;line-height:1.35}
   .room-scene>.room-caption small{font-size:9px;line-height:1.3}
