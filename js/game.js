@@ -23,7 +23,25 @@
   function addLog(message){state.log.unshift({day:state.day,time:clock(),message});state.log=state.log.slice(0,12);}
   function clock(){return String(state.hour).padStart(2,"0")+":"+String(state.minute).padStart(2,"0");}
   function showToast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove("show"),2200);}
-  function setEvent(message){$("event-text").textContent=message;$("event-card").classList.add("event-flash");setTimeout(()=>$("event-card").classList.remove("event-flash"),500);}\n  function setScene(name,label){const scene=$("room-scene");if(!scene)return;scene.className="room-scene scene-"+name+" scene-changing";$("scene-action-label").textContent=label;setTimeout(()=>scene.classList.remove("scene-changing"),650);}
+  function setEvent(message){$("event-text").textContent=message;$("event-card").classList.add("event-flash");setTimeout(()=>$("event-card").classList.remove("event-flash"),500);}
+  function setScene(name,label){const scene=$("room-scene");if(!scene)return;scene.className="room-scene scene-"+name+" scene-changing";$("scene-action-label").textContent=label;setTimeout(()=>scene.classList.remove("scene-changing"),650);}
+  function applyAtmosphere(){
+    const scene=$("room-scene");
+    if(!scene)return;
+    const mood=clamp(state.mood), anxiety=clamp(state.anxiety);
+    const coldness=1-(mood/100);
+    const dim=(coldness*.30)+(anxiety/100*.24);
+    const warmth=(mood/100)*.24;
+    const shadow=(anxiety/100)*.62;
+    scene.style.setProperty("--mood-dim",dim.toFixed(3));
+    scene.style.setProperty("--mood-warmth",warmth.toFixed(3));
+    scene.style.setProperty("--anxiety-shadow",shadow.toFixed(3));
+    scene.style.setProperty("--anxiety-noise",(anxiety/100*.12).toFixed(3));
+    scene.classList.toggle("mood-low",mood<35);
+    scene.classList.toggle("mood-high",mood>70);
+    scene.classList.toggle("anxiety-high",anxiety>65);
+    scene.classList.toggle("anxiety-critical",anxiety>85);
+  }
   function renderResources(){
     $("resource-grid").innerHTML=resourceMeta.map(r=>{
       const value=Math.round(state[r.key]);const percent=r.key==="money"?clamp(value/3):r.key==="time"?clamp(value/16*100):value;
@@ -32,6 +50,7 @@
   }
   function render(){
     renderResources();
+    applyAtmosphere();
     $("day-number").textContent="ДЕНЬ "+state.day;
     $("weekday").textContent=["ВОСКРЕСЕНЬЕ","ПОНЕДЕЛЬНИК","ВТОРНИК","СРЕДА","ЧЕТВЕРГ","ПЯТНИЦА","СУББОТА"][state.day%7];
     $("clock").textContent=clock();
