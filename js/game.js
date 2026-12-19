@@ -40,7 +40,11 @@
     scene.classList.toggle("mood-low",mood<35);
     scene.classList.toggle("mood-high",mood>70);
     scene.classList.toggle("anxiety-high",anxiety>65);
-    scene.classList.toggle("anxiety-critical",anxiety>85);\n    scene.classList.toggle("weather-heavy",anxiety>65 || mood<30);\n    scene.classList.toggle("weather-clear",mood>72 && anxiety<40);\n    scene.classList.toggle("lamp-flicker",anxiety>82);\n    scene.classList.toggle("sunlight",mood>72 && anxiety<40);
+    scene.classList.toggle("anxiety-critical",anxiety>85);
+    scene.classList.toggle("weather-heavy",anxiety>65 || mood<30);
+    scene.classList.toggle("weather-clear",mood>72 && anxiety<40);
+    scene.classList.toggle("lamp-flicker",anxiety>82);
+    scene.classList.toggle("sunlight",mood>72 && anxiety<40);
   }
   function renderResources(){
     $("resource-grid").innerHTML=resourceMeta.map(r=>{
