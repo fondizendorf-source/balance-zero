@@ -168,12 +168,12 @@
   }
   function render(){
     normalize();renderResources();applyAtmosphere();renderTasks();renderLog();
-    applyLocation(state.location||"home");
     if($("day-number"))$("day-number").textContent="ДЕНЬ "+state.day;
     if($("weekday"))$("weekday").textContent=["ВОСКРЕСЕНЬЕ","ПОНЕДЕЛЬНИК","ВТОРНИК","СРЕДА","ЧЕТВЕРГ","ПЯТНИЦА","СУББОТА"][state.day%7];
     if($("clock"))$("clock").textContent=clock();
     if($("room-mood"))$("room-mood").textContent=isRedZone()?"Система просит снизить нагрузку. Можно сделать паузу.":state.order<25?"Кажется, комнате давно нужна уборка.":state.energy<20?"Сегодня лучше никуда не торопиться.":state.mood>75?"Кажется, сегодня неплохой день.":"Новый день. Можно не спешить.";
     if($("weather"))$("weather").textContent=state.mood>72&&state.anxiety<40?"СОЛНЕЧНЫЙ СВЕТ":state.anxiety>65||state.mood<30?"СИЛЬНЫЙ ДОЖДЬ":"ЗА ОКНОМ СВОЯ ЖИЗНЬ";
+    applyLocation(state.location||"home");
     const availableActions=locationActions[state.location]||locationActions.home;
     document.querySelectorAll("[data-action]").forEach(btn=>{
       const name=btn.dataset.action;btn.hidden=!availableActions.includes(name);
