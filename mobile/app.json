@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "БАЛАНС: 0%",
+    "slug": "balance-zero",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.philord.balancezero",
+      "versionCode": 1,
+      "edgeToEdgeEnabled": true
+    },
+    "ios": {
+      "bundleIdentifier": "com.philord.balancezero"
+    }
+  }
+}
