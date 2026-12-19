@@ -756,3 +756,15 @@ footer button:focus-visible,.action-card:focus-visible,.room-hotspot:focus-visib
 }
 @media(max-width:390px){.room-object{font-size:7px;padding:4px 5px}.object-menu-actions button{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.room-object,.object-menu-actions button{transition:none!important}}
+
+/* Персонаж действительно подходит к выбранному предмету */
+.character.anim-walk{animation:char-walk .24s steps(2,end) 3}
+.character.anim-walk .leg-left{animation:char-leg-step .24s ease-in-out 3}
+.character.anim-walk .leg-right{animation:char-leg-step .24s ease-in-out 3 reverse}
+.character.anim-walk .arm-left{animation:char-arm-step .24s ease-in-out 3}
+.character.anim-walk .arm-right{animation:char-arm-step .24s ease-in-out 3 reverse}
+@keyframes char-leg-step{0%,100%{transform:rotate(0)}50%{transform:rotate(24deg)}}
+@keyframes char-arm-step{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-20deg)}}
+.room-object[aria-expanded="true"]{box-shadow:0 0 0 2px #f0bd7d55,3px 3px 0 #090b18}
+.room-scene .door.open{filter:brightness(1.45);box-shadow:0 0 28px #e6b47c66}
+@media(prefers-reduced-motion:reduce){.character.anim-walk,.character.anim-walk *{animation:none!important}}

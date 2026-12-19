@@ -81,14 +81,18 @@
     if(panel)panel.setAttribute("data-active-object",name);
     if($("object-menu-title"))$("object-menu-title").textContent=objectTitles[name];
     document.querySelectorAll("[data-object]").forEach(button=>button.setAttribute("aria-expanded",String(button.dataset.object===name)));
-    const character=$("character");if(character)character.className="character object-"+name;
+    const character=$("character");
+    if(character){
+      character.className="character anim-walk object-"+name;
+      setTimeout(()=>{if(activeObject===name)character.className="character anim-idle object-"+name;},720);
+    }
     applyAtmosphere();
   }
-  function closeObjectMenu(){
+  function closeObjectMenu(keepCharacter=false){
     activeObject=null;
     const panel=$("object-menu");if(panel)panel.removeAttribute("data-active-object");
     document.querySelectorAll("[data-object]").forEach(button=>button.setAttribute("aria-expanded","false"));
-    const character=$("character");if(character)character.className="character anim-idle";
+    const character=$("character");if(character&&!keepCharacter)character.className="character anim-idle";
     applyAtmosphere();
   }
   function isRedZone(){return state.energy<12||state.mood<15||state.anxiety>=86;}
@@ -269,16 +273,22 @@
     setEvent(message);addLog(message);save();render();showToast(message);
   }
   function perform(name){
-    if(name==="sleep"){closeObjectMenu();endDay();return;}
+    if(name==="sleep"){closeObjectMenu(true);setScene("sleep",clock()+" · СОН");setTimeout(()=>endDay(),850);return;}
     const action=actions[name];if(!action)return;
     if(state.pendingEvent){showToast("Сначала выбери, как поступить в этой ситуации.");return;}
     if(name==="work"&&isRedZone()){showToast("Работу лучше отложить. Сначала восстанови силы.");return;}
     if(state.time*60<action.minutes||state.hour*60+state.minute+action.minutes>23*60){showToast("На сегодня не хватает времени. Выбери более короткое действие.");return;}
     if(state.energy<action.energyCost){showToast("Не хватает сил на это действие. Попробуй отдохнуть.");return;}
     if(state.money<action.moneyCost){showToast("На это сейчас не хватает денег.");return;}
-    closeObjectMenu();
+    closeObjectMenu(true);
     const message=action.run();advanceTime(action.minutes);normalize();
-    setScene(action.scene,clock()+" · "+action.label);state.location="home";
+    const offscreen=name==="work"||name==="shop";
+    if(offscreen){
+      if($("scene-action-label"))$("scene-action-label").textContent="ЗА ДВЕРЬЮ · "+action.label;
+    }else{
+      setScene(action.scene,clock()+" · "+action.label);
+    }
+    state.location="home";
     if(name==="work"||name==="shop"){
       const character=$("character"),door=$("room-door");
       if(character)character.className="character anim-exit";
