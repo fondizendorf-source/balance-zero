@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="760" viewBox="0 0 540 760" shape-rendering="crispEdges">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#282744"/><stop offset="1" stop-color="#39304a"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#171e3b"/><stop offset="1" stop-color="#26375b"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#4a3540"/><stop offset="1" stop-color="#241f35"/></linearGradient>
+</defs>
+<rect width="540" height="760" fill="url(#wall)"/>
+<rect width="540" height="24" fill="#1d1d35"/>
+<path d="M0 28H540M0 36H540" stroke="#49415f" stroke-width="4"/>
+<!-- large centered night window -->
+<rect x="82" y="78" width="376" height="260" fill="#171b32" stroke="#79634f" stroke-width="13"/>
+<rect x="96" y="92" width="348" height="232" fill="url(#sky)"/>
+<circle cx="354" cy="132" r="18" fill="#e9d9b0"/>
+<path d="M96 258h38v-54h38v54h36v-92h43v92h35v-60h39v60h34v-84h40v84h45v66H96z" fill="#202c4a"/>
+<g fill="#f3b56d"><path d="M113 278h18v-11h-18zm72-35h14v-11h-14zm67-31h14v-11h-14zm69 43h14v-11h-14zm72-36h14v-11h-14z"/></g>
+<path d="M270 92v232M96 210h348" stroke="#8d775f" stroke-width="9"/>
+<rect x="76" y="332" width="388" height="14" fill="#967458"/>
+<!-- shelves -->
+<rect x="22" y="112" width="42" height="9" fill="#78563f"/>
+<rect x="28" y="78" width="13" height="34" fill="#bd8053"/><rect x="46" y="88" width="12" height="24" fill="#6c7890"/>
+<rect x="474" y="112" width="44" height="9" fill="#78563f"/>
+<rect x="480" y="78" width="13" height="34" fill="#a16c58"/><rect x="498" y="88" width="13" height="24" fill="#657c80"/>
+<!-- wall lamp -->
+<path d="M270 0v64" stroke="#a08a70" stroke-width="5"/><path d="M248 64h44l-10 20h-24z" fill="#e4a965"/>
+<!-- floor -->
+<rect y="370" width="540" height="390" fill="url(#floor)"/>
+<path d="M0 378H540M0 470H540M0 565H540M0 660H540" stroke="#69505a" stroke-width="5" opacity=".6"/>
+<path d="M90 370v390m120-390v390m120-390v390m120-390v390" stroke="#30263c" stroke-width="4"/>
+<!-- bed left -->
+<rect x="18" y="470" width="220" height="142" fill="#27263e" stroke="#171b2d" stroke-width="10"/>
+<rect x="30" y="484" width="196" height="105" fill="#454568"/>
+<rect x="40" y="489" width="70" height="43" fill="#b3a1a0"/>
+<path d="M112 486h110v100H112z" fill="#565578"/>
+<path d="M112 510h110m-110 24h110m-110 24h110" stroke="#777391" stroke-width="4"/>
+<rect x="12" y="606" width="232" height="16" fill="#815b4b"/>
+<!-- desk right -->
+<rect x="292" y="432" width="224" height="16" fill="#8a5d43"/>
+<rect x="305" y="448" width="13" height="154" fill="#513a39"/><rect x="490" y="448" width="13" height="154" fill="#513a39"/>
+<rect x="345" y="350" width="126" height="76" fill="#171d30" stroke="#8a7159" stroke-width="8"/>
+<rect x="355" y="360" width="106" height="56" fill="#293a57"/>
+<path d="M365 401h86" stroke="#6a9a9b" stroke-width="4" opacity=".6"/>
+<rect x="330" y="448" width="166" height="10" fill="#b17a50"/>
+<!-- chair -->
+<rect x="365" y="486" width="74" height="78" fill="#27314a"/><rect x="356" y="556" width="92" height="12" fill="#1b2034"/>
+<path d="M402 568v42m-32 0h64" stroke="#9a7a5d" stroke-width="7"/>
+<!-- plants -->
+<rect x="244" y="342" width="42" height="32" fill="#a66f50"/>
+<path d="M265 343v-62m0 18l-27-24m27 12l28-28m-28 54l-25-7" stroke="#648d70" stroke-width="11"/>
+<rect x="472" y="625" width="48" height="42" fill="#9a634b"/>
+<path d="M496 625v-62m0 20l-25-22m25 10l24-27" stroke="#66876a" stroke-width="11"/>
+<!-- floor objects -->
+<rect x="246" y="635" width="62" height="34" fill="#34304b"/><path d="M254 644l45 18m-38-21l31 24" stroke="#74647a" stroke-width="5"/>
+<rect x="326" y="665" width="58" height="24" fill="#8b604d"/><path d="M334 676h42" stroke="#c08a61" stroke-width="5"/>
+<rect x="408" y="650" width="27" height="33" fill="#4c4658"/>
+<rect x="0" y="0" width="540" height="760" fill="none" stroke="#17182c" stroke-width="12"/>
+</svg>
