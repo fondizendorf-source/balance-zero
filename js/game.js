@@ -190,16 +190,16 @@
   };
   const eventPool=[
     {id:"message",text:"Рабочее сообщение пришло уже после смены.",choices:[
-      {label:"Ответить сейчас · 30 мин",effect(){state.time-=.5;state.energy-=5;state.anxiety+=7;return "Ответ отправлен. Рабочий день немного продлился.";}},
+      {label:"Ответить сейчас · 30 мин",effect(){advanceTime(30);state.energy-=5;state.anxiety+=7;return "Ответ отправлен. Рабочий день немного продлился.";}},
       {label:"Оставить на завтра",effect(){state.anxiety+=2;state.mood+=2;return "Сообщение подождёт до рабочего времени.";}}
     ]},
     {id:"kettle",text:"Чайник решил взять выходной.",choices:[
-      {label:"Починить · 40 ₽, 1 час",effect(){if(state.money<40)return "Не хватает денег на ремонт. Решение отложено.";state.money-=40;state.time-=1;state.mood+=3;return "Чайник снова работает. −40 ₽ и час времени.";}},
+      {label:"Починить · 40 ₽, 1 час",effect(){if(state.money<40)return "Не хватает денег на ремонт. Решение отложено.";state.money-=40;advanceTime(60);state.mood+=3;return "Чайник снова работает. −40 ₽ и час времени.";}},
       {label:"Пока обойтись без него",effect(){state.mood-=2;state.anxiety+=3;return "Неудобно, но сегодня можно обойтись.";}}
     ]},
     {id:"good-news",text:"Пришла хорошая новость: одну задачу перенесли.",choices:[
       {label:"Воспользоваться передышкой",effect(){state.mood+=8;state.anxiety-=8;state.tasks.filter(t=>!t.done).forEach(t=>{if(t.dueDay===state.day)t.dueDay++;});return "Появилось немного пространства для манёвра.";}},
-      {label:"Закрыть небольшое дело · 20 мин",effect(){state.time-=1/3;state.energy-=4;state.mood+=5;state.anxiety-=4;const t=state.tasks.find(x=>!x.done);if(t)t.done=true;return "Одно небольшое дело закрыто.";}}
+      {label:"Закрыть небольшое дело · 20 мин",effect(){advanceTime(20);state.energy-=4;state.mood+=5;state.anxiety-=4;const t=state.tasks.find(x=>!x.done);if(t)t.done=true;return "Одно небольшое дело закрыто.";}}
     ]},
     {id:"prices",text:"В магазине снова изменились цены.",choices:[
       {label:"Купить только необходимое",effect(){state.money=Math.max(0,state.money-8);state.anxiety+=2;return "Покупки сокращены до необходимого. −8 ₽.";}},
@@ -207,7 +207,7 @@
     ]},
     {id:"quiet",text:"Неожиданно появилось свободное окно.",choices:[
       {label:"Побыть без задач",effect(){state.energy+=8;state.mood+=5;state.anxiety-=7;return "Редкая пауза пошла на пользу.";}},
-      {label:"Разобрать мелочи · 30 мин",effect(){state.time-=.5;state.energy-=6;state.order+=8;return "Несколько мелочей больше не отвлекают.";}}
+      {label:"Разобрать мелочи · 30 мин",effect(){advanceTime(30);state.energy-=6;state.order+=8;return "Несколько мелочей больше не отвлекают.";}}
     ]}
   ];
   function renderEvent(){
