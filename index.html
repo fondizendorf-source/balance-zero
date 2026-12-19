@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111315">
+  <meta name="description" content="БАЛАНС: 0% — небольшой менеджер повседневной жизни.">
+  <title>БАЛАНС: 0%</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">0%</span><div><strong>БАЛАНС</strong><small>симулятор обычной жизни</small></div></div>
+      <div class="day-chip"><span id="weekday">ПОНЕДЕЛЬНИК</span><b id="day-number">ДЕНЬ 1</b></div>
+    </header>
+
+    <section class="room-panel panel">
+      <div class="room-topline"><span>ТВОЯ КВАРТИРА</span><span id="clock">08:00</span></div>
+      <div class="room-scene" aria-label="Иллюстрация комнаты">
+        <div class="window"><div class="rain"></div><div class="city"></div></div>
+        <div class="wall-clock"><span>08</span><i></i></div>
+        <div class="shelf"><span>▰</span><span>▰</span><span>▰</span></div>
+        <div class="desk"><div class="monitor"><div></div></div><div class="mug">☕</div></div>
+        <div class="plant">♣</div>
+        <div class="bed"><div class="pillow"></div><div class="blanket"></div></div>
+        <div class="room-caption"><b id="room-mood">Новый день. Новые обязательства.</b><small>За окном снова что-то происходит.</small></div>
+      </div>
+      <div class="room-footer"><span><i class="dot"></i> ДОМА</span><span id="weather">ДОЖДЬ ЗА ОКНОМ</span></div>
+    </section>
+
+    <section class="resources panel">
+      <div class="section-heading"><div><span class="eyebrow">СОСТОЯНИЕ СИСТЕМЫ</span><h2>Твои ресурсы</h2></div><span class="live-tag">● LIVE</span></div>
+      <div class="resource-grid" id="resource-grid"></div>
+    </section>
+
+    <section class="event-card panel" id="event-card">
+      <div class="event-icon">!</div><div><span class="eyebrow">СЕЙЧАС</span><p id="event-text">Телефон молчит. Подозрительно.</p></div>
+    </section>
+
+    <section class="actions-section">
+      <div class="section-heading"><div><span class="eyebrow">ВЫБЕРИ СЛЕДУЮЩИЙ ШАГ</span><h2>Что будем делать?</h2></div><span class="hint">Время не ждёт</span></div>
+      <div class="actions-grid">
+        <button class="action-card" data-action="work"><span class="action-icon">▣</span><span class="action-name">Работать</span><small>−30 сил · +45 ₽</small></button>
+        <button class="action-card" data-action="clean"><span class="action-icon">⌂</span><span class="action-name">Убраться</span><small>−25 сил · порядок ↑</small></button>
+        <button class="action-card" data-action="cook"><span class="action-icon">♨</span><span class="action-name">Приготовить еду</span><small>−10 сил · −5 ₽</small></button>
+        <button class="action-card" data-action="rest"><span class="action-icon">☾</span><span class="action-name">Передохнуть</span><small>+20 сил · +настроение</small></button>
+        <button class="action-card" data-action="scroll"><span class="action-icon">▤</span><span class="action-name">Посидеть в сети</span><small>−5 сил · время −</small></button>
+        <button class="action-card" data-action="tasks"><span class="action-icon">✓</span><span class="action-name">Разобрать задачи</span><small>−12 сил · тревога ↓</small></button>
+        <button class="action-card" data-action="shop"><span class="action-icon">▧</span><span class="action-name">Сходить в магазин</span><small>−5 сил · −20 ₽</small></button>
+        <button class="action-card" data-action="sleep"><span class="action-icon">Z</span><span class="action-name">Лечь спать</span><small>Завершить день</small></button>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="panel tasks-panel"><div class="section-heading"><div><span class="eyebrow">НЕ ЗАБЫТЬ</span><h2>Список дел</h2></div><span class="counter" id="task-count">3</span></div><ul id="task-list"></ul></div>
+      <div class="panel log-panel"><div class="section-heading"><div><span class="eyebrow">ХРОНИКА</span><h2>Что произошло</h2></div></div><div id="log-list" class="log-list"></div></div>
+    </section>
+
+    <footer><span>БАЛАНС: 0%</span><span>Пауза доступна всегда · прогресс хранится на устройстве</span><button id="reset-button" type="button">Сбросить игру</button></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="intro-modal">
+    <div class="modal panel"><span class="eyebrow">ПЕРЕД НАЧАЛОМ</span><h2>Это игра о непростых буднях.</h2><p>Здесь есть темы усталости, тревоги и перегрузки. Игра не ставит диагнозов и не оценивает тебя. Можно поставить её на паузу или закрыть в любой момент — прогресс сохранится.</p><button id="start-button" class="primary-button">Понятно, начать день</button></div>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>
