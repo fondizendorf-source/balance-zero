@@ -395,3 +395,77 @@ body{
 @media(prefers-reduced-motion:reduce){
   .room-scene .rain,.room-scene.sunlight .sunbeam{animation:none!important}
 }
+
+
+/* --- Pixel-art room artwork: decorative layer only; game controls remain live --- */
+.room-scene{
+  height:clamp(390px,48vw,540px);
+  min-height:390px;
+  background:#25243d!important;
+  border:3px solid #555174!important;
+  border-radius:3px!important;
+  isolation:isolate;
+  image-rendering:pixelated;
+}
+.room-scene:after{display:none!important}
+.room-art{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  z-index:0;pointer-events:none;image-rendering:pixelated;
+}
+/* The illustration already contains the furniture and window. Keep only
+   the live door, character, clutter layers, labels and clickable hotspots. */
+.room-scene>.window,
+.room-scene>.wall-clock,
+.room-scene>.ceiling-lamp,
+.room-scene>.shelf,
+.room-scene>.desk,
+.room-scene>.plant,
+.room-scene>.bed,
+.room-scene>.sunbeam,
+.room-scene>.rain{display:none!important}
+.room-scene>.door{
+  display:block!important;z-index:2;
+  right:3.5%;bottom:12%;width:12%;height:48%;
+  border:6px solid #76543e;border-bottom:0;border-radius:2px 2px 0 0;
+  background:linear-gradient(90deg,#80583d,#b17b50 48%,#704a36);
+  box-shadow:inset 5px 0 0 #513a31,4px 0 0 #202b38;
+}
+.room-scene>.door:before{background:linear-gradient(135deg,#263c51,#142236);border-color:#503b31}
+.room-scene>.door:after{background:linear-gradient(135deg,#9a704b,#65452f);border-color:#503b31}
+.room-scene>.door .door-handle{background:#f2cb83}
+.room-scene>.character{z-index:4}
+.room-scene>.room-mess,.room-scene>.room-trash,.room-scene>.room-clutter{z-index:3}
+.room-scene>.scene-vignette{z-index:1;pointer-events:none}
+.room-scene>.mood-atmosphere{z-index:2;pointer-events:none;mix-blend-mode:soft-light}
+.room-scene>.room-caption{
+  left:3%;bottom:4%;max-width:44%;
+  z-index:5;padding:9px 12px;
+  border:2px solid #696087;border-radius:3px;
+  background:#111329e8;box-shadow:3px 3px 0 #090b18;
+  text-shadow:none;backdrop-filter:none;
+}
+.room-scene>.scene-action-label{
+  left:3%;right:auto;top:4%;z-index:6;
+  border:2px solid #696087;border-radius:3px;
+  background:#111329e8;color:#f0c48d;backdrop-filter:none;
+}
+.room-scene>.room-hotspot{z-index:8;border:2px solid #82709a;border-radius:3px;
+  background:#17172eeF;color:#f4eadb;box-shadow:3px 3px 0 #090b18;backdrop-filter:none}
+.room-scene>.room-hotspot span{color:#f0bd7d}
+.room-scene>.room-hotspot:hover{border-color:#f0bd7d;background:#2b2945}
+@media(max-width:760px){
+  .room-scene{height:390px;min-height:390px}
+  .room-scene>.room-caption{max-width:55%;left:2%;bottom:2%;padding:7px 8px}
+  .room-scene>.room-caption b{font-size:11px}
+  .room-scene>.room-hotspot{font-size:9px;padding:7px 8px}
+  .room-scene>.hotspot-door{right:2%;bottom:17%}
+  .room-scene>.hotspot-clean{left:32%;bottom:4%}
+  .room-scene>.hotspot-cook{right:2%;bottom:4%}
+  .room-scene>.hotspot-rest{left:2%;bottom:4%}
+  .room-scene>.hotspot-sleep{left:2%;bottom:20%}
+}
+@media(max-width:390px){
+  .room-scene{height:370px;min-height:370px}
+  .room-scene>.room-hotspot{font-size:8px;padding:6px}
+}
