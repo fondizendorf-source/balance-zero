@@ -299,12 +299,12 @@
         if(character)character.className="character anim-enter";
         if(door)door.classList.remove("open");
         setLocation("home");
-        if($("scene-action-label"))$("scene-action-label").textContent="ВОЗВРАЩЕНИЕ ДОМОЙ";
+        setScene("morning","ВОЗВРАЩЕНИЕ ДОМОЙ");
         render();
       },1050);
     }
     if(name==="shop"){
-      setTimeout(()=>{setLocation("home");render();},900);
+      setTimeout(()=>{setLocation("home");setScene("morning","ВОЗВРАЩЕНИЕ ДОМОЙ");render();},900);
     }
     addLog(message);setEvent(message);triggerEvent();
     if(isRedZone())setEvent("Красная зона: часть дел лучше отложить. Отдых и восстановление доступны.");
