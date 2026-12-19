@@ -66,3 +66,24 @@
 .room-scene.anxiety-critical .mood-atmosphere:after{animation:anxiety-grain 4s steps(2,end) infinite}
 @keyframes anxiety-grain{0%,100%{transform:translate(0,0);opacity:var(--anxiety-noise)}50%{transform:translate(1px,-1px);opacity:calc(var(--anxiety-noise) * 1.35)}}
 @media(prefers-reduced-motion:reduce){.mood-atmosphere,.mood-atmosphere:after{animation:none!important;transition:none!important}}
+
+
+/* --- Живая квартира: дождь, дневной свет и лампа --- */
+.ceiling-lamp{position:absolute;z-index:2;left:53%;top:0;width:2px;height:40px;background:#756b5a}
+.ceiling-lamp i{position:absolute;left:-12px;bottom:-5px;width:26px;height:10px;border-radius:0 0 15px 15px;background:#8b7b62}
+.ceiling-lamp b{position:absolute;left:-30px;top:39px;width:62px;height:56px;border-radius:50%;background:radial-gradient(ellipse,rgba(242,192,119,.0) 0%,rgba(242,192,119,.0) 55%,transparent 72%);transition:background .8s,filter .8s}
+.room-scene .rain{opacity:.42;transition:opacity 1s;animation:rain-drift 2.8s linear infinite}
+@keyframes rain-drift{from{transform:translateY(-8px)}to{transform:translateY(12px)}}
+.room-scene.weather-heavy .rain{opacity:.95;animation-duration:1.15s;background:repeating-linear-gradient(105deg,transparent 0 8px,#c3d0d733 9px 10px,transparent 11px 17px)}
+.room-scene.weather-clear .rain{opacity:.08;animation-duration:5s}
+.sunbeam{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 10%,rgba(255,215,153,.48) 43%,rgba(255,215,153,.06) 70%,transparent 85%);transform:translateX(-20%);transition:opacity 1.2s}
+.room-scene.sunlight .sunbeam{opacity:.8;animation:sun-breathe 7s ease-in-out infinite alternate}
+@keyframes sun-breathe{from{opacity:.42;transform:translateX(-25%)}to{opacity:.9;transform:translateX(5%)}}
+.room-scene.sunlight .window{background:linear-gradient(#8b9b9b,#4e6060);box-shadow:0 0 34px rgba(238,193,129,.25)}
+.room-scene.sunlight .ceiling-lamp b{background:radial-gradient(ellipse,rgba(242,192,119,.15),transparent 72%)}
+.room-scene:not(.sunlight) .ceiling-lamp b{background:radial-gradient(ellipse,rgba(242,192,119,.12),transparent 72%)}
+.room-scene.lamp-flicker .ceiling-lamp b{background:radial-gradient(ellipse,rgba(242,192,119,.34),rgba(242,192,119,.05) 55%,transparent 75%);animation:lamp-flicker 5.2s steps(1,end) infinite}
+@keyframes lamp-flicker{0%,12%,14%,48%,51%,100%{opacity:1;filter:brightness(1)}13%,49%{opacity:.35;filter:brightness(.5)}50%{opacity:.65;filter:brightness(.75)}}
+.room-scene.weather-heavy .window{filter:saturate(.55) brightness(.78)}
+.room-scene.weather-clear .window{filter:saturate(1.15) brightness(1.18)}
+@media(prefers-reduced-motion:reduce){.room-scene .rain,.room-scene.sunlight .sunbeam,.room-scene.lamp-flicker .ceiling-lamp b{animation:none!important}}
