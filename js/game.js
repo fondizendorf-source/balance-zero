@@ -144,9 +144,11 @@
   }
   function advanceTime(minutes){
     const before=Math.floor((state.hour*60+state.minute)/60);
-    let total=state.hour*60+state.minute+minutes;
+    const current=state.hour*60+state.minute;
+    let total=Math.min(23*60,current+minutes);
+    const elapsed=total-current;
     state.hour=Math.floor(total/60);state.minute=total%60;
-    state.time=Math.max(0,state.time-minutes/60);
+    state.time=Math.max(0,state.time-elapsed/60);
     const hoursPassed=Math.floor(total/60)-before;
     if(hoursPassed>0)state.order=clamp(state.order-hoursPassed*1.15);
   }
