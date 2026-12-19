@@ -96,7 +96,7 @@ export default function App() {
   return (
     <KeyboardAvoidingView style={styles.root} behavior={Platform.OS==="ios"?"padding":undefined}>
       <StatusBar barStyle="light-content"/>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.content,Platform.OS==="android"&&{paddingTop:(StatusBar.currentHeight??24)+12,paddingBottom:48}]} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
           <View style={styles.brand}><View style={styles.logo}><Text style={styles.logoText}>0%</Text></View><View><Text style={styles.brandTitle}>БАЛАНС</Text><Text style={styles.brandSub}>СИМУЛЯТОР ОБЫЧНОЙ ЖИЗНИ</Text></View></View>
           <View style={styles.dayBadge}><Text style={styles.dayText}>ДЕНЬ {game.day}</Text><Text style={styles.clock}>{clock(game)}</Text></View>
