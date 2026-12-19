@@ -711,3 +711,9 @@ footer button:focus-visible,.action-card:focus-visible,.room-hotspot:focus-visib
 @media(prefers-reduced-motion:reduce){
   .location-nav button,.room-panel>.actions-section .action-card{transition:none!important}
 }
+
+/* Keep the in-world location caption clear of the character and hotspot row. */
+.room-scene>.room-caption{top:auto;bottom:31%;left:2%;max-width:34%;width:34%}
+@media(max-width:760px){
+  .room-scene>.room-caption{top:auto;bottom:34%;left:2%;width:42%;max-width:42%}
+}
