@@ -585,3 +585,53 @@ body.critical-zone .room-scene>.scene-action-label{border-color:#a75f60;color:#f
 @media(prefers-reduced-motion:reduce){
   .event-choice{transition:none}
 }
+
+
+/* --- Restore the playable interface below the room --- */
+.event-card{display:flex!important}
+.actions-section{display:block!important}
+.bottom-grid{display:grid!important}
+.event-card{align-items:flex-start;flex-wrap:wrap;gap:12px}
+.event-card>div:nth-child(2){flex:1;min-width:0}
+.event-choices{display:flex;flex-wrap:wrap;gap:8px;width:100%;padding-left:46px;margin-top:4px}
+.event-choice{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.actions-section{margin:0 0 18px}
+.actions-section>.section-heading{margin-bottom:12px}
+.bottom-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#task-list li>span{min-width:0;overflow-wrap:anywhere}
+footer button{border:1px solid #48515e;background:#1b2430;color:#c9d3dc;border-radius:3px;padding:8px 11px;font:600 10px Manrope;cursor:pointer}
+footer button:focus-visible,.action-card:focus-visible,.room-hotspot:focus-visible{outline:2px solid #e8b477;outline-offset:3px}
+@media(max-width:760px){
+  .event-card{display:flex!important;padding:12px;margin:0 0 16px;gap:9px}
+  .event-card>div:nth-child(2){min-width:calc(100% - 48px)}
+  .event-card p{font-size:12px;line-height:1.45}
+  .event-choices{padding:0;display:grid;grid-template-columns:1fr;width:100%;gap:7px}
+  .event-choice{width:100%;min-height:42px;padding:9px 10px;font-size:11px;text-align:left}
+  .actions-section{display:block!important;margin:0 0 16px}
+  .actions-section>.section-heading{align-items:flex-end;margin-bottom:10px}
+  .actions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .action-card{min-width:0;min-height:90px;padding:10px}
+  .action-name{overflow-wrap:anywhere}
+  .action-card small{font-size:9px;line-height:1.35}
+  .bottom-grid{display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px}
+  .tasks-panel,.log-panel{min-width:0;padding:13px}
+  #task-list li{align-items:flex-start;line-height:1.4}
+  #task-list input{flex:none;margin-top:2px;width:16px;height:16px}
+  .log-list{max-height:220px}
+  footer{align-items:flex-start}
+  footer span:nth-child(2){flex:1;min-width:150px}
+}
+@media(max-width:360px){
+  .app{padding-left:7px;padding-right:7px}
+  .topbar-tools{gap:5px}
+  .day-chip{gap:6px;font-size:9px}
+  .stats-toggle{font-size:9px;padding:7px 8px}
+  .room-scene>.room-hotspot{font-size:8px;padding:5px 3px}
+  .action-card{min-height:86px;padding:8px}
+  .action-name{font-size:10px}
+  .action-card small{font-size:8px}
+  .event-icon{width:30px;height:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .event-choice,.action-card,footer button{transition:none!important}
+}
