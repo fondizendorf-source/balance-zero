@@ -70,7 +70,7 @@
     street:{label:"УЛИЦА",art:"assets/location-street.svg",mobile:"assets/location-street.svg",caption:"Небольшой путь между делами.",weather:"ГОРОД ЖИВЁТ СВОЕЙ ЖИЗНЬЮ",status:"ТЫ НА УЛИЦЕ"}
   };
   const locationActions={
-    home:["work","clean","cook","rest","scroll","tasks","shop","plan","sleep"],
+    home:["scroll","tasks","shop","plan"],
     work:["work","tasks","plan","rest","scroll"],
     shop:["shop","rest","plan"],
     street:["shop","rest","scroll","plan"]
