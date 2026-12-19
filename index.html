@@ -16,7 +16,7 @@
     </header>
 
     <section class="room-panel panel">
-      <div class="room-topline"><span>МОЯ КОМНАТА</span><span id="clock">08:00</span></div>
+      <div class="room-topline"><span id="location-name">ДОМ</span><span id="clock">08:00</span></div>
       <div class="room-scene" id="room-scene" aria-label="Интерактивная комната">
         <picture class="room-art-picture"><source media="(max-width: 760px)" srcset="assets/room-night-mobile.svg"><img class="room-art" src="assets/room-night.svg" alt="" aria-hidden="true"></picture>
         <div class="window"><div class="sunbeam"></div><div class="rain"></div><div class="city"></div></div>
@@ -30,6 +30,16 @@
         <div class="room-mess" aria-hidden="true"><i class="laundry"></i><b class="papers"></b><span class="dishes"></span></div>
         <div class="scene-vignette"></div><div class="mood-atmosphere" id="mood-atmosphere"></div>
         <div class="scene-action-label" id="scene-action-label">ДОМ · 08:00</div>
+        <nav class="location-nav" aria-label="Локации">
+          <button type="button" data-location="home" aria-pressed="true">⌂ Дом</button>
+          <button type="button" data-location="work" aria-pressed="false">▣ Работа</button>
+          <button type="button" data-location="shop" aria-pressed="false">▤ Магазин</button>
+          <button type="button" data-location="street" aria-pressed="false">↗ Улица</button>
+          <button type="button" id="journal-toggle" aria-controls="world-journal" aria-expanded="false">☷ Дела</button>
+        </nav>
+        <section class="event-card panel" id="event-card">
+          <div class="event-icon">!</div><div><span class="eyebrow">СОБЫТИЕ</span><p id="event-text">Телефон молчит. Подозрительно.</p></div><div class="event-choices" id="event-choices"></div>
+        </section>
         <div class="character anim-idle" id="character" aria-hidden="true">
           <div class="char-shadow"></div><div class="char-head"><i class="char-hair"></i><i class="char-face"></i></div>
           <div class="char-body"><i class="char-arm arm-left"></i><i class="char-arm arm-right"></i></div>
@@ -45,6 +55,25 @@
         <button class="room-hotspot hotspot-sleep" id="hotspot-sleep" type="button"><span>Z</span> Спать</button>
       </div>
       <div class="room-footer"><span><i class="dot"></i> <b id="home-status">ТЫ ДОМА</b></span><span id="weather">ДОЖДЬ ЗА ОКНОМ</span></div>
+      <section class="actions-section">
+        <div class="section-heading"><div><span class="eyebrow">ВЗАИМОДЕЙСТВУЙ С МИРОМ</span><h2>Доступные действия</h2></div><span class="hint">Выбирай без спешки</span></div>
+        <div class="actions-grid">
+          <button class="action-card" data-action="work"><span class="action-icon">▣</span><span class="action-name">Работать</span><small>−30 сил · +45 ₽</small></button>
+          <button class="action-card" data-action="clean"><span class="action-icon">⌂</span><span class="action-name">Убраться</span><small>−25 сил · порядок ↑</small></button>
+          <button class="action-card" data-action="cook"><span class="action-icon">♨</span><span class="action-name">Приготовить еду</span><small>−10 сил · −8 ₽</small></button>
+          <button class="action-card" data-action="rest"><span class="action-icon">☾</span><span class="action-name">Передохнуть</span><small>+20 сил · +настроение</small></button>
+          <button class="action-card" data-action="scroll"><span class="action-icon">▤</span><span class="action-name">Посидеть в сети</span><small>−5 сил · время −</small></button>
+          <button class="action-card" data-action="tasks"><span class="action-icon">✓</span><span class="action-name">Разобрать задачи</span><small>−12 сил · тревога ↓</small></button>
+          <button class="action-card" data-action="shop"><span class="action-icon">▧</span><span class="action-name">Сходить в магазин</span><small>−5 сил · −20 ₽</small></button>
+          <button class="action-card" data-action="plan"><span class="action-icon">▤</span><span class="action-name">Спланировать</span><small>−3 силы · тревога ↓ · 20 мин</small></button>
+          <button class="action-card" data-action="sleep"><span class="action-icon">Z</span><span class="action-name">Лечь спать</span><small>Завершить день</small></button>
+        </div>
+      </section>
+      <section class="bottom-grid" id="world-journal">
+        <div class="panel tasks-panel"><div class="section-heading"><div><span class="eyebrow">ЗАПИСИ В ТЕЛЕФОНЕ</span><h2>Список дел</h2></div><span class="counter" id="task-count">3</span></div><ul id="task-list"></ul><form class="add-task-form" id="add-task-form"><input id="new-task" type="text" maxlength="64" placeholder="Добавить своё дело…" aria-label="Новое дело"><button type="submit" aria-label="Добавить дело">+</button></form></div>
+        <div class="panel log-panel"><div class="section-heading"><div><span class="eyebrow">ПАМЯТЬ ДНЯ</span><h2>Что произошло</h2></div></div><div id="log-list" class="log-list"></div></div>
+      </section>
+      <footer><span>БАЛАНС: 0%</span><span>Пауза доступна всегда · прогресс хранится на устройстве</span><button id="reset-button" type="button">Сбросить игру</button></footer>
     </section>
 
     <section class="resources" id="resources-panel" aria-label="Статистика персонажа" aria-hidden="true">
@@ -54,31 +83,8 @@
       </div>
     </section>
 
-    <section class="event-card panel" id="event-card">
-      <div class="event-icon">!</div><div><span class="eyebrow">СЕЙЧАС</span><p id="event-text">Телефон молчит. Подозрительно.</p></div><div class="event-choices" id="event-choices"></div>
-    </section>
+    
 
-    <section class="actions-section">
-      <div class="section-heading"><div><span class="eyebrow">ВЫБЕРИ СЛЕДУЮЩИЙ ШАГ</span><h2>Что будем делать?</h2></div><span class="hint">Время не ждёт</span></div>
-      <div class="actions-grid">
-        <button class="action-card" data-action="work"><span class="action-icon">▣</span><span class="action-name">Работать</span><small>−30 сил · +45 ₽</small></button>
-        <button class="action-card" data-action="clean"><span class="action-icon">⌂</span><span class="action-name">Убраться</span><small>−25 сил · порядок ↑</small></button>
-        <button class="action-card" data-action="cook"><span class="action-icon">♨</span><span class="action-name">Приготовить еду</span><small>−10 сил · −8 ₽</small></button>
-        <button class="action-card" data-action="rest"><span class="action-icon">☾</span><span class="action-name">Передохнуть</span><small>+20 сил · +настроение</small></button>
-        <button class="action-card" data-action="scroll"><span class="action-icon">▤</span><span class="action-name">Посидеть в сети</span><small>−5 сил · время −</small></button>
-        <button class="action-card" data-action="tasks"><span class="action-icon">✓</span><span class="action-name">Разобрать задачи</span><small>−12 сил · тревога ↓</small></button>
-        <button class="action-card" data-action="shop"><span class="action-icon">▧</span><span class="action-name">Сходить в магазин</span><small>−5 сил · −20 ₽</small></button>
-        <button class="action-card" data-action="plan"><span class="action-icon">▤</span><span class="action-name">Спланировать</span><small>−3 силы · тревога ↓ · 20 мин</small></button>
-        <button class="action-card" data-action="sleep"><span class="action-icon">Z</span><span class="action-name">Лечь спать</span><small>Завершить день</small></button>
-      </div>
-    </section>
-
-    <section class="bottom-grid">
-      <div class="panel tasks-panel"><div class="section-heading"><div><span class="eyebrow">НЕ ЗАБЫТЬ</span><h2>Список дел</h2></div><span class="counter" id="task-count">3</span></div><ul id="task-list"></ul><form class="add-task-form" id="add-task-form"><input id="new-task" type="text" maxlength="64" placeholder="Добавить своё дело…" aria-label="Новое дело"><button type="submit" aria-label="Добавить дело">+</button></form></div>
-      <div class="panel log-panel"><div class="section-heading"><div><span class="eyebrow">ХРОНИКА</span><h2>Что произошло</h2></div></div><div id="log-list" class="log-list"></div></div>
-    </section>
-
-    <footer><span>БАЛАНС: 0%</span><span>Пауза доступна всегда · прогресс хранится на устройстве</span><button id="reset-button" type="button">Сбросить игру</button></footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

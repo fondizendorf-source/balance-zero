@@ -10,7 +10,7 @@
     {key:"anxiety",label:"Тревога",icon:"∿",color:"#d77a70",inverse:true}
   ];
   const initial = () => ({
-    day:1,hour:8,minute:0,energy:75,mood:65,money:120,time:15,order:58,anxiety:22,
+    day:1,hour:8,minute:0,energy:75,mood:65,money:120,time:15,order:58,anxiety:22,location:"home",
     tasks:[
       {id:1,text:"Ответить на рабочее сообщение",done:false,dueDay:1},
       {id:2,text:"Купить продукты",done:false,dueDay:1},
@@ -62,6 +62,43 @@
     const character=$("character");if(character)character.className="character anim-"+name;
     if($("scene-action-label"))$("scene-action-label").textContent=label;
     setTimeout(()=>scene.classList.remove("scene-changing"),650);
+  }
+  const locationMeta={
+    home:{label:"ДОМ",art:"assets/room-night.svg",mobile:"assets/room-night-mobile.svg",caption:"Твоя точка возвращения.",weather:"ДОМАШНЯЯ ОБСТАНОВКА",status:"ТЫ ДОМА"},
+    work:{label:"РАБОТА",art:"assets/location-work.svg",mobile:"assets/location-work.svg",caption:"Рабочий день — только одна часть жизни.",weather:"РАБОЧЕЕ ПРОСТРАНСТВО",status:"ТЫ НА РАБОТЕ"},
+    shop:{label:"МАГАЗИН",art:"assets/location-shop.svg",mobile:"assets/location-shop.svg",caption:"Покупки тоже требуют времени и сил.",weather:"СПИСОК ПОКУПОК В ГОЛОВЕ",status:"ТЫ В МАГАЗИНЕ"},
+    street:{label:"УЛИЦА",art:"assets/location-street.svg",mobile:"assets/location-street.svg",caption:"Небольшой путь между делами.",weather:"ГОРОД ЖИВЁТ СВОЕЙ ЖИЗНЬЮ",status:"ТЫ НА УЛИЦЕ"}
+  };
+  const locationActions={
+    home:["scroll","tasks","shop","plan"],
+    work:["tasks","plan","rest","scroll"],
+    shop:["shop","rest","plan"],
+    street:["shop","rest","scroll","plan"]
+  };
+  function applyLocation(name){
+    const meta=locationMeta[name]||locationMeta.home;
+    const scene=$("room-scene");if(!scene)return;
+    scene.classList.remove("location-home","location-work","location-shop","location-street");
+    scene.classList.add("location-"+(locationMeta[name]?name:"home"));
+    const img=scene.querySelector(".room-art");
+    const source=scene.querySelector(".room-art-picture source");
+    if(img&&img.getAttribute("src")!==meta.art)img.setAttribute("src",meta.art);
+    if(source&&source.getAttribute("srcset")!==meta.mobile)source.setAttribute("srcset",meta.mobile);
+    if($("location-name"))$("location-name").textContent=meta.label;
+    if($("scene-action-label"))$("scene-action-label").textContent=meta.label+" · "+clock();
+    if($("home-status"))$("home-status").textContent=meta.status;
+    if($("weather")&&name!=="home")$("weather").textContent=meta.weather;
+    document.querySelectorAll("[data-location]").forEach(button=>{
+      const active=button.dataset.location===(locationMeta[name]?name:"home");
+      button.setAttribute("aria-pressed",String(active));
+    });
+    if($("room-mood")&&name!=="home")$("room-mood").textContent=meta.caption;
+  }
+  function setLocation(name){
+    if(!locationMeta[name])name="home";
+    state.location=name;
+    applyLocation(name);
+    save();
   }
   function isRedZone(){return state.energy<12||state.mood<15||state.anxiety>=86;}
   function normalize(){
@@ -136,8 +173,11 @@
     if($("clock"))$("clock").textContent=clock();
     if($("room-mood"))$("room-mood").textContent=isRedZone()?"Система просит снизить нагрузку. Можно сделать паузу.":state.order<25?"Кажется, комнате давно нужна уборка.":state.energy<20?"Сегодня лучше никуда не торопиться.":state.mood>75?"Кажется, сегодня неплохой день.":"Новый день. Можно не спешить.";
     if($("weather"))$("weather").textContent=state.mood>72&&state.anxiety<40?"СОЛНЕЧНЫЙ СВЕТ":state.anxiety>65||state.mood<30?"СИЛЬНЫЙ ДОЖДЬ":"ЗА ОКНОМ СВОЯ ЖИЗНЬ";
+    applyLocation(state.location||"home");
+    const availableActions=locationActions[state.location]||locationActions.home;
     document.querySelectorAll("[data-action]").forEach(btn=>{
-      const name=btn.dataset.action;btn.disabled=!canPerform(name);
+      const name=btn.dataset.action;btn.hidden=!availableActions.includes(name);
+      btn.disabled=!canPerform(name);
       btn.title=btn.disabled&&name!=="sleep"?"Не хватает времени, сил или денег": "";
     });
     renderEvent();
@@ -249,6 +289,7 @@
     const message=action.run();
     advanceTime(action.minutes);normalize();
     setScene(action.scene,clock()+" · "+action.label);
+    setLocation(name==="work"?"work":name==="shop"?"shop":"home");
     if(name==="work"){
       const character=$("character"),door=$("room-door");
       if(character)character.className="character anim-exit";
@@ -257,9 +298,13 @@
       setTimeout(()=>{
         if(character)character.className="character anim-enter";
         if(door)door.classList.remove("open");
-        if($("home-status"))$("home-status").textContent="ТЫ ДОМА";
-        if($("scene-action-label"))$("scene-action-label").textContent="ВОЗВРАЩЕНИЕ ДОМОЙ";
+        setLocation("home");
+        setScene("morning","ВОЗВРАЩЕНИЕ ДОМОЙ");
+        render();
       },1050);
+    }
+    if(name==="shop"){
+      setTimeout(()=>{setLocation("home");setScene("morning","ВОЗВРАЩЕНИЕ ДОМОЙ");render();},1400);
     }
     addLog(message);setEvent(message);triggerEvent();
     if(isRedZone())setEvent("Красная зона: часть дел лучше отложить. Отдых и восстановление доступны.");
@@ -274,7 +319,7 @@
     if(state.day%7===0){state.money=Math.max(0,state.money-30);addLog("Бытовые расходы: −30 ₽.");}
     addLog("Наступил новый день. Сон помог восстановить часть сил.");
     setEvent("День "+state.day+". Начинаем сначала — с новым опытом.");
-    save();render();setTimeout(()=>setScene("morning","08:00 · НОВОЕ УТРО"),850);
+    setLocation("home");save();render();setTimeout(()=>setScene("morning","08:00 · НОВОЕ УТРО"),850);
     showToast("Новый день начался.");
   }
   const statsPanel=$("resources-panel"),statsToggle=$("stats-toggle");
@@ -291,6 +336,15 @@
   if(statsPanel)statsPanel.addEventListener("click",e=>{if(e.target===statsPanel)setStatsOpen(false);});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&statsPanel&&statsPanel.classList.contains("stats-open"))setStatsOpen(false);});
   document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>perform(btn.dataset.action)));
+  document.querySelectorAll("[data-location]").forEach(button=>button.addEventListener("click",()=>{
+    setLocation(button.dataset.location);render();
+  }));
+  if($("journal-toggle"))$("journal-toggle").addEventListener("click",()=>{
+    const panel=document.querySelector(".room-panel");
+    const open=panel.classList.toggle("journal-open");
+    $("journal-toggle").setAttribute("aria-expanded",String(open));
+    if(open)$("world-journal").scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
   [["hotspot-work","work"],["hotspot-clean","clean"],["hotspot-cook","cook"],["hotspot-rest","rest"],["hotspot-sleep","sleep"]].forEach(([id,action])=>{
     const el=$(id);if(el)el.addEventListener("click",()=>perform(action));
   });
