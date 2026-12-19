@@ -51,7 +51,12 @@
     scene.classList.remove("time-dawn","time-day","time-evening","time-night");
     const period=state.hour<7?"night":state.hour<11?"dawn":state.hour<18?"day":state.hour<22?"evening":"night";
     scene.classList.add("time-"+period);
-    if($("character") && !$("character").className.includes("anim-")) $("character").className="character anim-idle";
+    const character=$("character");
+    if(character){
+      character.classList.toggle("state-tired",state.energy<25);
+      character.classList.toggle("state-low",state.mood<30);
+      character.classList.toggle("state-anxious",state.anxiety>75);
+    }
   }
   function renderResources(){
     $("resource-grid").innerHTML=resourceMeta.map(r=>{
@@ -93,10 +98,11 @@
     {text:"Компьютер установил обновление в самый неподходящий момент.",fn:()=>{state.time=Math.max(0,state.time-.5);state.anxiety+=4;}}
   ];
   function randomEvent(){if(Math.random()>.38)return;const e=eventPool[Math.floor(Math.random()*eventPool.length)];e.fn();setEvent(e.text);addLog(e.text);}
-  function perform(name){const action=actions[name];if(!action)return;if(name==="sleep"){setScene("sleep",clock()+" · СОН");endDay();return;}if(state.time<=0||state.hour>=23){showToast("На сегодня время закончилось. Пора отдохнуть.");return;}const message=action();if(message&&message.startsWith("Сил")||message&&message.startsWith("На ")||message&&message.startsWith("Нужно")||message.startsWith("Покупки")){showToast(message);return;}setScene(name,clock()+" · "+({work:"РАБОТА",clean:"УБОРКА",cook:"ГОТОВКА",rest:"ОТДЫХ",scroll:"В СЕТИ",tasks:"ДЕЛА",shop:"ПОКУПКИ"}[name]||"ДЕЙСТВИЕ"));spend(name==="work"?240:name==="clean"?90:name==="cook"?45:name==="rest"?60:name==="scroll"?45:name==="tasks"?50:60);state.energy=clamp(state.energy);state.mood=clamp(state.mood);state.order=clamp(state.order);state.anxiety=clamp(state.anxiety);state.money=Math.max(0,state.money);addLog(message);setEvent(message);randomEvent();if(state.energy<12){state.anxiety=clamp(state.anxiety+5);setEvent("Сил почти не осталось. Не обязательно успевать всё.");}save();render();}
+  function perform(name){const action=actions[name];if(!action)return;if(name==="sleep"){setScene("sleep",clock()+" · СОН");endDay();return;}if(state.time<=0||state.hour>=23){showToast("На сегодня время закончилось. Пора отдохнуть.");return;}const message=action();if(message&&message.startsWith("Сил")||message&&message.startsWith("На ")||message&&message.startsWith("Нужно")||message.startsWith("Покупки")){showToast(message);return;}setScene(name,clock()+" · "+({work:"РАБОТА",clean:"УБОРКА",cook:"ГОТОВКА",rest:"ОТДЫХ",scroll:"В СЕТИ",tasks:"ДЕЛА",shop:"ПОКУПКИ"}[name]||"ДЕЙСТВИЕ"));spend(name==="work"?240:name==="clean"?90:name==="cook"?45:name==="rest"?60:name==="scroll"?45:name==="tasks"?50:60);state.energy=clamp(state.energy);state.mood=clamp(state.mood);state.order=clamp(state.order);state.anxiety=clamp(state.anxiety);state.money=Math.max(0,state.money);addLog(message);setEvent(message);randomEvent();if(state.energy<12){state.anxiety=clamp(state.anxiety+5);setEvent("Сил почти не осталось. Не обязательно успевать всё.");}state.energy=clamp(state.energy);state.mood=clamp(state.mood);state.order=clamp(state.order);state.anxiety=clamp(state.anxiety);state.money=Math.max(0,state.money);state.time=Math.max(0,state.time);save();render();}
   function endDay(){state.day++;state.hour=8;state.minute=0;state.time=14;state.energy=clamp(state.energy+35);state.mood=clamp(state.mood+5);state.anxiety=clamp(state.anxiety-8);state.order=clamp(state.order-8);state.tasks=state.tasks.filter(t=>!t.done);if(state.tasks.length===0)state.tasks.push({id:Date.now(),text:"Проверить планы на новый день",done:false});if(state.day%7===0){state.money-=30;addLog("Списана еженедельная часть бытовых расходов: −30 ₽.");}addLog("Наступил новый день. Сон немного помог.");setEvent("День "+state.day+". Начинаем сначала — но уже с опытом.");save();render();setTimeout(()=>setScene("morning","08:00 · НОВОЕ УТРО"),850);showToast("Новый день начался.");}
   document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>perform(btn.dataset.action)));
   $("task-list").addEventListener("change",e=>{if(!e.target.matches("[data-task]"))return;const task=state.tasks.find(t=>t.id===Number(e.target.dataset.task));if(task){task.done=e.target.checked;state.mood=clamp(state.mood+2);save();render();}});
+  $("add-task-form").addEventListener("submit",e=>{e.preventDefault();const input=$("new-task");const text=input.value.trim();if(!text)return;if(state.tasks.length>=12){showToast("Сначала закрой несколько текущих дел.");return;}state.tasks.push({id:Date.now(),text,done:false});input.value="";addLog("Добавлено дело: "+text);save();render();showToast("Дело добавлено.");});
   $("start-button").addEventListener("click",()=>{$("intro-modal").style.display="none";state.started=true;save();});
   $("reset-button").addEventListener("click",()=>{if(confirm("Начать игру заново? Текущий прогресс будет удалён.")){state=initial();addLog("Новая история начинается.");save();render();$("intro-modal").style.display="grid";}});
   if(!state.started)$("intro-modal").style.display="grid";else $("intro-modal").style.display="none";
