@@ -1,0 +1,531 @@
+(function () {
+  "use strict";
+
+  const STORY = window.BalanceStory;
+  if (!STORY) throw new Error("Story data was not loaded.");
+  const $ = id => document.getElementById(id);
+  const SAVE_KEY = "balance-zero-visual-novel-v1";
+  const WEEKDAYS = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"];
+  const ACTIONS = {
+    prepare: { title: "Собраться", note: "20 минут · −2 энергии", minutes: 20, energy: -2, run(s) { s.flags.preparedToday = true; return "Марк собрал необходимые вещи и проверил, всё ли взял."; } },
+    breakfast: { title: "Приготовить завтрак", note: "25 минут · −120 ₽ · +8 энергии", minutes: 25, money: -120, energy: 8, run(s) { s.food = Math.max(0, s.food - 1); return "Завтрак готов. Марк поел и убрал за собой."; } },
+    tea: { title: "Сделать чай", note: "10 минут · +2 энергии", minutes: 10, energy: 2, run() { return "Чайник закипел. Марк ненадолго задержался у окна."; } },
+    eat: { title: "Перекусить", note: "15 минут · +5 энергии", minutes: 15, energy: 5, run(s) { if (s.food < 1) return null; s.food -= 1; return "Марк перекусил тем, что было в холодильнике."; }, requires(s) { return s.food > 0; } },
+    cook: { title: "Приготовить еду на несколько дней", note: "50 минут · −160 ₽ · −8 энергии", minutes: 50, money: -160, energy: -8, run(s) { s.food = Math.min(8, s.food + 3); return "На несколько приёмов пищи теперь есть готовая еда."; } },
+    rest: { title: "Немного отдохнуть", note: "30 минут · +10 энергии", minutes: 30, energy: 10, run() { return "Марк отложил дела и немного отдохнул. Время всё равно идёт."; } },
+    shower: { title: "Принять душ", note: "20 минут · −2 энергии", minutes: 20, energy: -2, run() { return "Марк привёл себя в порядок и переоделся."; } },
+    clean: { title: "Разобрать часть комнаты", note: "35 минут · −8 энергии", minutes: 35, energy: -8, run(s) { s.order = Math.min(100, s.order + 16); return "Марк разобрал часть вещей. В комнате стало немного свободнее."; } },
+    work: { title: "Поехать на работу", note: "6 часов · +1 550 ₽ · −23 энергии", minutes: 360, energy: -23, money: 1550, run(s) { s.workDays.push(s.day); return "Рабочая смена закончилась. Марк получил оплату за день и вернулся домой."; }, requires(s) { return !s.workDays.includes(s.day); } },
+    shop: { title: "Зайти в магазин", note: "45 минут · −450 ₽ · −4 энергии", minutes: 45, money: -450, energy: -4, run(s) { s.food = Math.min(8, s.food + 4); return "Марк купил продукты. На ближайшие дни есть небольшой запас."; } },
+    walk: { title: "Пройтись по району", note: "45 минут · −50 ₽ · −5 энергии", minutes: 45, money: -50, energy: -5, run() { return "Марк прошёлся по знакомым улицам и немного проветрился."; } },
+    plan: { title: "Посмотреть расписание", note: "15 минут · −1 энергия", minutes: 15, energy: -1, run(s) { s.flags.plannedToday = true; return "Марк посмотрел на оставшееся время и выбрал, что действительно важно сегодня."; } },
+    report: { title: "Поработать над отчётом", note: "55 минут · −7 энергии", minutes: 55, energy: -7, run(s) { s.flags.reportProgress = true; return "Черновик отчёта стал немного ближе к завершению."; } }
+  };
+
+  const PLACES = {
+    bed: { title: "Кровать", actions: ["rest", "sleep"] },
+    desk: { title: "Рабочий стол", actions: ["plan", "report", "prepare"] },
+    kitchen: { title: "Кухня", actions: ["breakfast", "tea", "eat", "cook"] },
+    door: { title: "За дверью", actions: ["work", "shop", "walk"] }
+  };
+  const ACTION_LIST = Object.keys(ACTIONS).map(key => ({ key, ...ACTIONS[key] }));
+
+  function initialState() {
+    return {
+      version: 1, started: false, day: 1, minutes: 8 * 60, money: 4250, energy: 72,
+      order: 68, food: 2, tasks: [
+        { id: 1, title: "Собраться и взять необходимые вещи", detail: "Перед выходом из дома", dueDay: 1, minutes: 15, energyCost: 2, moneyCost: 0, kind: "prepare", done: false },
+        { id: 2, title: "Подготовить черновик отчёта", detail: "Можно начать с первой версии", dueDay: 2, minutes: 55, energyCost: 7, moneyCost: 0, kind: "report", done: false },
+        { id: 3, title: "Купить продукты домой", detail: "Заканчиваются базовые продукты", dueDay: 2, minutes: 45, energyCost: 4, moneyCost: 450, kind: "shop", done: false }
+      ],
+      nextTaskId: 4, flags: {}, storySeen: {}, currentScene: null, randomEventToday: false,
+      readMessages: {}, answeredMessages: {}, workDays: [], relationships: { sasha: 0, irina: 0, family: 0, neighbor: 0 },
+      log: [{ day: 1, time: "08:00", message: "Марк проснулся в своей квартире. Начинается новая неделя." }],
+      lastResult: "В квартире тихо. День только начинается.", currentView: "today"
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return initialState();
+      const saved = JSON.parse(raw);
+      const base = initialState();
+      if (!saved || saved.version !== 1) return base;
+      return {
+        ...base, ...saved,
+        flags: { ...base.flags, ...(saved.flags || {}) },
+        storySeen: { ...(saved.storySeen || {}) },
+        readMessages: { ...(saved.readMessages || {}) },
+        answeredMessages: { ...(saved.answeredMessages || {}) },
+        relationships: { ...base.relationships, ...(saved.relationships || {}) },
+        tasks: Array.isArray(saved.tasks) ? saved.tasks : base.tasks,
+        log: Array.isArray(saved.log) ? saved.log.slice(0, 60) : base.log,
+        workDays: Array.isArray(saved.workDays) ? saved.workDays : [],
+        currentScene: saved.currentScene || null
+      };
+    } catch (error) {
+      console.warn("Save could not be read; starting a new game.", error);
+      return initialState();
+    }
+  }
+
+  let state = loadState();
+  let activePlace = null;
+  let toastTimer = null;
+
+  function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+  function fmtMoney(value) { return Math.round(value).toLocaleString("ru-RU") + " ₽"; }
+  function fmtClock(total) {
+    const hours = Math.floor(total / 60).toString().padStart(2, "0");
+    const mins = (total % 60).toString().padStart(2, "0");
+    return hours + ":" + mins;
+  }
+  function timePeriod() {
+    if (state.minutes < 12 * 60) return "Утро";
+    if (state.minutes < 17 * 60) return "День";
+    if (state.minutes < 21 * 60) return "Вечер";
+    return "Поздний вечер";
+  }
+  function chapter() { return STORY.chapterForDay(state.day); }
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+  }
+  function save() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      const label = $("save-label");
+      if (label) label.textContent = "Сохранено";
+    } catch (error) {
+      console.error("Could not save game progress.", error);
+      showToast("Не удалось сохранить прогресс в этом браузере.");
+    }
+  }
+  function addLog(message) {
+    state.log.unshift({ day: state.day, time: fmtClock(state.minutes), message: String(message) });
+    state.log = state.log.slice(0, 60);
+  }
+  function showToast(message) {
+    const el = $("toast");
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+  function spendTime(minutes) {
+    const next = state.minutes + minutes;
+    if (next > 22 * 60) return false;
+    state.minutes = next;
+    return true;
+  }
+  function applyEffects(effects) {
+    if (!effects) return;
+    if (effects.minutes) spendTime(effects.minutes);
+    if (typeof effects.money === "number") state.money = Math.max(0, state.money + effects.money);
+    if (typeof effects.energy === "number") state.energy = clamp(state.energy + effects.energy, 0, 100);
+    if (typeof effects.order === "number") state.order = clamp(state.order + effects.order, 0, 100);
+    if (effects.flag) state.flags[effects.flag] = true;
+    if (effects.relationship) {
+      Object.entries(effects.relationship).forEach(([name, value]) => {
+        state.relationships[name] = clamp((state.relationships[name] || 0) + value, -10, 10);
+      });
+    }
+  }
+  function showScene(scene, isRandom) {
+    state.currentScene = { ...scene, isRandom: Boolean(isRandom) };
+    activePlace = null;
+    closeInteraction();
+    renderNarrative();
+    save();
+  }
+  function maybeShowMandatoryScene() {
+    if (state.currentScene) return;
+    const scene = STORY.mandatoryScenes.find(item => item.day === state.day && !state.storySeen[item.id]);
+    if (scene) showScene(scene, false);
+  }
+  function resolveScene(index) {
+    const scene = state.currentScene;
+    if (!scene || !scene.choices || !scene.choices[index]) return;
+    const choice = scene.choices[index];
+    applyEffects(choice.effects);
+    if (scene.isRandom) state.randomEventToday = true;
+    else state.storySeen[scene.id] = true;
+    state.currentScene = null;
+    const result = choice.result || "Марк сделал выбор и продолжил день.";
+    state.lastResult = result;
+    addLog(result);
+    maybeShowMandatoryScene();
+    save();
+    render();
+    showToast(result);
+  }
+
+  function canSpend(minutes, energy, money) {
+    return state.minutes + minutes <= 22 * 60 &&
+      state.energy + Math.min(0, energy || 0) >= 0 &&
+      state.money + Math.min(0, money || 0) >= 0;
+  }
+  function runAction(key, options) {
+    const action = ACTIONS[key];
+    if (!action) return;
+    if (state.currentScene) {
+      showToast("Сначала выбери, как Марк поступит в этой ситуации.");
+      return;
+    }
+    if (action.requires && !action.requires(state)) {
+      showToast(key === "eat" ? "В холодильнике пока ничего не осталось. Можно зайти в магазин." : "Это действие сейчас недоступно.");
+      return;
+    }
+    if (key === "work" && state.workDays.includes(state.day)) {
+      showToast("На сегодня рабочая смена уже завершена.");
+      return;
+    }
+    if (!canSpend(action.minutes, action.energy || 0, action.money || 0)) {
+      showToast("На это действие сейчас не хватает времени, энергии или денег.");
+      return;
+    }
+    spendTime(action.minutes);
+    if (action.money) state.money = Math.max(0, state.money + action.money);
+    if (action.energy) state.energy = clamp(state.energy + action.energy, 0, 100);
+    const result = action.run(state);
+    if (!result) return;
+    if (key === "prepare") completeTaskKind("prepare");
+    if (key === "report") completeTaskKind("report");
+    if (key === "shop") completeTaskKind("shop");
+    state.lastResult = result;
+    addLog(result);
+    closeInteraction();
+    maybeRandomEvent();
+    render();
+    save();
+    showToast(result);
+  }
+  function completeTaskKind(kind) {
+    const task = state.tasks.find(item => item.kind === kind && !item.done);
+    if (task) task.done = true;
+  }
+  function completeTask(id) {
+    if (state.currentScene) {
+      showToast("Сначала выбери вариант в текущей сцене.");
+      return;
+    }
+    const task = state.tasks.find(item => item.id === Number(id) && !item.done);
+    if (!task) return;
+    if (!canSpend(task.minutes, -task.energyCost, -task.moneyCost)) {
+      showToast("Сейчас не хватает времени, энергии или денег для этого дела.");
+      return;
+    }
+    spendTime(task.minutes);
+    state.energy = clamp(state.energy - task.energyCost, 0, 100);
+    state.money = Math.max(0, state.money - task.moneyCost);
+    if (task.kind === "shop") state.food = Math.min(8, state.food + 4);
+    if (task.kind === "prepare") state.flags.preparedToday = true;
+    if (task.kind === "report") state.flags.reportProgress = true;
+    task.done = true;
+    const result = "Завершено дело: «" + task.title + "».";
+    state.lastResult = result;
+    addLog(result);
+    maybeRandomEvent();
+    save();
+    render();
+    showToast(result);
+  }
+  function addCustomTask(text) {
+    const title = text.trim();
+    if (!title) return;
+    if (title.length > 64) { showToast("Название дела слишком длинное."); return; }
+    if (state.tasks.length >= 24) { showToast("Сначала разберите часть текущего списка."); return; }
+    state.tasks.push({
+      id: state.nextTaskId++, title, detail: "Личное дело Марка", dueDay: state.day + 1,
+      minutes: 20, energyCost: 2, moneyCost: 0, kind: "custom", done: false
+    });
+    addLog("В список добавлено дело: «" + title + "».");
+    save();
+    render();
+  }
+
+  function maybeRandomEvent() {
+    if (state.currentScene || state.randomEventToday || state.minutes < 12 * 60) return;
+    if (Math.random() > 0.24) return;
+    const available = STORY.randomEvents.filter(item => !state.flags["random_" + item.id]);
+    if (!available.length) return;
+    const event = available[Math.floor(Math.random() * available.length)];
+    state.flags["random_" + event.id] = true;
+    showScene(event, true);
+    addLog("Случайное событие: " + event.title + ".");
+  }
+
+  function availableMessages() {
+    return STORY.messages.filter(message => message.day <= state.day);
+  }
+  function replyMessage(id, index) {
+    const message = availableMessages().find(item => item.id === id);
+    if (!message || state.answeredMessages[id]) return;
+    const reply = message.replies[index];
+    if (!reply) return;
+    if (!canSpend(reply.effects && reply.effects.minutes || 0, 0, 0)) {
+      showToast("На сегодня уже не осталось времени.");
+      return;
+    }
+    applyEffects(reply.effects);
+    state.answeredMessages[id] = true;
+    state.readMessages[id] = true;
+    state.lastResult = reply.result;
+    addLog(reply.result);
+    maybeRandomEvent();
+    save();
+    render();
+    showToast(reply.result);
+  }
+  function openPhone() {
+    state.currentView = "phone";
+    availableMessages().forEach(message => { state.readMessages[message.id] = true; });
+    save();
+    render();
+  }
+
+  function endDay() {
+    if (state.currentScene) {
+      showToast("Сначала заверши текущую сцену.");
+      return;
+    }
+    state.day += 1;
+    state.minutes = 8 * 60;
+    state.energy = clamp(state.energy + 28, 0, 100);
+    state.order = clamp(state.order - 3, 0, 100);
+    state.randomEventToday = false;
+    if (state.day === 7 || state.day === 14 || state.day === 21 || state.day === 28 || state.day === 35) {
+      const bill = Math.min(state.money, 350);
+      state.money -= bill;
+      addLog("Оплата бытовых расходов: −" + fmtMoney(bill) + ".");
+    }
+    addLog("Марк лёг спать. Наступил новый день.");
+    state.lastResult = "Наступило утро. Вчерашние дела остались в списке, а сегодня появились новые обстоятельства.";
+    maybeShowMandatoryScene();
+    $("confirm-modal").hidden = true;
+    save();
+    render();
+    showToast("День " + state.day + ". Начинается новое утро.");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openPlace(place) {
+    if (!PLACES[place]) return;
+    if (state.currentScene) {
+      showToast("Сначала выбери вариант в текущей сцене.");
+      return;
+    }
+    activePlace = place;
+    const panel = $("interaction-panel");
+    $("interaction-title").textContent = PLACES[place].title;
+    $("interaction-options").innerHTML = PLACES[place].actions.map(key => {
+      if (key === "sleep") return '<button class="interaction-option" type="button" data-action="sleep"><strong>Закончить день</strong><small>перейти к следующему утру</small></button>';
+      const item = ACTIONS[key];
+      const disabled = (item.requires && !item.requires(state)) || !canSpend(item.minutes, item.energy || 0, item.money || 0) ||
+        (key === "work" && state.workDays.includes(state.day));
+      return '<button class="interaction-option" type="button" data-action="' + key + '" ' + (disabled ? "disabled" : "") + '><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(item.note) + '</small></button>';
+    }).join("");
+    panel.hidden = false;
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function closeInteraction() {
+    const panel = $("interaction-panel");
+    if (panel) panel.hidden = true;
+    activePlace = null;
+  }
+
+  function renderNarrative() {
+    const scene = state.currentScene;
+    const title = $("narrative-title"), text = $("narrative-text"), type = $("narrative-type"), clock = $("narrative-clock");
+    if (!title || !text || !type || !clock) return;
+    if (scene) {
+      type.textContent = scene.type || (scene.isRandom ? "СЛУЧАЙНОЕ СОБЫТИЕ" : "ИСТОРИЯ");
+      title.textContent = scene.title;
+      text.textContent = scene.text;
+      clock.textContent = scene.time || fmtClock(state.minutes);
+      $("story-choices").innerHTML = (scene.choices || []).map((choice, index) =>
+        '<button class="story-choice" type="button" data-story-choice="' + index + '"><strong>' + escapeHTML(choice.label) + '</strong><small>' + escapeHTML(choice.note || "Выбор Марка") + '</small></button>'
+      ).join("");
+    } else {
+      type.textContent = state.day <= 3 ? "ПРОЛОГ" : chapter().short.toUpperCase();
+      title.textContent = "День продолжается";
+      text.textContent = state.lastResult || "Марк смотрит на список дел и решает, с чего начать.";
+      clock.textContent = fmtClock(state.minutes);
+      $("story-choices").innerHTML = "";
+    }
+  }
+
+  function renderTasks() {
+    const active = state.tasks.filter(task => !task.done);
+    $("task-count").textContent = String(active.length);
+    $("day-progress-label").textContent = (state.tasks.length - active.length) + " из " + state.tasks.length + " дел";
+    $("day-progress-fill").style.width = (state.tasks.length ? (state.tasks.length - active.length) / state.tasks.length * 100 : 0) + "%";
+    $("compact-task-list").innerHTML = active.slice(0, 4).map(task =>
+      '<div class="compact-task"><i></i><span>' + escapeHTML(task.title) + '</span></div>'
+    ).join("") || '<div class="empty-state">На сегодня нет обязательных дел. Можно выбрать что-нибудь для себя.</div>';
+  }
+
+  function renderTodayView() {
+    const chapterNow = chapter();
+    return '<div class="content-heading"><div><span class="eyebrow">ПОВСЕДНЕВНОСТЬ</span><h2>Сегодня у Марка</h2><p>День не обязан идти строго по плану.</p></div></div>' +
+      '<div class="content-grid">' +
+      '<div class="info-tile"><small>РАБОТА</small><strong>' + (state.workDays.includes(state.day) ? "Смена завершена" : "Смена не отмечена") + '</strong></div>' +
+      '<div class="info-tile"><small>ЕДА ДОМА</small><strong>' + state.food + ' порц. в запасе</strong></div>' +
+      '<div class="info-tile"><small>ТЕКУЩЕЕ ВРЕМЯ</small><strong>' + fmtClock(state.minutes) + ' · ' + timePeriod().toLowerCase() + '</strong></div>' +
+      '<div class="info-tile"><small>ГЛАВА</small><strong>' + escapeHTML(chapterNow.title) + '</strong></div></div>' +
+      '<div class="task-row"><span class="task-marker">↗</span><div class="task-main"><strong>Завершить день</strong><p>Когда основные дела на сегодня закончены, можно перейти к следующему утру.</p></div><button class="inline-button" type="button" data-end-day>Закончить →</button></div>' +
+      '<p class="muted-copy">Невыполненные дела не исчезают. Их можно перенести и пересмотреть позже.</p>';
+  }
+  function renderPlanView() {
+    const tasks = state.tasks.map(task => {
+      const overdue = !task.done && task.dueDay < state.day;
+      return '<div class="task-row ' + (task.done ? "is-done" : "") + '"><span class="task-marker">' + (task.done ? "✓" : (overdue ? "!" : "·")) + '</span><div class="task-main"><strong>' + escapeHTML(task.title) + '</strong><p>' + escapeHTML(task.detail || "Личное дело") + '</p><small class="task-meta">' + (task.done ? "ВЫПОЛНЕНО" : (overdue ? "ПЕРЕНЕСЕНО · " : "СРОК · ") + "ДЕНЬ " + task.dueDay) + ' · ' + task.minutes + ' МИН · −' + task.energyCost + ' ЭНЕРГИИ</small></div>' +
+        (task.done ? '<span class="task-meta">Готово</span>' : '<button class="inline-button" type="button" data-complete-task="' + task.id + '">Сделать</button>') + '</div>';
+    }).join("");
+    return '<div class="content-heading"><div><span class="eyebrow">ПЛАНИРОВАНИЕ</span><h2>Список дел</h2><p>Выбери одно дело — остальные могут подождать.</p></div></div>' +
+      (tasks || '<div class="empty-state">Список пока пуст.</div>') +
+      '<form class="form-row" id="add-task-form"><input id="new-task-input" maxlength="64" placeholder="Добавить личное дело…" aria-label="Новое личное дело"><button type="submit" aria-label="Добавить дело">+</button></form>';
+  }
+  function renderPhoneView() {
+    const messages = availableMessages().slice().reverse();
+    if (!messages.length) return '<div class="empty-state">Пока новых сообщений нет. Иногда телефон действительно молчит.</div>';
+    return '<div class="content-heading"><div><span class="eyebrow">ПЕРЕПИСКИ</span><h2>Телефон Марка</h2><p>Ответить можно не сразу — решение остаётся за Марком.</p></div></div>' +
+      messages.map(message => {
+        const answered = Boolean(state.answeredMessages[message.id]);
+        return '<article class="message-card"><span class="message-avatar">' + escapeHTML(message.avatar) + '</span><div class="message-main"><strong>' + escapeHTML(message.sender) + ' · ' + escapeHTML(message.title) + '</strong><small class="message-meta">ДЕНЬ ' + message.day + ' · ' + message.time + '</small><p>' + escapeHTML(message.text) + '</p>' +
+        (answered ? '<small class="task-meta">ОТВЕТ ОТПРАВЛЕН</small>' :
+          '<div class="message-replies">' + message.replies.map((reply, index) => '<button class="reply-button" type="button" data-reply-message="' + message.id + '" data-reply-index="' + index + '">' + escapeHTML(reply.label) + '<br><small>' + escapeHTML(reply.note || "") + '</small></button>').join("") + '</div>') +
+        '</div></article>';
+      }).join("");
+  }
+  function renderJournalView() {
+    return '<div class="content-heading"><div><span class="eyebrow">ПАМЯТЬ ДНЯ</span><h2>Записи Марка</h2><p>Короткие заметки о том, что происходило.</p></div></div>' +
+      state.log.map(item => '<div class="log-row"><time>Д' + item.day + ' · ' + escapeHTML(item.time) + '</time><span>' + escapeHTML(item.message) + '</span></div>').join("");
+  }
+  function renderView() {
+    const host = $("view-content");
+    if (!host) return;
+    const views = { today: renderTodayView, plan: renderPlanView, phone: renderPhoneView, journal: renderJournalView };
+    host.innerHTML = (views[state.currentView] || views.today)();
+    document.querySelectorAll(".view-tab").forEach(button => button.classList.toggle("active", button.dataset.view === state.currentView));
+    const unread = STORY.messages.some(message => message.day <= state.day && !state.readMessages[message.id] && !state.answeredMessages[message.id]);
+    $("unread-dot").hidden = !unread;
+  }
+  function renderSide() {
+    const ch = chapter();
+    $("chapter-name").textContent = ch.short.toUpperCase() + " · " + ch.title.toUpperCase();
+    $("chapter-title").textContent = ch.title;
+    $("chapter-description").textContent = ch.description;
+    $("day-label").textContent = "ДЕНЬ " + state.day + " / 40";
+    $("big-day-number").textContent = String(state.day).padStart(2, "0");
+    $("date-heading").textContent = WEEKDAYS[(state.day - 1) % 7];
+    $("day-period").textContent = timePeriod();
+    $("day-summary").textContent = state.day <= 3 ? "Марк привыкает к началу новой недели. Впереди обычные дела и несколько сообщений." :
+      state.day <= 10 ? "Работа, дом и личные планы не всегда помещаются в один день." :
+      "У Марка появляются новые обстоятельства. Расписание можно пересматривать.";
+    const dayInChapter = state.day - ch.start + 1;
+    const chapterLength = ch.end - ch.start + 1;
+    $("chapter-dots").innerHTML = Array.from({ length: chapterLength }, (_, index) =>
+      '<i class="' + (index + 1 < dayInChapter ? "done" : index + 1 === dayInChapter ? "current" : "") + '"></i>'
+    ).join("");
+  }
+  function render() {
+    state.energy = clamp(state.energy, 0, 100);
+    state.money = Math.max(0, state.money);
+    $("time-value").textContent = fmtClock(state.minutes);
+    $("money-value").textContent = fmtMoney(state.money);
+    $("energy-value").textContent = Math.round(state.energy) + "%";
+    $("energy-meter").style.width = state.energy + "%";
+    $("energy-meter").style.background = state.energy < 25 ? "#c98c76" : state.energy < 50 ? "#c5a36d" : "#99b99c";
+    $("home-value").textContent = state.order >= 70 ? "В порядке" : state.order >= 40 ? "Есть дела" : "Нужно разобрать";
+    $("scene-clock").textContent = fmtClock(state.minutes);
+    $("scene-heading").textContent = WEEKDAYS[(state.day - 1) % 7] + ", " + timePeriod().toLowerCase();
+    $("weather-label").textContent = ["пасмурно", "облачно", "после дождя", "тихий вечер"][(state.day + 1) % 4];
+    $("location-tag").textContent = "СЕВЕРИН · КВАРТИРА МАРКА";
+    $("room-note").textContent = state.lastResult || "В квартире тихо. День только начинается.";
+    renderNarrative();
+    renderTasks();
+    renderSide();
+    renderView();
+    if ($("interaction-panel") && activePlace) openPlace(activePlace);
+    save();
+  }
+
+  document.querySelectorAll("[data-place]").forEach(button => button.addEventListener("click", () => openPlace(button.dataset.place)));
+  $("interaction-close").addEventListener("click", closeInteraction);
+  $("interaction-options").addEventListener("click", event => {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+    if (button.dataset.action === "sleep") {
+      if (state.currentScene) return showToast("Сначала заверши текущую сцену.");
+      $("confirm-modal").hidden = false;
+      return;
+    }
+    runAction(button.dataset.action);
+  });
+  $("story-choices").addEventListener("click", event => {
+    const button = event.target.closest("[data-story-choice]");
+    if (button) resolveScene(Number(button.dataset.storyChoice));
+  });
+  $("view-content").addEventListener("click", event => {
+    const viewButton = event.target.closest("[data-open-view]");
+    if (viewButton) { state.currentView = viewButton.dataset.openView; render(); return; }
+    const endButton = event.target.closest("[data-end-day]");
+    if (endButton) { $("confirm-modal").hidden = false; return; }
+    const taskButton = event.target.closest("[data-complete-task]");
+    if (taskButton) { completeTask(taskButton.dataset.completeTask); return; }
+    const replyButton = event.target.closest("[data-reply-message]");
+    if (replyButton) { replyMessage(replyButton.dataset.replyMessage, Number(replyButton.dataset.replyIndex)); return; }
+  });
+  $("view-content").addEventListener("submit", event => {
+    if (event.target.id !== "add-task-form") return;
+    event.preventDefault();
+    addCustomTask($("new-task-input").value);
+  });
+  document.querySelectorAll(".view-tab").forEach(button => button.addEventListener("click", () => {
+    state.currentView = button.dataset.view;
+    if (state.currentView === "phone") {
+      availableMessages().forEach(message => { state.readMessages[message.id] = true; });
+    }
+    save();
+    render();
+  }));
+  document.querySelectorAll("[data-open-view]").forEach(button => button.addEventListener("click", () => {
+    state.currentView = button.dataset.openView;
+    render();
+  }));
+  $("start-button").addEventListener("click", () => {
+    state.started = true;
+    $("intro-modal").hidden = true;
+    save();
+    render();
+  });
+  $("confirm-sleep").addEventListener("click", endDay);
+  $("cancel-sleep").addEventListener("click", () => { $("confirm-modal").hidden = true; });
+  $("reset-button").addEventListener("click", () => {
+    if (!window.confirm("Начать историю заново? Сохранённый прогресс будет заменён.")) return;
+    state = initialState();
+    activePlace = null;
+    $("intro-modal").hidden = false;
+    $("confirm-modal").hidden = true;
+    maybeShowMandatoryScene();
+    save();
+    render();
+  });
+  $("save-button").addEventListener("click", () => {
+    save();
+    showToast("Прогресс сохранён в этом браузере.");
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeInteraction();
+      $("confirm-modal").hidden = true;
+    }
+  });
+
+  maybeShowMandatoryScene();
+  $("intro-modal").hidden = Boolean(state.started);
+  $("confirm-modal").hidden = true;
+  render();
+})();
