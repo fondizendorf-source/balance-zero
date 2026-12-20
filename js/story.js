@@ -369,5 +369,112 @@
     return chapters.find(chapter => day >= chapter.start && day <= chapter.end) || chapters[chapters.length - 1];
   }
 
+  const scenePresentation = {
+    "wake-1": {
+      location: "СЕВЕРИН · УЛИЦА У ДОМА",
+      background: "assets/scene-city.svg",
+      dialogue: [
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Ладно. Необязательно успеть всё сразу. Для начала просто разберусь с утром." }
+      ]
+    },
+    "message-3": {
+      location: "СЕВЕРИН · ОСТАНОВКА",
+      background: "assets/scene-stop.svg",
+      dialogue: [
+        { speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Эй, ты пропал на пару дней. Всё нормально? Не обязательно отвечать сразу — просто хотел узнать, как ты." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Я видел сообщение. Просто всё время откладывал ответ и теперь не знаю, как начать." }
+      ]
+    },
+    "day-five-5": {
+      location: "КОМНАТА МАРКА · ВЕЧЕР",
+      background: "assets/scene-evening.svg",
+      dialogue: [
+        { speaker: "Мама", portrait: "assets/portrait-mom.svg", text: "Привет. Ничего срочного, просто давно не слышала тебя. Как проходит неделя?" },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "По-разному. Дел накопилось, но я расскажу. Рад, что ты позвонила." }
+      ]
+    },
+    "day-nine-9": {
+      location: "РАБОТА · КОРИДОР",
+      background: "assets/scene-work.svg",
+      dialogue: [
+        { speaker: "Ирина", portrait: "assets/portrait-irina.svg", text: "Марк, я посмотрела статус отчёта. Не хочу торопить — давай просто договоримся о сроке, который действительно получится выдержать." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Спасибо. Я как раз пытался понять, как лучше распределить оставшуюся работу." }
+      ]
+    },
+    "day-nine-on-time-9": {
+      location: "РАБОТА · ПЕРЕГОВОРНАЯ",
+      background: "assets/scene-work.svg",
+      dialogue: [
+        { speaker: "Ирина", portrait: "assets/portrait-irina.svg", text: "Я прочитала черновик. Основа уже есть — осталось уточнить пару моментов. Давай разберём их без спешки." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Хорошо. Я отметил места, по которым хотел бы задать вопросы." }
+      ]
+    },
+    "chapter-four-25": {
+      location: "КОФЕЙНЯ · У ОКНА",
+      background: "assets/scene-cafe.svg",
+      dialogue: [
+        { speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Я заметил, что ты в последнее время реже выходишь на связь. Не собираюсь вытягивать из тебя объяснения. Просто я рядом." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Я пока сам не очень понимаю, что сказать. Иногда даже обычные вещи требуют больше сил, чем раньше." },
+        { speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Тогда не будем искать готовый ответ. Можем просто посидеть здесь." }
+      ]
+    },
+    "chapter-four-30": {
+      location: "ГОРОД · НЕБОЛЬШАЯ КОФЕЙНЯ",
+      background: "assets/scene-cafe.svg",
+      dialogue: [
+        { speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Я не всегда понимаю, когда лучше написать. Не хочу мешать, но и исчезать совсем не хочется." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Можно иногда писать первым. Даже если я отвечу не сразу, это не значит, что я не рад сообщению." }
+      ]
+    },
+    "chapter-four-27": {
+      location: "ЦЕНТР · РЕСЕПШЕН",
+      background: "assets/scene-work.svg",
+      dialogue: [
+        { speaker: "Администратор", portrait: "assets/portrait-irina.svg", text: "На первой встрече можно просто рассказать, что привело вас сюда. Не нужно заранее подбирать правильные слова." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Понял. Мне важно сначала узнать, как всё устроено." }
+      ]
+    }
+  };
+
+  Object.entries(scenePresentation).forEach(([id, presentation]) => {
+    const scene = mandatoryScenes.find(item => item.id === id);
+    if (scene) Object.assign(scene, presentation);
+  });
+
+  const randomPresentation = {
+    "neighbor-help": { location: "ПОДЪЕЗД · ЛЕСТНИЧНАЯ ПЛОЩАДКА", background: "assets/scene-work.svg", dialogue: [{ speaker: "Сосед", portrait: "assets/portrait-irina.svg", text: "Марк, привет! Не выручишь на минуту? Одному неудобно нести коробку." }] },
+    "good-message": { location: "СЕВЕРИН · УЛИЦА", background: "assets/scene-city.svg", dialogue: [{ speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Увидел вывеску и сразу вспомнил нашу прошлую прогулку. Как ты?" }] },
+    "small-delay": { location: "РАБОТА · КОРИДОР", background: "assets/scene-work.svg", dialogue: [{ speaker: "Ирина", portrait: "assets/portrait-irina.svg", text: "Встречу перенесли на завтра. Сегодня можно не спешить к назначенному времени." }] },
+    "market-choice": { location: "ЦЕНТР · КНИЖНЫЙ РАЗВАЛ", background: "assets/scene-stop.svg", dialogue: [{ speaker: "Продавец", portrait: "assets/portrait-mom.svg", text: "Забирайте, если любите рассказы. Книги хорошие, просто полка освобождается." }] },
+    "quiet-evening": { location: "СЕВЕРИН · ВЕЧЕРНИЙ ГОРОД", background: "assets/scene-evening.svg", dialogue: [{ speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Сегодня можно никуда не торопиться. Пожалуй, это тоже неплохой план." }] }
+  };
+  randomEvents.forEach(event => {
+    if (randomPresentation[event.id]) Object.assign(event, randomPresentation[event.id]);
+  });
+
+  const choiceAftermath = {
+    "wake-1": [
+      { title: "У выхода", location: "ПОДЪЕЗД · СЕВЕРИН", background: "assets/scene-stop.svg", after: "Марк закрывает дверь и на секунду задерживается на лестничной площадке. Утро уже началось, но впереди ещё целый день. В кармане вибрирует телефон." },
+      { title: "Сообщение от Саши", location: "УЛИЦА · ПО ДОРОГЕ", background: "assets/scene-city.svg", after: "Марк перечитывает уведомление. Саша не требует немедленного ответа — просто оставил знак, что помнит о нём. Марк убирает телефон, решив вернуться к сообщению, когда сможет." },
+      { title: "Немного тишины", location: "СЕВЕРИН · У ДОМА", background: "assets/scene-city.svg", after: "Марк наконец поднимается. Он не стал торопить себя за эти несколько минут и теперь спокойнее смотрит на предстоящий день." }
+    ],
+    "message-3": [
+      { title: "Ответ отправлен", location: "ОСТАНОВКА · ЦЕНТР", background: "assets/scene-stop.svg", after: "Ответ появляется в переписке. Почти сразу приходит новое сообщение: Саша предлагает встретиться и не делает вид, будто между ними ничего не происходило." },
+      { title: "Договорённость", location: "УЛИЦА · ЦЕНТР", background: "assets/scene-city.svg", after: "В календаре появляется конкретный день. Теперь это не абстрактное «как-нибудь», а реальный план, который ещё можно будет согласовать." },
+      { title: "Позже", location: "СЕВЕРИН · УЛИЦА", background: "assets/scene-city.svg", after: "Марк закрывает переписку. Сообщение никуда не исчезнет. Он решает не превращать ответ в ещё один повод для самокритики." }
+    ],
+    "chapter-four-25": [
+      { title: "Разговор состоялся", location: "КОФЕЙНЯ · У ОКНА", background: "assets/scene-cafe.svg", after: "Саша не пытается заполнить паузу советами. Они некоторое время просто смотрят в окно, а разговор постепенно переходит к обычным новостям. Ничего не решилось мгновенно, но Марку стало чуть легче оставаться в разговоре." },
+      { title: "Не нужно объяснять", location: "КОФЕЙНЯ · У ОКНА", background: "assets/scene-cafe.svg", after: "Они договариваются встретиться без обязательной повестки. Саша предлагает пройтись после кофе. Марку не приходится подбирать подробное объяснение." },
+      { title: "Пауза принята", location: "ГОРОД · У КАФЕ", background: "assets/scene-city.svg", after: "Саша кивает и переводит разговор на другую тему. Он не обижается и не требует продолжения. Возможность поговорить останется, когда Марк будет готов." }
+    ]
+  };
+  Object.entries(choiceAftermath).forEach(([sceneId, aftermaths]) => {
+    const scene = mandatoryScenes.find(item => item.id === sceneId);
+    if (scene) scene.choices.forEach((choice, index) => {
+      if (aftermaths[index]) Object.assign(choice, aftermaths[index]);
+    });
+  });
+
   window.BalanceStory = { chapters, mandatoryScenes, randomEvents, messages, chapterForDay };
 })();
