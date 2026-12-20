@@ -34,7 +34,7 @@
 
   function initialState() {
     return {
-      version: 1, started: false, completed: false, day: 1, minutes: 8 * 60, money: 4250, energy: 72,
+      version: 1, started: false, completed: false, day: 1, minutes: 8 * 60, money: 4250, energy: 72, storyBeatsToday: 0,
       order: 68, food: 2, randomEventHistory: {}, missedWorkDays: [], tasks: [
         { id: 1, title: "Собраться и взять необходимые вещи", detail: "Перед выходом из дома", dueDay: 1, minutes: 15, energyCost: 2, moneyCost: 0, kind: "prepare", done: false },
         { id: 2, title: "Подготовить черновик отчёта", detail: "Первый вариант нужен Ирине до конца второго дня", dueDay: 2, deadline: true, minutes: 55, energyCost: 7, moneyCost: 0, kind: "report", done: false },
@@ -66,7 +66,8 @@
         workDays: Array.isArray(saved.workDays) ? saved.workDays : [],
         missedWorkDays: Array.isArray(saved.missedWorkDays) ? saved.missedWorkDays : [],
         randomEventHistory: saved.randomEventHistory || {}, completed: Boolean(saved.completed),
-        currentScene: saved.currentScene || null
+        currentScene: saved.currentScene || null,
+        storyBeatsToday: Number.isFinite(saved.storyBeatsToday) ? saved.storyBeatsToday : 0
       };
     } catch (error) {
       console.warn("Save could not be read; starting a new game.", error);
@@ -167,7 +168,13 @@
   function maybeShowMandatoryScene() {
     if (state.currentScene) return;
     const scene = STORY.mandatoryScenes.find(item => item.day === state.day && !state.storySeen[item.id] && (!item.requiresFlag || state.flags[item.requiresFlag]) && (!item.excludesFlag || !state.flags[item.excludesFlag]));
-    if (scene) showScene(scene, false);
+    if (scene) {
+      scene.location = scene.location || ambientLocation(state.day, 0);
+      scene.background = scene.background || ambientBackground(state.day, 0);
+      showScene(scene, false);
+    } else {
+      createAmbientScene();
+    }
   }
   function resolveScene(index) {
     const scene = state.currentScene;
@@ -177,11 +184,21 @@
     if (scene.isRandom) state.randomEventToday = true;
     else state.storySeen[scene.id] = true;
     if (scene.final) state.completed = true;
-    state.currentScene = null;
     const result = choice.result || "Марк сделал выбор и продолжил день.";
     state.lastResult = result;
+    state.storyBeatsToday = (state.storyBeatsToday || 0) + 1;
     addLog(result);
-    maybeShowMandatoryScene();
+    state.currentScene = {
+      id: "after-" + (scene.id || "scene") + "-" + state.day,
+      type: "ПОСЛЕДСТВИЯ ВЫБОРА",
+      title: "День продолжается",
+      location: ambientLocation(state.day, state.storyBeatsToday),
+      background: ambientBackground(state.day, state.storyBeatsToday),
+      time: fmtClock(state.minutes),
+      text: result + " Через некоторое время город снова напоминает о себе: транспорт идёт своим чередом, люди спешат по делам, а у Марка появляется возможность посмотреть на происходящее немного со стороны.",
+      choices: [],
+      isInterlude: true
+    };
     save();
     render();
     showToast(result);
@@ -371,6 +388,7 @@
     state.energy = clamp(state.energy + 28, 0, 100);
     state.order = clamp(state.order - 3, 0, 100);
     state.randomEventToday = false;
+    state.storyBeatsToday = 0;
     addLog("Марк лёг спать. Наступил новый день.");
     state.lastResult = "Наступило утро. Вчерашние дела остались в списке, а сегодня появились новые обстоятельства.";
     maybeShowMandatoryScene();
@@ -410,24 +428,75 @@
     activePlace = null;
   }
 
+  function ambientLocation(day, beat) {
+    const places = ["УЛИЦЫ СЕВЕРИНА", "ОСТАНОВКА · ЦЕНТР", "НЕБОЛЬШАЯ КОФЕЙНЯ", "РАБОТА · КОРИДОР", "ГОРОД · ВЕЧЕР"];
+    return places[(day + beat) % places.length];
+  }
+  function ambientBackground(day, beat) {
+    const scenes = ["assets/scene-city.svg", "assets/scene-stop.svg", "assets/scene-cafe.svg", "assets/scene-work.svg", "assets/scene-evening.svg"];
+    return scenes[(day + beat) % scenes.length];
+  }
+  function createAmbientScene() {
+    const beats = [
+      { title: "По дороге", text: "Утренний город постепенно наполняется шумом. Марк проходит мимо знакомых витрин, замечает открывающуюся пекарню и людей, которые уже куда-то опаздывают. Ничего особенного не происходит — обычный день складывается из таких коротких мгновений." },
+      { title: "Небольшая пауза", text: "На несколько минут вокруг становится спокойнее. Марк замечает, что не обязан прямо сейчас решать всё, что накопилось. Некоторые вопросы могут подождать, а некоторые постепенно проясняются сами." },
+      { title: "Ближе к вечеру", text: "Свет за окнами меняется, в транспорте становится свободнее. День оказался не совсем таким, каким представлялся утром. В памяти остаются отдельные фразы, случайные встречи и одно-два решения." }
+    ];
+    const index = Math.min(state.storyBeatsToday || 0, beats.length - 1);
+    const beat = beats[index];
+    state.currentScene = {
+      id: "ambient-" + state.day + "-" + index,
+      type: "ИСТОРИЯ · ДЕНЬ " + state.day,
+      title: beat.title,
+      text: beat.text,
+      location: ambientLocation(state.day, index),
+      background: ambientBackground(state.day, index),
+      time: fmtClock(state.minutes),
+      choices: [],
+      isInterlude: true
+    };
+    save();
+  }
+  function continueStory() {
+    if (state.completed) { showToast("История завершена. Спасибо, что прошёл её вместе с Марком."); return; }
+    if (state.currentScene && state.currentScene.choices && state.currentScene.choices.length) return;
+    state.currentScene = null;
+    if ((state.storyBeatsToday || 0) >= 2) {
+      endDay();
+      return;
+    }
+    state.storyBeatsToday = (state.storyBeatsToday || 0) + 1;
+    state.minutes = Math.min(21 * 60, state.minutes + 90);
+    createAmbientScene();
+    render();
+    save();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
   function renderNarrative() {
     const scene = state.currentScene;
     const title = $("narrative-title"), text = $("narrative-text"), type = $("narrative-type"), clock = $("narrative-clock");
     if (!title || !text || !type || !clock) return;
+    const choicesHost = $("story-choices");
     if (scene) {
       type.textContent = scene.type || (scene.isRandom ? "СЛУЧАЙНОЕ СОБЫТИЕ" : "ИСТОРИЯ");
       title.textContent = scene.title;
       text.textContent = scene.text;
       clock.textContent = scene.time || fmtClock(state.minutes);
-      $("story-choices").innerHTML = (scene.choices || []).map((choice, index) =>
+      $("location-tag").textContent = scene.location || ambientLocation(state.day, 0);
+      const art = document.querySelector(".room-art");
+      if (art && scene.background) art.src = scene.background;
+      choicesHost.innerHTML = (scene.choices || []).map((choice, index) =>
         '<button class="story-choice" type="button" data-story-choice="' + index + '"><strong>' + escapeHTML(choice.label) + '</strong><small>' + escapeHTML(choice.note || "Выбор Марка") + '</small></button>'
       ).join("");
+      if (!scene.choices || !scene.choices.length) {
+        choicesHost.innerHTML = state.completed ? '<span class="story-end-label">ИСТОРИЯ ЗАВЕРШЕНА</span>' : '<button class="continue-story-button" type="button" data-continue-story>Продолжить историю <span aria-hidden="true">→</span></button>';
+      }
     } else {
-      type.textContent = state.day <= 3 ? "ПРОЛОГ" : chapter().short.toUpperCase();
-      title.textContent = "День продолжается";
-      text.textContent = state.lastResult || "Марк смотрит на список дел и решает, с чего начать.";
+      type.textContent = "ИСТОРИЯ · ДЕНЬ " + state.day;
+      title.textContent = "История продолжается";
+      text.textContent = state.lastResult || "Город живёт своим ритмом. Следующая сцена уже близко.";
       clock.textContent = fmtClock(state.minutes);
-      $("story-choices").innerHTML = "";
+      choicesHost.innerHTML = '<button class="continue-story-button" type="button" data-continue-story>Продолжить историю <span aria-hidden="true">→</span></button>';
     }
   }
 
@@ -595,8 +664,10 @@
     $("scene-clock").textContent = fmtClock(state.minutes);
     $("scene-heading").textContent = WEEKDAYS[(state.day - 1) % 7] + ", " + timePeriod().toLowerCase();
     $("weather-label").textContent = ["пасмурно", "облачно", "после дождя", "тихий вечер"][(state.day + 1) % 4];
-    $("location-tag").textContent = "СЕВЕРИН · КВАРТИРА МАРКА";
-    $("room-note").textContent = state.lastResult || "В квартире тихо. День только начинается.";
+    $("location-tag").textContent = state.currentScene && state.currentScene.location ? state.currentScene.location : ambientLocation(state.day, 0);
+    const sceneArt = document.querySelector(".room-art");
+    if (sceneArt && state.currentScene && state.currentScene.background) sceneArt.src = state.currentScene.background;
+    $("room-note").textContent = state.lastResult || "Город постепенно просыпается.";
     renderNarrative();
     renderTasks();
     renderSide();
@@ -618,6 +689,8 @@
     runAction(button.dataset.action);
   });
   $("story-choices").addEventListener("click", event => {
+    const next = event.target.closest("[data-continue-story]");
+    if (next) { continueStory(); return; }
     const button = event.target.closest("[data-story-choice]");
     if (button) resolveScene(Number(button.dataset.storyChoice));
   });
