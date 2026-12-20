@@ -241,7 +241,7 @@ function createGameWithStorage(existingStorage) {
   assert.equal(api.getState().flags.metSasha, true);
   assert.equal(api.getState().minutes, 19 * 60 + 30);
   assert.equal(api.getState().money, money - 240);
-  assert.equal(api.getState().relationships.sasha, 5);
+  assert.equal(api.getState().relationships.sasha, 7); // +2 for the invite reply, +2 for the day-three honest reply, +3 for meeting
 })();
 
 console.log("Web prototype gameplay tests passed.");
