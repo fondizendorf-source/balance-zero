@@ -116,6 +116,7 @@ async function chooseFirstStoryOption(page) {
     assert.match(await page.locator("#relationship-list").innerText(), /Недавно виделись/);
     await page.locator(".view-tab[data-view='plan']").click();
     assert.match(await page.locator(".week-schedule").innerText(), /Встреча состоялась/);
+    await page.waitForFunction(() => !document.querySelector("#toast").classList.contains("show"));
     await page.screenshot({ path: path.join(screenshots, "balance-zero-desktop.png"), fullPage: true });
 
     // Narrow-screen layout must not create horizontal scrolling.
