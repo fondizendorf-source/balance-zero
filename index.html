@@ -13,12 +13,13 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
+    <header class="topbar" id="topbar">
       <a class="brand" href="#" aria-label="БАЛАНС: 0%">
         <span class="brand-mark">0<span>%</span></span>
         <span class="brand-copy"><strong>БАЛАНС</strong><small>история обычной жизни</small></span>
       </a>
       <div class="chapter-chip"><span id="chapter-name">ПРОЛОГ · ОБЫЧНЫЙ ДЕНЬ</span><b id="day-label">ДЕНЬ 1 / 40</b></div>
+      <button class="quiet-button vn-end-day" type="button" data-end-day>Закончить день</button>
       <button class="quiet-button" id="save-button" type="button" title="Сохранить прогресс"><span aria-hidden="true">▣</span><span id="save-label">Сохранено</span></button>
     </header>
 
@@ -37,7 +38,7 @@
             <div class="scene-time"><span id="scene-clock">08:00</span><small id="weather-label">за окном пасмурно</small></div>
           </div>
           <div class="room-scene" id="room-scene">
-            <picture><source media="(max-width: 760px)" srcset="assets/room-night-mobile.svg"><img class="room-art" src="https://img.itch.zone/aW1nLzE3MzgwNzY5LnBuZw==/original/goe1b6.png" alt="" aria-hidden="true"></picture>
+            <picture><source media="(max-width: 760px)" srcset="assets/room-night-mobile.svg"><img class="room-art" src="assets/room-night.svg" alt="" aria-hidden="true"></picture>
             <div class="scene-tint"></div>
             <div class="pixel-dust" aria-hidden="true"></div>
             <div class="scene-location-tag" id="location-tag">ДОМ · КОМНАТА</div>
@@ -46,6 +47,7 @@
             <button class="hotspot hotspot-kitchen" type="button" data-place="kitchen"><span>♨</span><b>Кухня</b><small>еда и напитки</small></button>
             <button class="hotspot hotspot-door" type="button" data-place="door"><span>↗</span><b>Дверь</b><small>город и работа</small></button>
             <button class="hotspot hotspot-floor" type="button" data-place="floor"><span>✦</span><b>Комната</b><small>порядок и вещи</small></button>
+            <div class="vn-character" aria-hidden="true"><i></i><b></b><span></span></div>
             <div class="room-note"><span class="note-dot"></span><span id="room-note">В квартире тихо. День только начинается.</span></div>
           </div>
           <section class="interaction-panel" id="interaction-panel" hidden>
