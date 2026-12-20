@@ -34,3 +34,17 @@ jobs:
         run: node tests/web-smoke-test.cjs
       - name: Run gameplay lifecycle tests
         run: node tests/game-cycle-test.cjs
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser gameplay and responsive tests
+        run: node tests/browser-test.cjs
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: balance-zero-browser-screenshots
+          path: artifacts/*.png
+          if-no-files-found: ignore
+          retention-days: 7
