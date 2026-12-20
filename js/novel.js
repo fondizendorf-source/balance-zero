@@ -685,6 +685,7 @@
       completeTask,
       addCustomTask,
       scheduleForDay,
+      availableMessages,
       canUseAction
     };
   }
