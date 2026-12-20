@@ -355,3 +355,10 @@ body[data-active-view="plan"] .room-scene,body[data-active-view="phone"] .room-s
  .view-tabs{top:70px;bottom:auto}
  .status-strip{top:68px}
 }
+
+@media(max-width:760px){
+ .vn-end-day{font-size:0;min-width:30px;width:30px;padding:5px}
+ .vn-end-day:before{content:"↷";font-size:16px}
+ #save-label{display:none}
+ .quiet-button#save-button{min-width:30px;width:30px;padding:5px}
+}
