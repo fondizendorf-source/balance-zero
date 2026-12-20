@@ -55,12 +55,53 @@ jobs:
       - name: Generate native Android project
         working-directory: mobile
         run: npx expo prebuild --platform android --no-install
-      - name: Build installable debug APK
+      - name: Build standalone release APK with embedded JavaScript
         working-directory: mobile/android
-        run: chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+        run: chmod +x gradlew && ./gradlew assembleRelease
+      - name: Upload standalone Android APK
+        uses: actions/upload-artifact@v4
         with:
-          name: balance-zero-android-debug-apk
-          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          name: balance-zero-android-apk
+          path: mobile/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
+
+  emulator-smoke-test:
+    needs: build-apk
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: balance-zero-android-apk
+          path: artifacts
+      - name: Launch APK in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          force-avd-creation: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          cores: 2
+          ram-size: 2048M
+          heap-size: 512M
+          script: |
+            adb install artifacts/app-release.apk
+            adb shell monkey -p com.philord.balancezero -c android.intent.category.LAUNCHER 1
+            sleep 20
+            adb logcat -d -t 5000 > mobile-android-logcat.txt
+            if ! adb shell pidof com.philord.balancezero; then
+              cat mobile-android-logcat.txt | grep -E "FATAL EXCEPTION|AndroidRuntime|ReactNativeJS|SoLoader" || true
+              exit 1
+            fi
+      - name: Upload Android startup logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: balance-zero-android-startup-logs
+          path: mobile-android-logcat.txt
+          if-no-files-found: ignore
