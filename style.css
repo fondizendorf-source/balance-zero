@@ -138,7 +138,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 .footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;padding:12px 3px;color:#70798a;font:9px 'DM Mono',monospace;letter-spacing:.05em}
 .footer>span:first-child{color:#caa777}
 .footer button{border:0;background:none;color:#8a93a1;font:inherit;cursor:pointer}
-.footer button:hover{color:#e4bf89}
+.footer button:hover{color:#e4bf89}.asset-credit{font-size:8px;letter-spacing:0}.asset-credit a{color:#a9b5c5;text-decoration:underline;text-underline-offset:2px}.asset-credit a:hover{color:#f0d09a}
 .toast{position:fixed;z-index:20;left:50%;bottom:24px;transform:translate(-50%,20px);padding:11px 15px;background:#2b3040;border:1px solid #807052;box-shadow:var(--shadow);color:#f0e4d3;font-size:11px;opacity:0;pointer-events:none;transition:.2s;max-width:min(90vw,540px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .modal-backdrop{position:fixed;z-index:30;inset:0;display:grid;place-items:center;padding:18px;background:#090b12d9;backdrop-filter:blur(8px)}
