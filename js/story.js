@@ -436,6 +436,113 @@
     }
   };
 
+  Object.assign(scenePresentation, {
+    "morning-2": {
+      location: "КВАРТИРА МАРКА · КУХНЯ", background: "assets/scene-cafe.svg",
+      dialogue: [
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Вчерашний список уже не совсем подходит. Наверное, сначала стоит понять, что действительно осталось важным." }
+      ]
+    },
+    "chapter-one-4": {
+      location: "РАБОТА · УТРО", background: "assets/scene-work.svg",
+      dialogue: [
+        { speaker: "Ирина", portrait: "assets/portrait-irina.svg", text: "Доброе утро, Марк. На этой неделе задач будет несколько. Если сроки начнут накладываться, лучше скажи заранее." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Хорошо. Попробую сначала разобраться с ближайшими делами." }
+      ]
+    },
+    "day-six-6": {
+      location: "СЕВЕРИН · УЛИЦА В ВЫХОДНОЙ", background: "assets/scene-city.svg",
+      dialogue: [
+        { speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Ты сегодня свободен? Можно просто прогуляться, если захочешь." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Посмотрю, как пойдёт день. Не хочется заранее забивать его целиком." }
+      ]
+    },
+    "day-seven-7": {
+      location: "ЦЕНТР · ОСТАНОВКА", background: "assets/scene-stop.svg",
+      dialogue: [
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Цифры не катастрофические, но я давно не смотрел на расходы целиком. Пора понять, что происходит." }
+      ]
+    },
+    "chapter-one-8": {
+      location: "СЕВЕРИН · ПАРК", background: "assets/scene-city.svg",
+      dialogue: [
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Кажется, я всё время оставляю свои планы на потом. Хотя свободное время тоже можно считать настоящим планом." }
+      ]
+    },
+    "day-ten-10": {
+      location: "КОФЕЙНЯ · ЦЕНТР", background: "assets/scene-cafe.svg",
+      dialogue: [
+        { speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Ты говорил про это кафе. Оно всё ещё в планах или уже передумал?" },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Пока просто идея. Может быть, получится выбраться на выходных." }
+      ]
+    },
+    "chapter-two-11": {
+      location: "РАБОЧЕЕ МЕСТО · УТРО", background: "assets/scene-work.svg",
+      dialogue: [
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Новая идея кажется отличной ровно до того момента, пока не вспоминаю остальные. Нужно решить, что из этого действительно моё желание, а что просто очередной пункт." }
+      ]
+    },
+    "chapter-two-12": {
+      location: "СЕВЕРИН · РАННЕЕ УТРО", background: "assets/scene-evening.svg",
+      dialogue: [
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Я хотел закончить всё вчера, но утро всё равно наступило. Значит, сегодня придётся выбрать более реальный темп." }
+      ]
+    },
+    "chapter-three-18": {
+      location: "ОСТАНОВКА · ЦЕНТР", background: "assets/scene-stop.svg",
+      dialogue: [
+        { speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Я пока не знаю, где удобнее встретиться. Напишу, как только всё подтвердят." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Хорошо. Попробую пока не строить весь день вокруг одного неизвестного ответа." }
+      ]
+    },
+    "chapter-three-20": {
+      location: "КОФЕЙНЯ · У ОКНА", background: "assets/scene-cafe.svg",
+      dialogue: [
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Телефон молчит. Но отсутствие ответа пока ничего не объясняет — у другого человека тоже может быть свой день." }
+      ]
+    },
+    "chapter-three-22": {
+      location: "ГОРОД · ПЕРЕД ВСТРЕЧЕЙ", background: "assets/scene-city.svg",
+      dialogue: [
+        { speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Я уже на месте. Не торопись, я подожду у входа." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Спасибо. Тогда выхожу сейчас." }
+      ]
+    },
+    "chapter-five-32": {
+      location: "РАБОТА · КОМНАТА ОТДЫХА", background: "assets/scene-work.svg",
+      dialogue: [
+        { speaker: "Ирина", portrait: "assets/portrait-irina.svg", text: "Ты стал спокойнее относиться к переносам. Похоже, новый способ планировать тебе подходит." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Я понял, что план может быть гибким. Это не значит, что я всё бросаю." }
+      ]
+    },
+    "chapter-five-34": {
+      location: "СЕВЕРИН · ВЕЧЕР", background: "assets/scene-evening.svg",
+      dialogue: [
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Если оставить немного свободного времени, неожиданность уже не обязательно превращается в проблему." }
+      ]
+    },
+    "chapter-five-36": {
+      location: "ЦЕНТР · УЛИЦА", background: "assets/scene-city.svg",
+      dialogue: [
+        { speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Встречу придётся перенести. У меня сегодня всё сдвинулось." },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Ничего страшного. Давай посмотрим, когда обоим будет удобно." }
+      ]
+    },
+    "epilogue-39": {
+      location: "КОФЕЙНЯ · ЗНАКОМОЕ МЕСТО", background: "assets/scene-cafe.svg",
+      dialogue: [
+        { speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Помнишь, как раньше мы пытались всё распланировать на месяц вперёд?" },
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Помню. Теперь я хотя бы знаю, что не обязан заранее знать, каким будет каждый день." }
+      ]
+    },
+    "epilogue-final-40": {
+      location: "СЕВЕРИН · НОВОЕ УТРО", background: "assets/scene-city.svg",
+      dialogue: [
+        { speaker: "Марк", portrait: "assets/portrait-mark.svg", text: "Не всё стало простым. Но теперь я чаще замечаю, когда мне нужна пауза, когда стоит попросить о помощи и что действительно важно." }
+      ]
+    }
+  });
+
   Object.entries(scenePresentation).forEach(([id, presentation]) => {
     const scene = mandatoryScenes.find(item => item.id === id);
     if (scene) Object.assign(scene, presentation);
