@@ -191,11 +191,12 @@
     state.currentScene = {
       id: "after-" + (scene.id || "scene") + "-" + state.day,
       type: "ПОСЛЕДСТВИЯ ВЫБОРА",
-      title: "День продолжается",
-      location: ambientLocation(state.day, state.storyBeatsToday),
-      background: ambientBackground(state.day, state.storyBeatsToday),
+      title: choice.title || "День продолжается",
+      location: choice.location || ambientLocation(state.day, state.storyBeatsToday),
+      background: choice.background || ambientBackground(state.day, state.storyBeatsToday),
       time: fmtClock(state.minutes),
-      text: result + " Через некоторое время город снова напоминает о себе: транспорт идёт своим чередом, люди спешат по делам, а у Марка появляется возможность посмотреть на происходящее немного со стороны.",
+      text: choice.after || (result + " Через некоторое время город снова напоминает о себе. Марк продолжает день, а последствия решения постепенно становятся частью его обычной жизни."),
+      dialogue: choice.afterDialogue || [],
       choices: [],
       isInterlude: true
     };
@@ -467,7 +468,15 @@
     }
     state.storyBeatsToday = (state.storyBeatsToday || 0) + 1;
     state.minutes = Math.min(21 * 60, state.minutes + 90);
-    createAmbientScene();
+    const availableEvent = state.day % 3 === 0 && !state.randomEventToday
+      ? STORY.randomEvents.find(item => !state.randomEventHistory[item.id] || state.day - state.randomEventHistory[item.id] >= 4)
+      : null;
+    if (availableEvent) {
+      state.randomEventHistory[availableEvent.id] = state.day;
+      showScene(availableEvent, true);
+    } else {
+      createAmbientScene();
+    }
     render();
     save();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -485,6 +494,13 @@
       $("location-tag").textContent = scene.location || ambientLocation(state.day, 0);
       const art = document.querySelector(".room-art");
       if (art && scene.background) art.src = scene.background;
+      const dialogueHost = $("scene-dialogue");
+      if (dialogueHost) {
+        dialogueHost.innerHTML = (scene.dialogue || []).map(line =>
+          '<article class="dialogue-line"><img class="dialogue-portrait" src="' + escapeHTML(line.portrait || "assets/portrait-mark.svg") + '" alt=""><div class="dialogue-copy"><span>' + escapeHTML(line.speaker || "Персонаж") + '</span><p>' + escapeHTML(line.text || "") + '</p></div></article>'
+        ).join("");
+        dialogueHost.hidden = !(scene.dialogue && scene.dialogue.length);
+      }
       choicesHost.innerHTML = (scene.choices || []).map((choice, index) =>
         '<button class="story-choice" type="button" data-story-choice="' + index + '"><strong>' + escapeHTML(choice.label) + '</strong><small>' + escapeHTML(choice.note || "Выбор Марка") + '</small></button>'
       ).join("");
@@ -496,6 +512,8 @@
       title.textContent = "История продолжается";
       text.textContent = state.lastResult || "Город живёт своим ритмом. Следующая сцена уже близко.";
       clock.textContent = fmtClock(state.minutes);
+      const dialogueHost = $("scene-dialogue");
+      if (dialogueHost) { dialogueHost.innerHTML = ""; dialogueHost.hidden = true; }
       choicesHost.innerHTML = '<button class="continue-story-button" type="button" data-continue-story>Продолжить историю <span aria-hidden="true">→</span></button>';
     }
   }
