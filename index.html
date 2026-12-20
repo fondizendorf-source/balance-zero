@@ -69,6 +69,10 @@
       </section>
 
       <aside class="side-column">
+        <section class="side-card schedule-card">
+          <div class="side-card-heading"><div><span class="eyebrow">РАСПИСАНИЕ</span><h2>Сегодня по плану</h2></div><span class="count-pill">ДЕНЬ</span></div>
+          <div id="today-schedule" class="schedule-list"></div>
+        </section>
         <section class="side-card day-card">
           <div class="side-card-heading"><div><span class="eyebrow">ТЕКУЩИЙ ДЕНЬ</span><h2 id="date-heading">Понедельник</h2></div><span class="day-number" id="big-day-number">01</span></div>
           <p class="muted-copy" id="day-summary">Нужно разобраться с обычными делами и не забыть про работу.</p>
@@ -79,6 +83,10 @@
           <div class="side-card-heading"><div><span class="eyebrow">НА СЕГОДНЯ</span><h2>Список дел</h2></div><span class="count-pill" id="task-count">0</span></div>
           <div class="compact-task-list" id="compact-task-list"></div>
           <button class="text-button" type="button" data-open-view="plan">Открыть весь план <span>→</span></button>
+        </section>
+        <section class="side-card people-card">
+          <div class="side-card-heading"><div><span class="eyebrow">ЛЮДИ РЯДОМ</span><h2>Контакты</h2></div></div>
+          <div id="relationship-list" class="relationship-list"></div>
         </section>
         <section class="side-card chapter-card">
           <span class="eyebrow">ИСТОРИЯ МАРКА</span>
