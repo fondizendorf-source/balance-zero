@@ -531,3 +531,21 @@ body{
  .room-scene{min-height:590px}
  .narrative-card{max-height:50vh;overflow:auto}
 }
+
+
+/* CHARACTER DIALOGUE — illustrated cast and readable VN speech beats. */
+.scene-dialogue{display:grid;gap:9px;margin:14px 0 2px}
+.scene-dialogue[hidden]{display:none}
+.dialogue-line{display:grid;grid-template-columns:58px minmax(0,1fr);gap:11px;align-items:center;padding:9px 11px;background:linear-gradient(90deg,#1b2b3cdd,#172333b8);border:1px solid #61718480;border-left:2px solid #d5b17b}
+.dialogue-portrait{display:block;width:58px;height:66px;object-fit:cover;object-position:center top;border:1px solid #c8a77b80;background:#25364a;image-rendering:pixelated}
+.dialogue-copy>span{display:block;margin-bottom:4px;color:#e7c18b;font:9px 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
+.dialogue-copy p{margin:0;color:#f0ede7;font-size:12px;line-height:1.55}
+.narrative-card:has(.scene-dialogue:not([hidden])){max-height:min(76svh,790px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#78674f #111925}
+@media(max-width:760px){
+ .scene-dialogue{gap:6px;margin:9px 0 1px}
+ .dialogue-line{grid-template-columns:42px minmax(0,1fr);gap:8px;padding:7px}
+ .dialogue-portrait{width:42px;height:48px}
+ .dialogue-copy>span{font-size:8px;margin-bottom:2px}
+ .dialogue-copy p{font-size:10px;line-height:1.45}
+ .narrative-card:has(.scene-dialogue:not([hidden])){max-height:68svh}
+}
