@@ -159,21 +159,7 @@
     const result = choice.result || "Марк сделал выбор и продолжил день.";
     state.lastResult = result;
     addLog(result);
-    if (window.__BALANCE_TEST__) {
-    window.__BALANCE_TEST_API__ = {
-      getState: () => JSON.parse(JSON.stringify(state)),
-      runAction,
-      resolveScene,
-      replyMessage,
-      endDay,
-      completeTask,
-      addCustomTask,
-      scheduleForDay,
-      canUseAction
-    };
-  }
-
-  maybeShowMandatoryScene();
+    maybeShowMandatoryScene();
     save();
     render();
     showToast(result);
@@ -668,6 +654,20 @@
       $("confirm-modal").hidden = true;
     }
   });
+
+  if (window.__BALANCE_TEST__) {
+    window.__BALANCE_TEST_API__ = {
+      getState: () => JSON.parse(JSON.stringify(state)),
+      runAction,
+      resolveScene,
+      replyMessage,
+      endDay,
+      completeTask,
+      addCustomTask,
+      scheduleForDay,
+      canUseAction
+    };
+  }
 
   maybeShowMandatoryScene();
   $("intro-modal").hidden = Boolean(state.started);
