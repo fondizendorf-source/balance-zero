@@ -128,7 +128,27 @@
     if (typeof effects.money === "number") state.money = Math.max(0, state.money + effects.money);
     if (typeof effects.energy === "number") state.energy = clamp(state.energy + effects.energy, 0, 100);
     if (typeof effects.order === "number") state.order = clamp(state.order + effects.order, 0, 100);
-    if (effects.flag) state.flags[effects.flag] = true;
+    if (effects.flag) {
+      state.flags[effects.flag] = true;
+      if (["newReportDeadline", "reportNewDate"].includes(effects.flag)) {
+        const reportTask = state.tasks.find(task => task.kind === "report");
+        if (reportTask) {
+          reportTask.dueDay = state.day + 1;
+          reportTask.deadlineHandled = false;
+          reportTask.missed = false;
+          reportTask.detail = "Новый срок согласован с Ириной";
+        }
+      }
+      if (["reportBrokenDown", "reportSplitPlan"].includes(effects.flag)) {
+        const reportTask = state.tasks.find(task => task.kind === "report");
+        if (reportTask) {
+          reportTask.dueDay = state.day + 2;
+          reportTask.deadlineHandled = false;
+          reportTask.missed = false;
+          reportTask.detail = "Работа разбита на несколько небольших этапов";
+        }
+      }
+    }
     if (effects.relationship) {
       Object.entries(effects.relationship).forEach(([name, value]) => {
         state.relationships[name] = clamp((state.relationships[name] || 0) + value, -10, 10);
@@ -538,7 +558,7 @@
     const views = { today: renderTodayView, plan: renderPlanView, phone: renderPhoneView, journal: renderJournalView };
     host.innerHTML = (views[state.currentView] || views.today)();
     document.querySelectorAll(".view-tab").forEach(button => button.classList.toggle("active", button.dataset.view === state.currentView));
-    const unread = STORY.messages.some(message => message.day <= state.day && !state.readMessages[message.id] && !state.answeredMessages[message.id]);
+    const unread = availableMessages().some(message => !state.readMessages[message.id] && !state.answeredMessages[message.id]);
     $("unread-dot").hidden = !unread;
   }
   function renderSide() {
