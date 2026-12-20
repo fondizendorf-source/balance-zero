@@ -557,6 +557,7 @@
   function renderView() {
     const host = $("view-content");
     if (!host) return;
+    document.body.dataset.activeView = state.currentView;
     const views = { today: renderTodayView, plan: renderPlanView, phone: renderPhoneView, journal: renderJournalView };
     host.innerHTML = (views[state.currentView] || views.today)();
     document.querySelectorAll(".view-tab").forEach(button => button.classList.toggle("active", button.dataset.view === state.currentView));
