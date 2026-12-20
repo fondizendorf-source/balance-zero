@@ -1,0 +1,38 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const html = fs.readFileSync("index.html", "utf8");
+const core = fs.readFileSync("js/novel.js", "utf8");
+const storySource = fs.readFileSync("js/story.js", "utf8");
+
+assert.match(html, /js\/story\.js/);
+assert.match(html, /js\/novel\.js/);
+assert.match(html, /assets\/room-night\.svg/);
+
+const htmlIds = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]));
+const referencedIds = new Set(Array.from(core.matchAll(/\$\(["']([^"']+)["']\)/g), match => match[1]));
+const missingIds = Array.from(referencedIds).filter(id => !htmlIds.has(id));
+assert.deepEqual(missingIds, [], "Every required interface element must exist in index.html");
+
+const context = { window: {} };
+vm.runInNewContext(storySource, context, { filename: "js/story.js" });
+const story = context.window.BalanceStory;
+assert.ok(story, "Story data must export BalanceStory");
+assert.equal(story.chapters.length, 7);
+assert.equal(story.chapterForDay(1).id, "prologue");
+assert.equal(story.chapterForDay(4).id, "chapter-1");
+assert.equal(story.chapterForDay(11).id, "chapter-2");
+assert.equal(story.chapterForDay(18).id, "chapter-3");
+assert.equal(story.chapterForDay(25).id, "chapter-4");
+assert.equal(story.chapterForDay(32).id, "chapter-5");
+assert.equal(story.chapterForDay(39).id, "epilogue");
+for (const day of [1, 2, 3, 4, 8, 11, 18, 25, 32, 39, 40]) {
+  assert.ok(story.mandatoryScenes.some(scene => scene.day === day), `Missing mandatory scene on day ${day}`);
+}
+assert.ok(story.randomEvents.length >= 5, "Random events should be available");
+assert.ok(story.messages.length >= 3, "The phone should have several story messages");
+assert.ok(!/депресс|биполяр|генерализованн|\bГТР\b/i.test(storySource), "The game story must not name medical diagnoses");
+
+console.log("Web prototype smoke test passed.");
+console.log(`Checked ${referencedIds.size} interface IDs, ${story.mandatoryScenes.length} story scenes, ${story.randomEvents.length} random events and ${story.messages.length} messages.`);
