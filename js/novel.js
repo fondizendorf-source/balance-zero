@@ -159,7 +159,21 @@
     const result = choice.result || "Марк сделал выбор и продолжил день.";
     state.lastResult = result;
     addLog(result);
-    maybeShowMandatoryScene();
+    if (window.__BALANCE_TEST__) {
+    window.__BALANCE_TEST_API__ = {
+      getState: () => JSON.parse(JSON.stringify(state)),
+      runAction,
+      resolveScene,
+      replyMessage,
+      endDay,
+      completeTask,
+      addCustomTask,
+      scheduleForDay,
+      canUseAction
+    };
+  }
+
+  maybeShowMandatoryScene();
     save();
     render();
     showToast(result);
@@ -553,7 +567,9 @@
     $("day-summary").textContent = state.day <= 3 ? "Марк привыкает к началу новой недели. Впереди обычные дела и несколько сообщений." :
       state.day <= 10 ? "Работа, дом и личные планы не всегда помещаются в один день." :
       "У Марка появляются новые обстоятельства. Расписание можно пересматривать.";
-    renderTodaySchedule();\n    renderRelationships();\n    const dayInChapter = state.day - ch.start + 1;
+    renderTodaySchedule();
+    renderRelationships();
+    const dayInChapter = state.day - ch.start + 1;
     const chapterLength = ch.end - ch.start + 1;
     $("chapter-dots").innerHTML = Array.from({ length: chapterLength }, (_, index) =>
       '<i class="' + (index + 1 < dayInChapter ? "done" : index + 1 === dayInChapter ? "current" : "") + '"></i>'
