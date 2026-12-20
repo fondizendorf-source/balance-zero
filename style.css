@@ -47,7 +47,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 .hotspot span{font-size:17px;color:#edc386;line-height:1.1}
 .hotspot b{font-size:11px;font-weight:800}
 .hotspot small{font-size:9px;color:#abb2bc}
-.hotspot-bed{left:4%;bottom:14%}.hotspot-desk{left:40%;bottom:10%}.hotspot-kitchen{right:4%;bottom:13%}.hotspot-door{right:5%;top:12%}
+.hotspot-bed{left:4%;bottom:14%}.hotspot-desk{left:40%;bottom:10%}.hotspot-kitchen{right:4%;bottom:13%}.hotspot-door{right:5%;top:12%}.hotspot-floor{left:40%;top:12%}
 .room-note{position:absolute;z-index:2;left:14px;bottom:12px;display:flex;align-items:center;gap:8px;max-width:45%;padding:7px 10px;background:#111520d9;border:1px solid #55505a;color:#d9d4c9;font-size:10px}
 .note-dot{width:6px;height:6px;flex:none;border-radius:50%;background:#c9a16c;box-shadow:0 0 8px #c9a16c}
 .interaction-panel{margin-top:12px;padding:13px;background:#222839;box-shadow:none}
