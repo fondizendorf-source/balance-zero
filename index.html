@@ -3,81 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111315">
-  <meta name="description" content="БАЛАНС: 0% — небольшой менеджер повседневной жизни.">
-  <title>БАЛАНС: 0%</title>
+  <meta name="theme-color" content="#11131b">
+  <meta name="description" content="БАЛАНС: 0% — визуальная новелла о повседневной жизни, непростых обстоятельствах и маленьких решениях.">
+  <title>БАЛАНС: 0% — история Марка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
+  <div class="app-shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">0%</span><div><strong>БАЛАНС</strong><small>симулятор обычной жизни</small></div></div>
-      <div class="topbar-tools"><div class="day-chip"><span id="weekday">ПОНЕДЕЛЬНИК</span><b id="day-number">ДЕНЬ 1</b></div><button class="stats-toggle" id="stats-toggle" type="button" aria-controls="resources-panel" aria-expanded="false"><span aria-hidden="true">◷</span><span>Состояние</span></button></div>
+      <a class="brand" href="#" aria-label="БАЛАНС: 0%">
+        <span class="brand-mark">0<span>%</span></span>
+        <span class="brand-copy"><strong>БАЛАНС</strong><small>история обычной жизни</small></span>
+      </a>
+      <div class="chapter-chip"><span id="chapter-name">ПРОЛОГ · ОБЫЧНЫЙ ДЕНЬ</span><b id="day-label">ДЕНЬ 1 / 40</b></div>
+      <button class="quiet-button" id="save-button" type="button" title="Сохранить прогресс"><span aria-hidden="true">▣</span><span id="save-label">Сохранено</span></button>
     </header>
 
-    <section class="room-panel panel">
-      <div class="room-topline"><span id="location-name">МОЯ КОМНАТА</span><span id="clock">08:00</span><button type="button" id="journal-toggle" aria-controls="world-journal" aria-expanded="false">☷ Дела</button></div>
-      <div class="room-scene" id="room-scene" aria-label="Интерактивная комната">
-        <picture class="room-art-picture"><source media="(max-width: 760px)" srcset="assets/room-night-mobile.svg"><img class="room-art" src="assets/room-night.svg" alt="" aria-hidden="true"></picture>
-        <div class="window"><div class="sunbeam"></div><div class="rain"></div><div class="city"></div></div>
-        <div class="wall-clock"><span>08</span><i></i></div><div class="ceiling-lamp"><i></i><b></b></div>
-        <div class="shelf"><span>▰</span><span>▰</span><span>▰</span></div>
-        <div class="desk"><div class="monitor"><div></div></div><div class="mug">☕</div></div>
-        <div class="plant">♣</div>
-        <div class="bed"><div class="pillow"></div><div class="blanket"></div></div>
-        <div class="door" id="room-door"><span class="door-handle"></span><span class="door-glow"></span></div>
-        <div class="room-trash" id="room-trash"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="room-mess" aria-hidden="true"><i class="laundry"></i><b class="papers"></b><span class="dishes"></span></div>
-        <div class="scene-vignette"></div><div class="mood-atmosphere" id="mood-atmosphere"></div>
-        <div class="scene-action-label" id="scene-action-label">ДОМ · 08:00</div>
-        <section class="event-card panel" id="event-card">
-          <div class="event-icon">!</div><div><span class="eyebrow">СОБЫТИЕ</span><p id="event-text">Телефон молчит. Подозрительно.</p></div><div class="event-choices" id="event-choices"></div>
-        </section>
-        <div class="character anim-idle" id="character" aria-hidden="true">
-          <div class="char-shadow"></div><div class="char-head"><i class="char-hair"></i><i class="char-face"></i></div>
-          <div class="char-body"><i class="char-arm arm-left"></i><i class="char-arm arm-right"></i></div>
-          <div class="char-leg leg-left"></div><div class="char-leg leg-right"></div>
+    <section class="status-strip" aria-label="Состояние дня">
+      <div class="status-item"><span class="status-icon">◷</span><div><small>ВРЕМЯ</small><strong id="time-value">08:00</strong></div></div>
+      <div class="status-item"><span class="status-icon">₽</span><div><small>ДЕНЬГИ</small><strong id="money-value">4 250 ₽</strong></div></div>
+      <div class="status-item"><span class="status-icon">✳</span><div><small>ЭНЕРГИЯ</small><strong id="energy-value">72%</strong><div class="mini-meter"><i id="energy-meter"></i></div></div></div>
+      <div class="status-item"><span class="status-icon">⌂</span><div><small>КВАРТИРА</small><strong id="home-value">В порядке</strong></div></div>
+    </section>
+
+    <main class="game-layout">
+      <section class="story-column">
+        <div class="scene-card">
+          <div class="scene-heading">
+            <div><span class="eyebrow">СЕВЕРИН · КВАРТИРА МАРКА</span><h1 id="scene-heading">Утро понедельника</h1></div>
+            <div class="scene-time"><span id="scene-clock">08:00</span><small id="weather-label">за окном пасмурно</small></div>
+          </div>
+          <div class="room-scene" id="room-scene">
+            <picture><source media="(max-width: 760px)" srcset="assets/room-night-mobile.svg"><img class="room-art" src="https://img.itch.zone/aW1nLzE3MzgwNzY5LnBuZw==/original/goe1b6.png" alt="" aria-hidden="true"></picture>
+            <div class="scene-tint"></div>
+            <div class="pixel-dust" aria-hidden="true"></div>
+            <div class="scene-location-tag" id="location-tag">ДОМ · КОМНАТА</div>
+            <button class="hotspot hotspot-bed" type="button" data-place="bed"><span>▰</span><b>Кровать</b><small>отдых и сон</small></button>
+            <button class="hotspot hotspot-desk" type="button" data-place="desk"><span>▦</span><b>Стол</b><small>дела и телефон</small></button>
+            <button class="hotspot hotspot-kitchen" type="button" data-place="kitchen"><span>♨</span><b>Кухня</b><small>еда и напитки</small></button>
+            <button class="hotspot hotspot-door" type="button" data-place="door"><span>↗</span><b>Дверь</b><small>город и работа</small></button>
+            <button class="hotspot hotspot-floor" type="button" data-place="floor"><span>✦</span><b>Комната</b><small>порядок и вещи</small></button>
+            <div class="room-note"><span class="note-dot"></span><span id="room-note">В квартире тихо. День только начинается.</span></div>
+          </div>
+          <section class="interaction-panel" id="interaction-panel" hidden>
+            <div class="interaction-heading"><div><span class="eyebrow">ВЗАИМОДЕЙСТВИЕ</span><h2 id="interaction-title">Что сделать?</h2></div><button class="icon-button" id="interaction-close" type="button" aria-label="Закрыть">×</button></div>
+            <div class="interaction-options" id="interaction-options"></div>
+          </section>
+          <section class="narrative-card" id="narrative-card" aria-live="polite">
+            <div class="narrative-label"><span class="eyebrow" id="narrative-type">ИСТОРИЯ</span><span class="narrative-clock" id="narrative-clock">08:00</span></div>
+            <h2 id="narrative-title">Новый день</h2>
+            <p id="narrative-text">Утро в квартире Марка.</p>
+            <div class="story-choices" id="story-choices"></div>
+          </section>
         </div>
-        <div class="room-clutter" id="room-clutter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="room-caption"><b id="room-mood">Новый день. Можно не спешить.</b><small id="room-event">За окном снова что-то происходит.</small></div>
-        <div class="scene-transition" id="scene-transition"></div>
-        <button class="room-object object-kitchen" type="button" data-object="kitchen" aria-expanded="false"><span>♨</span> Кухня</button>
-        <button class="room-object object-bed" type="button" data-object="bed" aria-expanded="false"><span>☾</span> Кровать</button>
-        <button class="room-object object-desk" type="button" data-object="desk" aria-expanded="false"><span>▤</span> Телефон</button>
-        <button class="room-object object-door" type="button" data-object="door" aria-expanded="false"><span>↗</span> За дверью</button>
-        <button class="room-object object-floor" type="button" data-object="floor" aria-expanded="false"><span>✦</span> Комната</button>
-        <section class="object-menu" id="object-menu" aria-label="Действия с предметом">
-          <div class="object-menu-heading"><span id="object-menu-title">Действия</span><button type="button" id="object-menu-close" aria-label="Закрыть">×</button></div>
-          <div class="object-menu-actions" data-object-menu="kitchen"><button type="button" data-action="eat">🍽 Перекус <small>−5 ₽ · +силы</small></button><button type="button" data-action="cook">♨ Приготовить еду <small>−10 сил · −8 ₽</small></button><button type="button" data-action="scroll">▤ Посидеть в сети <small>45 минут</small></button></div>
-          <div class="object-menu-actions" data-object-menu="bed"><button type="button" data-action="rest">☾ Передохнуть <small>+20 сил · +настроение</small></button><button type="button" data-action="sleep">Z Лечь спать <small>Завершить день</small></button></div>
-          <div class="object-menu-actions" data-object-menu="desk"><button type="button" data-action="tasks">✓ Разобрать задачи <small>−12 сил · тревога ↓</small></button><button type="button" data-action="plan">▤ Спланировать <small>20 минут</small></button></div>
-          <div class="object-menu-actions" data-object-menu="door"><button type="button" data-action="work">▣ На работу <small>4 часа · +45 ₽</small></button><button type="button" data-action="shop">▧ В магазин <small>1 час · −20 ₽</small></button></div>
-          <div class="object-menu-actions" data-object-menu="floor"><button type="button" data-action="clean">✦ Убраться <small>−25 сил · порядок ↑</small></button></div>
-        </section>
-      </div>
-      <div class="room-footer"><span><i class="dot"></i> <b id="home-status">ТЫ ДОМА</b></span><span id="weather">ДОЖДЬ ЗА ОКНОМ</span></div>
-      <section class="bottom-grid" id="world-journal">
-        <div class="panel tasks-panel"><div class="section-heading"><div><span class="eyebrow">ЗАПИСИ В ТЕЛЕФОНЕ</span><h2>Список дел</h2></div><span class="counter" id="task-count">3</span></div><ul id="task-list"></ul><form class="add-task-form" id="add-task-form"><input id="new-task" type="text" maxlength="64" placeholder="Добавить своё дело…" aria-label="Новое дело"><button type="submit" aria-label="Добавить дело">+</button></form></div>
-        <div class="panel log-panel"><div class="section-heading"><div><span class="eyebrow">ПАМЯТЬ ДНЯ</span><h2>Что произошло</h2></div></div><div id="log-list" class="log-list"></div></div>
+
+        <nav class="view-tabs" aria-label="Игровые разделы">
+          <button type="button" class="view-tab active" data-view="today"><span>⌂</span>Сегодня</button>
+          <button type="button" class="view-tab" data-view="plan"><span>▤</span>План</button>
+          <button type="button" class="view-tab" data-view="phone"><span>▣</span>Телефон <i id="unread-dot" class="unread-dot" hidden></i></button>
+          <button type="button" class="view-tab" data-view="journal"><span>☷</span>Дневник</button>
+        </nav>
+        <section class="content-panel" id="view-content"></section>
       </section>
-      <footer><span>БАЛАНС: 0%</span><span>Пауза доступна всегда · прогресс хранится на устройстве</span><button id="reset-button" type="button">Сбросить игру</button></footer>
-    </section>
 
-    <section class="resources" id="resources-panel" aria-label="Статистика персонажа" aria-hidden="true">
-      <div class="stats-drawer-content panel">
-        <div class="stats-drawer-heading"><div><span class="eyebrow">СЕЙЧАС</span><h2>Состояние персонажа</h2></div><button class="stats-close" id="stats-close" type="button" aria-label="Закрыть статистику">×</button></div>
-        <div class="resource-grid" id="resource-grid"></div>
-      </div>
-    </section>
+      <aside class="side-column">
+        <section class="side-card schedule-card">
+          <div class="side-card-heading"><div><span class="eyebrow">РАСПИСАНИЕ</span><h2>Сегодня по плану</h2></div><span class="count-pill">ДЕНЬ</span></div>
+          <div id="today-schedule" class="schedule-list"></div>
+        </section>
+        <section class="side-card day-card">
+          <div class="side-card-heading"><div><span class="eyebrow">ТЕКУЩИЙ ДЕНЬ</span><h2 id="date-heading">Понедельник</h2></div><span class="day-number" id="big-day-number">01</span></div>
+          <p class="muted-copy" id="day-summary">Нужно разобраться с обычными делами и не забыть про работу.</p>
+          <div class="day-progress"><span id="day-progress-fill"></span></div>
+          <div class="side-meta"><span id="day-progress-label">0 из 3 дел</span><span id="day-period">Утро</span></div>
+        </section>
+        <section class="side-card">
+          <div class="side-card-heading"><div><span class="eyebrow">НА СЕГОДНЯ</span><h2>Список дел</h2></div><span class="count-pill" id="task-count">0</span></div>
+          <div class="compact-task-list" id="compact-task-list"></div>
+          <button class="text-button" type="button" data-open-view="plan">Открыть весь план <span>→</span></button>
+        </section>
+        <section class="side-card people-card">
+          <div class="side-card-heading"><div><span class="eyebrow">ЛЮДИ РЯДОМ</span><h2>Контакты</h2></div></div>
+          <div id="relationship-list" class="relationship-list"></div>
+        </section>
+        <section class="side-card chapter-card">
+          <span class="eyebrow">ИСТОРИЯ МАРКА</span>
+          <h2 id="chapter-title">Обычный день</h2>
+          <p id="chapter-description">Пока всё выглядит привычно. Игрок только знакомится с жизнью Марка.</p>
+          <div class="chapter-dots" id="chapter-dots" aria-label="Прогресс главы"></div>
+        </section>
+        <section class="side-card small-note">
+          <span class="note-mark">✦</span>
+          <p>Не все трудности заметны со стороны. Здесь важны не только поступки, но и обстоятельства, в которых они происходят.</p>
+        </section>
+      </aside>
+    </main>
 
-    
-
-  </main>
+    <footer class="footer">
+      <span>БАЛАНС: 0%</span>
+      <span>Веб-прототип · прогресс хранится в этом браузере</span><span class="asset-credit">Фон комнаты: <a href="https://odistudio-games.itch.io/pixel-art-room-asset-pack" target="_blank" rel="noreferrer">OdiStudio Games</a> · CC BY 4.0</span>
+      <button type="button" id="reset-button">Начать заново</button>
+    </footer>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <div class="modal-backdrop" id="intro-modal">
-    <div class="modal panel"><span class="eyebrow">ПЕРЕД НАЧАЛОМ</span><h2>Это игра о непростых буднях.</h2><p>Здесь есть темы усталости, тревоги и перегрузки. Игра не ставит диагнозов и не оценивает тебя. Можно поставить её на паузу или закрыть в любой момент — прогресс сохранится. Если тебе тяжело в реальной жизни, поговори с близким человеком или обратись за поддержкой к специалисту.</p><button id="start-button" class="primary-button">Понятно, начать день</button></div>
+    <section class="intro-modal">
+      <span class="eyebrow">НЕБОЛЬШАЯ ИСТОРИЯ О ПОВСЕДНЕВНОСТИ</span>
+      <div class="intro-mark">0%</div>
+      <h2>БАЛАНС: 0%</h2>
+      <p>Марк живёт в небольшом городе, работает, общается с друзьями и пытается справляться с обычными делами. Не всё получается так, как он планирует. Эта история не ставит диагнозов и не оценивает игрока.</p>
+      <p class="intro-muted">Это художественная история о психологических трудностях и повседневной жизни. Её можно поставить на паузу в любой момент.</p>
+      <button class="primary-button" id="start-button" type="button">Начать историю <span>→</span></button>
+      <small>Прогресс сохраняется автоматически на устройстве.</small>
+    </section>
   </div>
-  <script src="js/game.js"></script>
+
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <section class="confirm-modal">
+      <span class="eyebrow">НОВЫЙ ДЕНЬ</span>
+      <h2>Завершить сегодняшний день?</h2>
+      <p>Невыполненные дела останутся в списке. Завтра появятся новые обстоятельства.</p>
+      <div class="modal-actions"><button class="secondary-button" id="cancel-sleep" type="button">Пока нет</button><button class="primary-button" id="confirm-sleep" type="button">Закончить день</button></div>
+    </section>
+  </div>
+
+  <script src="js/story.js"></script>
+  <script src="js/novel.js"></script>
 </body>
 </html>

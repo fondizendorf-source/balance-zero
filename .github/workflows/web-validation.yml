@@ -1,0 +1,50 @@
+name: Web prototype validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "style.css"
+      - "js/**"
+      - "tests/**"
+      - ".github/workflows/web-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "style.css"
+      - "js/**"
+      - "tests/**"
+      - ".github/workflows/web-validation.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check js/story.js
+          node --check js/novel.js
+      - name: Run web prototype smoke tests
+        run: node tests/web-smoke-test.cjs
+      - name: Run gameplay lifecycle tests
+        run: node tests/game-cycle-test.cjs
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser gameplay and responsive tests
+        run: node tests/browser-test.cjs
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: balance-zero-browser-screenshots
+          path: artifacts/*.png
+          if-no-files-found: ignore
+          retention-days: 7
