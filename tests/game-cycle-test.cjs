@@ -233,6 +233,7 @@ function createGameWithStorage(existingStorage) {
   resolveCurrent(api, 0);
   api.endDay();
   assert.equal(api.getState().day, 4);
+  resolveCurrent(api, 0);
   assert.ok(api.scheduleForDay(4).some(item => item.title === "Кофе с Сашей"));
   assert.equal(api.canUseAction("meetSasha"), true);
   const money = api.getState().money;
