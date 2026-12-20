@@ -135,6 +135,7 @@ function resolveCurrent(api, choice = 0) {
 
   game.get("start-button").emit("click");
   resolveCurrent(api, 0);
+  assert.equal(api.getState().tasks.find(task => task.kind === "prepare").done, true, "The morning preparation choice should complete the preparation task");
   api.replyMessage("sasha-invite", 0);
   assert.equal(api.getState().flags.sashaAccepted, true);
   assert.equal(api.getState().relationships.sasha, 2);
