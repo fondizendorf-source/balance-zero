@@ -85,7 +85,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 .info-tile strong{display:block;margin-top:6px;font-size:12px;font-weight:700}
 .task-row,.agenda-row,.message-card,.log-row{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid #30384a}
 .task-row:first-of-type,.agenda-row:first-of-type,.message-card:first-of-type,.log-row:first-of-type{border-top:0}
-.task-marker{width:22px;height:22px;display:grid;place-items:center;flex:none;background:#2c3445;border:1px solid #50596a;color:#d6b77f;font:10px 'DM Mono',monospace}
+.task-marker{width:22px;height:22px;display:grid;place-items:center;flex:none;background:#2c3445;border:1px solid #50596a;color:#d6b77f;font:10px 'DM Mono',monospace}.task-row.is-done .task-main strong{text-decoration:line-through;color:#8992a1}.task-row.is-done .task-main p{color:#747d8c}
 .task-main,.agenda-main,.message-main{min-width:0;flex:1}
 .task-main strong,.agenda-main strong,.message-main strong{display:block;font-size:12px;font-weight:700}
 .task-main p,.agenda-main p,.message-main p{margin:4px 0 0;color:#aab1bd;font-size:11px;line-height:1.55}
