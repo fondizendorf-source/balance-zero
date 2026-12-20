@@ -66,7 +66,15 @@
         workDays: Array.isArray(saved.workDays) ? saved.workDays : [],
         missedWorkDays: Array.isArray(saved.missedWorkDays) ? saved.missedWorkDays : [],
         randomEventHistory: saved.randomEventHistory || {}, completed: Boolean(saved.completed),
-        currentScene: saved.currentScene || null,
+        currentScene: (() => {
+          const savedScene = saved.currentScene || null;
+          if (!savedScene) return null;
+          const latestScene = STORY.mandatoryScenes.find(item => item.id === savedScene.id) ||
+            STORY.randomEvents.find(item => item.id === savedScene.id);
+          return latestScene
+            ? { ...savedScene, ...latestScene, isRandom: Boolean(savedScene.isRandom), dialogue: savedScene.dialogue || latestScene.dialogue || [] }
+            : savedScene;
+        })(),
         storyBeatsToday: Number.isFinite(saved.storyBeatsToday) ? saved.storyBeatsToday : 0
       };
     } catch (error) {
