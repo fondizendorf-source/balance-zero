@@ -15,7 +15,8 @@
     rest: { title: "Немного отдохнуть", note: "30 минут · +10 энергии", minutes: 30, energy: 10, run() { return "Марк отложил дела и немного отдохнул. Время всё равно идёт."; } },
     shower: { title: "Принять душ", note: "20 минут · −2 энергии", minutes: 20, energy: -2, run() { return "Марк привёл себя в порядок и переоделся."; } },
     clean: { title: "Разобрать часть комнаты", note: "35 минут · −8 энергии", minutes: 35, energy: -8, run(s) { s.order = Math.min(100, s.order + 16); return "Марк разобрал часть вещей. В комнате стало немного свободнее."; } },
-    work: { title: "Поехать на работу", note: "6 часов · +1 550 ₽ · −23 энергии", minutes: 360, energy: -23, money: 1550, run(s) { s.workDays.push(s.day); return "Рабочая смена закончилась. Марк получил оплату за день и вернулся домой."; }, requires(s) { return !s.workDays.includes(s.day); } },
+    work: { title: "Поехать на работу", note: "Смена 09:00–15:00 · +1 550 ₽ · −23 энергии", minutes: 360, energy: -23, money: 1550, run(s) { s.workDays.push(s.day); return "Рабочая смена закончилась. Марк получил оплату за день и вернулся домой."; }, requires(s) { return isWorkday(s.day) && !s.workDays.includes(s.day) && s.minutes <= 11 * 60; } },
+    meetSasha: { title: "Встретиться с Сашей", note: "Сегодня в 18:00 · 1,5 часа · −240 ₽", minutes: 90, energy: -4, money: -240, run(s) { s.flags.metSasha = true; s.relationships.sasha = clamp(s.relationships.sasha + 3, -10, 10); return "Марк встретился с Сашей. Они поговорили о работе, планах и мелочах, которые накопились за последнее время."; }, requires(s) { return s.day === 4 && Boolean(s.flags.sashaAccepted) && !s.flags.metSasha && s.minutes <= 18 * 60; } },
     shop: { title: "Зайти в магазин", note: "45 минут · −450 ₽ · −4 энергии", minutes: 45, money: -450, energy: -4, run(s) { s.food = Math.min(8, s.food + 4); return "Марк купил продукты. На ближайшие дни есть небольшой запас."; } },
     walk: { title: "Пройтись по району", note: "45 минут · −50 ₽ · −5 энергии", minutes: 45, money: -50, energy: -5, run() { return "Марк прошёлся по знакомым улицам и немного проветрился."; } },
     plan: { title: "Посмотреть расписание", note: "15 минут · −1 энергия", minutes: 15, energy: -1, run(s) { s.flags.plannedToday = true; return "Марк посмотрел на оставшееся время и выбрал, что действительно важно сегодня."; } },
@@ -26,16 +27,16 @@
     bed: { title: "Кровать", actions: ["rest", "sleep"] },
     desk: { title: "Рабочий стол", actions: ["plan", "report", "prepare"] },
     kitchen: { title: "Кухня", actions: ["breakfast", "tea", "eat", "cook"] },
-    door: { title: "За дверью", actions: ["work", "shop", "walk"] }
+    door: { title: "За дверью", actions: ["work", "meetSasha", "shop", "walk"] }
   };
   const ACTION_LIST = Object.keys(ACTIONS).map(key => ({ key, ...ACTIONS[key] }));
 
   function initialState() {
     return {
       version: 1, started: false, completed: false, day: 1, minutes: 8 * 60, money: 4250, energy: 72,
-      order: 68, food: 2, randomEventHistory: {}, tasks: [
+      order: 68, food: 2, randomEventHistory: {}, missedWorkDays: [], tasks: [
         { id: 1, title: "Собраться и взять необходимые вещи", detail: "Перед выходом из дома", dueDay: 1, minutes: 15, energyCost: 2, moneyCost: 0, kind: "prepare", done: false },
-        { id: 2, title: "Подготовить черновик отчёта", detail: "Можно начать с первой версии", dueDay: 2, minutes: 55, energyCost: 7, moneyCost: 0, kind: "report", done: false },
+        { id: 2, title: "Подготовить черновик отчёта", detail: "Первый вариант нужен Ирине до конца второго дня", dueDay: 2, deadline: true, minutes: 55, energyCost: 7, moneyCost: 0, kind: "report", done: false },
         { id: 3, title: "Купить продукты домой", detail: "Заканчиваются базовые продукты", dueDay: 2, minutes: 45, energyCost: 4, moneyCost: 450, kind: "shop", done: false }
       ],
       nextTaskId: 4, flags: {}, storySeen: {}, currentScene: null, randomEventToday: false,
@@ -62,6 +63,7 @@
         tasks: Array.isArray(saved.tasks) ? saved.tasks : base.tasks,
         log: Array.isArray(saved.log) ? saved.log.slice(0, 60) : base.log,
         workDays: Array.isArray(saved.workDays) ? saved.workDays : [],
+        missedWorkDays: Array.isArray(saved.missedWorkDays) ? saved.missedWorkDays : [],
         randomEventHistory: saved.randomEventHistory || {}, completed: Boolean(saved.completed),
         currentScene: saved.currentScene || null
       };
@@ -142,7 +144,7 @@
   }
   function maybeShowMandatoryScene() {
     if (state.currentScene) return;
-    const scene = STORY.mandatoryScenes.find(item => item.day === state.day && !state.storySeen[item.id]);
+    const scene = STORY.mandatoryScenes.find(item => item.day === state.day && !state.storySeen[item.id] && (!item.requiresFlag || state.flags[item.requiresFlag]) && (!item.excludesFlag || !state.flags[item.excludesFlag]));
     if (scene) showScene(scene, false);
   }
   function resolveScene(index) {
@@ -161,6 +163,20 @@
     save();
     render();
     showToast(result);
+  }
+
+  function isWorkday(day) { return ((day - 1) % 7) < 5; }
+
+  function actionMinutes(key) {
+    if (key === "work") return Math.max(0, 9 * 60 - state.minutes) + ACTIONS.work.minutes;
+    if (key === "meetSasha") return Math.max(0, 18 * 60 - state.minutes) + ACTIONS.meetSasha.minutes;
+    return ACTIONS[key] ? ACTIONS[key].minutes : 0;
+  }
+
+  function canUseAction(key) {
+    const action = ACTIONS[key];
+    if (!action || (action.requires && !action.requires(state))) return false;
+    return canSpend(actionMinutes(key), action.energy || 0, action.money || 0);
   }
 
   function canSpend(minutes, energy, money) {
@@ -184,11 +200,12 @@
       showToast("На сегодня рабочая смена уже завершена.");
       return;
     }
-    if (!canSpend(action.minutes, action.energy || 0, action.money || 0)) {
+    const minutesNeeded = actionMinutes(key);
+    if (!canSpend(minutesNeeded, action.energy || 0, action.money || 0)) {
       showToast("На это действие сейчас не хватает времени, энергии или денег.");
       return;
     }
-    spendTime(action.minutes);
+    spendTime(minutesNeeded);
     if (action.money) state.money = Math.max(0, state.money + action.money);
     if (action.energy) state.energy = clamp(state.energy + action.energy, 0, 100);
     const result = action.run(state);
@@ -261,7 +278,7 @@
   }
 
   function availableMessages() {
-    return STORY.messages.filter(message => message.day <= state.day);
+    return STORY.messages.filter(message => message.day <= state.day && (!message.requiresFlag || state.flags[message.requiresFlag]));
   }
   function replyMessage(id, index) {
     const message = availableMessages().find(item => item.id === id);
@@ -290,22 +307,48 @@
     render();
   }
 
+  function processDayEnd() {
+    if (isWorkday(state.day) && !state.workDays.includes(state.day) && !state.missedWorkDays.includes(state.day)) {
+      state.missedWorkDays.push(state.day);
+      state.flags.missedWorkOnce = true;
+      addLog("Рабочая смена сегодня не состоялась. Марку предстоит договориться с Ириной о том, как двигаться дальше.");
+    }
+    const lateTasks = state.tasks.filter(task => task.deadline && !task.done && !task.deadlineHandled && task.dueDay <= state.day);
+    lateTasks.forEach(task => {
+      task.deadlineHandled = true;
+      task.missed = true;
+      if (task.kind === "report") {
+        state.flags.reportLate = true;
+        state.relationships.irina = clamp(state.relationships.irina - 1, -10, 10);
+        addLog("Черновик отчёта не был готов к сроку. Ирина предложила согласовать новую дату.");
+      } else {
+        addLog("Срок дела «" + task.title + "» прошёл. Его можно пересмотреть и назначить новый срок.");
+      }
+    });
+    if (state.day === 4 && state.flags.sashaAccepted && !state.flags.metSasha && !state.flags.meetingMissed) {
+      state.flags.meetingMissed = true;
+      state.relationships.sasha = clamp(state.relationships.sasha - 1, -10, 10);
+      addLog("Встреча с Сашей не состоялась. Он написал, что можно договориться о другом дне.");
+    }
+    if (state.day % 7 === 0) {
+      const bill = Math.min(state.money, 350);
+      state.money -= bill;
+      addLog("Еженедельные бытовые расходы: −" + fmtMoney(bill) + ".");
+    }
+  }
+
   function endDay() {
     if (state.completed) { showToast("История Марка завершена. Можно вернуться к записям."); return; }
     if (state.currentScene) {
       showToast("Сначала заверши текущую сцену.");
       return;
     }
+    processDayEnd();
     state.day += 1;
     state.minutes = 8 * 60;
     state.energy = clamp(state.energy + 28, 0, 100);
     state.order = clamp(state.order - 3, 0, 100);
     state.randomEventToday = false;
-    if (state.day === 7 || state.day === 14 || state.day === 21 || state.day === 28 || state.day === 35) {
-      const bill = Math.min(state.money, 350);
-      state.money -= bill;
-      addLog("Оплата бытовых расходов: −" + fmtMoney(bill) + ".");
-    }
     addLog("Марк лёг спать. Наступил новый день.");
     state.lastResult = "Наступило утро. Вчерашние дела остались в списке, а сегодня появились новые обстоятельства.";
     maybeShowMandatoryScene();
