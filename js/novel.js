@@ -131,6 +131,7 @@
     if (typeof effects.order === "number") state.order = clamp(state.order + effects.order, 0, 100);
     if (effects.flag) {
       state.flags[effects.flag] = true;
+      if (effects.flag === "morningPrepared") completeTaskKind("prepare");
       if (["newReportDeadline", "reportNewDate"].includes(effects.flag)) {
         const reportTask = state.tasks.find(task => task.kind === "report");
         if (reportTask) {
