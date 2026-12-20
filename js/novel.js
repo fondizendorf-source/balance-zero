@@ -371,9 +371,13 @@
     $("interaction-options").innerHTML = PLACES[place].actions.map(key => {
       if (key === "sleep") return '<button class="interaction-option" type="button" data-action="sleep"><strong>Закончить день</strong><small>перейти к следующему утру</small></button>';
       const item = ACTIONS[key];
-      const disabled = (item.requires && !item.requires(state)) || !canSpend(item.minutes, item.energy || 0, item.money || 0) ||
-        (key === "work" && state.workDays.includes(state.day));
-      return '<button class="interaction-option" type="button" data-action="' + key + '" ' + (disabled ? "disabled" : "") + '><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(item.note) + '</small></button>';
+      const disabled = !canUseAction(key);
+      let note = item.note;
+      if (key === "work" && !isWorkday(state.day)) note = "выходной день";
+      else if (key === "work" && state.minutes > 11 * 60) note = "время для начала смены прошло";
+      else if (key === "meetSasha" && !state.flags.sashaAccepted) note = "пока нет договорённости";
+      else if (key === "meetSasha" && state.day !== 4) note = "договорённость появится в телефоне";
+      return '<button class="interaction-option" type="button" data-action="' + key + '" ' + (disabled ? "disabled" : "") + '><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(note) + '</small></button>';
     }).join("");
     panel.hidden = false;
     panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
