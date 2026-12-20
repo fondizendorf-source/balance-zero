@@ -12,8 +12,10 @@ assert.match(html, /assets\/room-night\.svg/);
 
 const htmlIds = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]));
 const referencedIds = new Set(Array.from(core.matchAll(/\$\(["']([^"']+)["']\)/g), match => match[1]));
-const missingIds = Array.from(referencedIds).filter(id => !htmlIds.has(id));
-assert.deepEqual(missingIds, [], "Every required interface element must exist in index.html");
+const dynamicIds = new Set(["new-task-input"]);
+const missingIds = Array.from(referencedIds).filter(id => !htmlIds.has(id) && !dynamicIds.has(id));
+assert.deepEqual(missingIds, [], "Every static interface element must exist in index.html");
+for (const id of dynamicIds) assert.ok(core.includes('id="' + id + '"'), "Dynamic interface element must be rendered by the game core");
 
 const context = { window: {} };
 vm.runInNewContext(storySource, context, { filename: "js/story.js" });
