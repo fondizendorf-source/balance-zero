@@ -419,6 +419,80 @@
     ).join("") || '<div class="empty-state">На сегодня нет обязательных дел. Можно выбрать что-нибудь для себя.</div>';
   }
 
+  function scheduleForDay(day) {
+    const entries = [];
+    if (isWorkday(day)) {
+      const completed = state.workDays.includes(day);
+      const missed = state.missedWorkDays.includes(day);
+      entries.push({
+        time: "09:00–15:00",
+        title: "Рабочая смена",
+        detail: completed ? "Смена завершена" : missed ? "Сегодня не состоялась" : "Можно начать до 11:00",
+        status: completed ? "done" : missed ? "missed" : "planned"
+      });
+    }
+    const report = state.tasks.find(task => task.kind === "report");
+    if (day === 2 && report) {
+      entries.push({
+        time: "до вечера",
+        title: "Черновик отчёта",
+        detail: report.done ? "Отправлен" : report.missed ? "Срок прошёл · можно согласовать новый" : "Первый вариант для Ирины",
+        status: report.done ? "done" : report.missed ? "missed" : "planned"
+      });
+    }
+    if (day === 4 && state.flags.sashaAccepted) {
+      entries.push({
+        time: "18:00–19:30",
+        title: "Кофе с Сашей",
+        detail: state.flags.metSasha ? "Встреча состоялась" : state.flags.meetingMissed ? "Не состоялась · можно договориться снова" : "Встреча по договорённости",
+        status: state.flags.metSasha ? "done" : state.flags.meetingMissed ? "missed" : "planned"
+      });
+    }
+    if (day % 7 === 0) {
+      entries.push({ time: "вечером", title: "Бытовые расходы", detail: "Плановый платёж · 350 ₽", status: "planned" });
+    }
+    return entries;
+  }
+
+  function renderWeekSchedule() {
+    return Array.from({ length: 7 }, (_, offset) => {
+      const day = state.day + offset;
+      const entries = scheduleForDay(day);
+      const body = entries.length ? entries.map(item =>
+        '<div class="week-event"><time>' + escapeHTML(item.time) + '</time><span>' + escapeHTML(item.title) + '<small>' + escapeHTML(item.detail) + '</small></span></div>'
+      ).join("") : '<div class="week-event"><span>Пока нет фиксированных встреч</span></div>';
+      return '<div class="week-day ' + (offset === 0 ? "is-current" : "") + '"><div class="week-day-name">' + WEEKDAYS[(day - 1) % 7] + '<small>ДЕНЬ ' + day + (offset === 0 ? " · СЕГОДНЯ" : "") + '</small></div><div class="week-day-entries">' + body + '</div></div>';
+    }).join("");
+  }
+
+  function relationshipDescription(key) {
+    const value = state.relationships[key] || 0;
+    if (key === "sasha" && state.flags.metSasha) return "Недавно виделись";
+    if (key === "irina" && state.flags.reportLate && !state.flags.reportNewDate && !state.flags.reportSplitPlan) return "Ждёт ответа по срокам";
+    if (value >= 3) return "Есть тёплый контакт";
+    if (value >= 1) return "На связи";
+    if (value <= -2) return "Есть недосказанность";
+    return "Можно написать";
+  }
+
+  function renderRelationships() {
+    const people = [
+      { key: "sasha", name: "Саша" },
+      { key: "irina", name: "Ирина · работа" },
+      { key: "family", name: "Мама" }
+    ];
+    $("relationship-list").innerHTML = people.map(person =>
+      '<div class="relationship-entry"><strong>' + person.name + '</strong><small>' + relationshipDescription(person.key) + '</small></div>'
+    ).join("");
+  }
+
+  function renderTodaySchedule() {
+    const entries = scheduleForDay(state.day);
+    $("today-schedule").innerHTML = entries.length ? entries.map(item =>
+      '<div class="schedule-entry ' + (item.status === "done" ? "is-done" : item.status === "missed" ? "is-missed" : "") + '"><time class="schedule-time">' + escapeHTML(item.time) + '</time><div><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(item.detail) + '</small></div></div>'
+    ).join("") : '<div class="empty-state">На сегодня нет фиксированных встреч. День можно спланировать свободнее.</div>';
+  }
+
   function renderTodayView() {
     const chapterNow = chapter();
     return '<div class="content-heading"><div><span class="eyebrow">ПОВСЕДНЕВНОСТЬ</span><h2>Сегодня у Марка</h2><p>День не обязан идти строго по плану.</p></div></div>' +
@@ -436,7 +510,9 @@
       return '<div class="task-row ' + (task.done ? "is-done" : "") + '"><span class="task-marker">' + (task.done ? "✓" : (overdue ? "!" : "·")) + '</span><div class="task-main"><strong>' + escapeHTML(task.title) + '</strong><p>' + escapeHTML(task.detail || "Личное дело") + '</p><small class="task-meta">' + (task.done ? "ВЫПОЛНЕНО" : (overdue ? "ПЕРЕНЕСЕНО · " : "СРОК · ") + "ДЕНЬ " + task.dueDay) + ' · ' + task.minutes + ' МИН · −' + task.energyCost + ' ЭНЕРГИИ</small></div>' +
         (task.done ? '<span class="task-meta">Готово</span>' : '<button class="inline-button" type="button" data-complete-task="' + task.id + '">Сделать</button>') + '</div>';
     }).join("");
-    return '<div class="content-heading"><div><span class="eyebrow">ПЛАНИРОВАНИЕ</span><h2>Список дел</h2><p>Выбери одно дело — остальные могут подождать.</p></div></div>' +
+    return '<div class="content-heading"><div><span class="eyebrow">ПЛАНИРОВАНИЕ</span><h2>Неделя Марка</h2><p>Рабочие смены и договорённости рядом со списком дел.</p></div></div>' +
+      '<div class="week-schedule">' + renderWeekSchedule() + '</div>' +
+      '<div class="content-heading"><div><span class="eyebrow">ЗАДАЧИ И СРОКИ</span><h2>Список дел</h2><p>Выполненные и перенесённые дела остаются в истории.</p></div></div>' +
       (tasks || '<div class="empty-state">Список пока пуст.</div>') +
       '<form class="form-row" id="add-task-form"><input id="new-task-input" maxlength="64" placeholder="Добавить личное дело…" aria-label="Новое личное дело"><button type="submit" aria-label="Добавить дело">+</button></form>';
   }
@@ -477,7 +553,7 @@
     $("day-summary").textContent = state.day <= 3 ? "Марк привыкает к началу новой недели. Впереди обычные дела и несколько сообщений." :
       state.day <= 10 ? "Работа, дом и личные планы не всегда помещаются в один день." :
       "У Марка появляются новые обстоятельства. Расписание можно пересматривать.";
-    const dayInChapter = state.day - ch.start + 1;
+    renderTodaySchedule();\n    renderRelationships();\n    const dayInChapter = state.day - ch.start + 1;
     const chapterLength = ch.end - ch.start + 1;
     $("chapter-dots").innerHTML = Array.from({ length: chapterLength }, (_, index) =>
       '<i class="' + (index + 1 < dayInChapter ? "done" : index + 1 === dayInChapter ? "current" : "") + '"></i>'
