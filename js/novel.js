@@ -667,7 +667,7 @@
     save();
     render();
   });
-  document.querySelector(".topbar").addEventListener("click", event => {
+  $("topbar").addEventListener("click", event => {
     if (event.target.closest("[data-end-day]")) $("confirm-modal").hidden = false;
   });
 
