@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="288" viewBox="0 0 160 288" shape-rendering="crispEdges">
+<defs><linearGradient id="coat" x2="0" y2="1"><stop stop-color="#587080"/><stop offset="1" stop-color="#293c4d"/></linearGradient></defs>
+<!-- soft grounding shadow --><ellipse cx="82" cy="275" rx="43" ry="7" fill="#080d16" opacity=".55"/>
+<!-- hair silhouette --><path d="M47 36h8V22h10V14h36v6h12v10h7v17h-8v22H52V55h-5z" fill="#20232c"/>
+<path d="M54 31h10V22h34v6h11v18H54z" fill="#303541"/><path d="M65 19h27v5H65z" fill="#41414a"/>
+<!-- neck and face --><path d="M65 57h31v18H65z" fill="#bd896c"/><path d="M56 39h49v37H56z" fill="#d5a083"/>
+<path d="M56 45h8v8h-8zM99 44h7v10h-7z" fill="#bd896c"/>
+<path d="M64 50h6v4h-6zM91 50h6v4h-6z" fill="#282b35"/><path d="M75 64h12v3H75z" fill="#9d665b"/>
+<!-- hair fringe --><path d="M54 38h9V29h12v8h9v-7h14v10h9V30h-7V20H68v5H57v9h-3z" fill="#242833"/>
+<!-- shirt --><path d="M64 74h32l14 10 13 24-12 12-9-11v66H57v-66l-10 11-11-12 15-24z" fill="url(#coat)" stroke="#1b2b3a" stroke-width="4"/>
+<path d="M76 76h9l8 13-9 12-9-12z" fill="#d6c6ad"/><path d="M80 99v65" stroke="#1b2b3a" stroke-width="3"/>
+<path d="M53 88l-9 21 9 8 9-15M108 88l10 20-8 9-9-15" fill="#415b6c"/>
+<!-- hands --><path d="M43 112h10v16H43zM109 112h10v16h-10z" fill="#d0a087"/>
+<!-- trousers --><path d="M57 165h55l-4 63-8 27H82l-5-51-6 51H49l7-30z" fill="#303d50" stroke="#1d2938" stroke-width="4"/>
+<path d="M80 169h8v60h-8z" fill="#46566a"/><path d="M54 225h19v12H54zM87 225h18v12H87z" fill="#263346"/>
+<!-- shoes --><path d="M48 251h24v13H42v-6zM85 251h21v13h14v7H82v-6z" fill="#202632"/><path d="M43 264h29v4H43zM82 267h38v4H82z" fill="#b08b65"/>
+<!-- jacket details --><path d="M61 111h7v27h-7zM99 111h5v27h-5z" fill="#78909a"/><path d="M72 117h16v3H72z" fill="#d5bd98"/>
+</svg>
