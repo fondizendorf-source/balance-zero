@@ -667,6 +667,10 @@
     save();
     render();
   });
+  document.querySelector(".topbar").addEventListener("click", event => {
+    if (event.target.closest("[data-end-day]")) $("confirm-modal").hidden = false;
+  });
+
   $("save-button").addEventListener("click", () => {
     save();
     showToast("Прогресс сохранён в этом браузере.");
