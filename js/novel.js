@@ -32,8 +32,8 @@
 
   function initialState() {
     return {
-      version: 1, started: false, day: 1, minutes: 8 * 60, money: 4250, energy: 72,
-      order: 68, food: 2, tasks: [
+      version: 1, started: false, completed: false, day: 1, minutes: 8 * 60, money: 4250, energy: 72,
+      order: 68, food: 2, randomEventHistory: {}, tasks: [
         { id: 1, title: "Собраться и взять необходимые вещи", detail: "Перед выходом из дома", dueDay: 1, minutes: 15, energyCost: 2, moneyCost: 0, kind: "prepare", done: false },
         { id: 2, title: "Подготовить черновик отчёта", detail: "Можно начать с первой версии", dueDay: 2, minutes: 55, energyCost: 7, moneyCost: 0, kind: "report", done: false },
         { id: 3, title: "Купить продукты домой", detail: "Заканчиваются базовые продукты", dueDay: 2, minutes: 45, energyCost: 4, moneyCost: 450, kind: "shop", done: false }
@@ -62,6 +62,7 @@
         tasks: Array.isArray(saved.tasks) ? saved.tasks : base.tasks,
         log: Array.isArray(saved.log) ? saved.log.slice(0, 60) : base.log,
         workDays: Array.isArray(saved.workDays) ? saved.workDays : [],
+        randomEventHistory: saved.randomEventHistory || {}, completed: Boolean(saved.completed),
         currentScene: saved.currentScene || null
       };
     } catch (error) {
@@ -151,6 +152,7 @@
     applyEffects(choice.effects);
     if (scene.isRandom) state.randomEventToday = true;
     else state.storySeen[scene.id] = true;
+    if (scene.final) state.completed = true;
     state.currentScene = null;
     const result = choice.result || "Марк сделал выбор и продолжил день.";
     state.lastResult = result;
@@ -166,7 +168,8 @@
       state.energy + Math.min(0, energy || 0) >= 0 &&
       state.money + Math.min(0, money || 0) >= 0;
   }
-  function runAction(key, options) {
+  function runAction(key) {
+    if (state.completed) { showToast("История завершена. Можно перечитать дневник."); return; }
     const action = ACTIONS[key];
     if (!action) return;
     if (state.currentScene) {
@@ -206,6 +209,7 @@
     if (task) task.done = true;
   }
   function completeTask(id) {
+    if (state.completed) { showToast("История завершена."); return; }
     if (state.currentScene) {
       showToast("Сначала выбери вариант в текущей сцене.");
       return;
@@ -246,12 +250,12 @@
   }
 
   function maybeRandomEvent() {
-    if (state.currentScene || state.randomEventToday || state.minutes < 12 * 60) return;
+    if (state.currentScene || state.randomEventToday || state.minutes < 12 * 60 || state.completed) return;
     if (Math.random() > 0.24) return;
-    const available = STORY.randomEvents.filter(item => !state.flags["random_" + item.id]);
+    const available = STORY.randomEvents.filter(item => !state.randomEventHistory[item.id] || state.day - state.randomEventHistory[item.id] >= 4);
     if (!available.length) return;
     const event = available[Math.floor(Math.random() * available.length)];
-    state.flags["random_" + event.id] = true;
+    state.randomEventHistory[event.id] = state.day;
     showScene(event, true);
     addLog("Случайное событие: " + event.title + ".");
   }
@@ -262,6 +266,7 @@
   function replyMessage(id, index) {
     const message = availableMessages().find(item => item.id === id);
     if (!message || state.answeredMessages[id]) return;
+    if (state.currentScene) { showToast("Сначала заверши текущую сцену."); return; }
     const reply = message.replies[index];
     if (!reply) return;
     if (!canSpend(reply.effects && reply.effects.minutes || 0, 0, 0)) {
@@ -286,6 +291,7 @@
   }
 
   function endDay() {
+    if (state.completed) { showToast("История Марка завершена. Можно вернуться к записям."); return; }
     if (state.currentScene) {
       showToast("Сначала заверши текущую сцену.");
       return;
