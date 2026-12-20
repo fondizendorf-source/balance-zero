@@ -27,7 +27,8 @@
     bed: { title: "Кровать", actions: ["rest", "sleep"] },
     desk: { title: "Рабочий стол", actions: ["plan", "report", "prepare"] },
     kitchen: { title: "Кухня", actions: ["breakfast", "tea", "eat", "cook"] },
-    door: { title: "За дверью", actions: ["work", "meetSasha", "shop", "walk"] }
+    door: { title: "За дверью", actions: ["work", "meetSasha", "shop", "walk"] },
+    floor: { title: "Комната", actions: ["clean"] }
   };
   const ACTION_LIST = Object.keys(ACTIONS).map(key => ({ key, ...ACTIONS[key] }));
 
