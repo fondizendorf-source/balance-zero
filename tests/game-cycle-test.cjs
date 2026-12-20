@@ -214,6 +214,7 @@ function createGameWithStorage(existingStorage) {
   assert.equal(api.getState().flags.reportLate, true);
   assert.ok(api.availableMessages().some(message => message.id === "report-followup"));
   assert.ok(api.getState().log.some(entry => entry.message.includes("Черновик отчёта не был готов")));
+  resolveCurrent(api, 0); // handle the day-three story scene before opening the phone
   api.replyMessage("report-followup", 1);
   const report = api.getState().tasks.find(task => task.kind === "report");
   assert.equal(report.dueDay, 5, "Asking to split the report should create a new, later due date");
