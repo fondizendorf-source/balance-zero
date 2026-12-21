@@ -714,7 +714,7 @@
     $("scene-heading").textContent = WEEKDAYS[(state.day - 1) % 7] + ", " + timePeriod().toLowerCase();
     $("weather-label").textContent = ["пасмурно", "облачно", "после дождя", "тихий вечер"][(state.day + 1) % 4];
     $("location-tag").textContent = state.currentScene && state.currentScene.location ? state.currentScene.location : ambientLocation(state.day, 0);
-    const sceneArt = document.querySelector(".room-art");
+    const sceneArt = document.querySelector ? document.querySelector(".room-art") : null;
     if (sceneArt && state.currentScene && state.currentScene.background) sceneArt.src = state.currentScene.background;
     $("room-note").textContent = state.lastResult || "Город постепенно просыпается.";
     renderNarrative();
