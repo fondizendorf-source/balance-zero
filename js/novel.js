@@ -804,6 +804,7 @@
       getState: () => JSON.parse(JSON.stringify(state)),
       runAction,
       resolveScene,
+      continueStory,
       replyMessage,
       endDay,
       completeTask,
