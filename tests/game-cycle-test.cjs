@@ -6,11 +6,11 @@ const html = fs.readFileSync("index.html", "utf8");
 const core = fs.readFileSync("js/novel.js", "utf8");
 const storySource = fs.readFileSync("js/story.js", "utf8");
 
-assert.match(html, /js\\/story\\.js/);
-assert.match(html, /js\\/novel\\.js/);
+assert.match(html, /js\/story\.js/);
+assert.match(html, /js\/novel\.js/);
 assert.match(html, /id="scene-actors"/);
-assert.match(html, /class="room-art" src="assets\\/scene-city\\.svg"/);
-assert.match(fs.readFileSync("style.css", "utf8"), /\\.scene-actors/);
+assert.match(html, /class="room-art" src="assets\/scene-city\.svg"/);
+assert.match(fs.readFileSync("style.css", "utf8"), /\.scene-actors/);
 
 for (const asset of ["sprite-mark.svg", "sprite-sasha.svg", "sprite-irina.svg", "sprite-mom.svg"]) {
   assert.ok(fs.existsSync("assets/" + asset), "Missing staged character asset: " + asset);
@@ -29,7 +29,7 @@ for (const day of [1,2,3,4,8,11,18,25,32,39,40]) {
 }
 assert.ok(story.randomEvents.length >= 5);
 assert.ok(story.messages.length >= 5);
-assert.ok(!/депресс|биполяр|генерализованн|\\bГТР\\b/i.test(storySource));
+assert.ok(!/депресс|биполяр|генерализованн|\bГТР\b/i.test(storySource));
 
 class FakeClassList {
   constructor() { this.values = new Set(); }
@@ -68,7 +68,7 @@ class FakeElement {
 
 function createGame(existingStorage = new Map()) {
   const elements = new Map();
-  for (const match of html.matchAll(/\\bid="([^"]+)"/g)) elements.set(match[1], new FakeElement(match[1]));
+  for (const match of html.matchAll(/\bid="([^"]+)"/g)) elements.set(match[1], new FakeElement(match[1]));
   const get = id => {
     if (!elements.has(id)) elements.set(id, new FakeElement(id));
     return elements.get(id);
@@ -114,7 +114,7 @@ function createGame(existingStorage = new Map()) {
   assert.ok(api, "Test API should be available");
   assert.equal(api.getState().day, 1);
   assert.equal(api.getState().currentScene.id, "wake-1");
-  assert.match(game.get("scene-actors").innerHTML, /sprite-mark\\.svg/, "The opening scene should stage Mark on the background");
+  assert.match(game.get("scene-actors").innerHTML, /sprite-mark\.svg/, "The opening scene should stage Mark on the background");
 
   api.resolveScene(0);
   let state = api.getState();
