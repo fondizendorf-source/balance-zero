@@ -500,7 +500,7 @@
       text.textContent = scene.text;
       clock.textContent = scene.time || fmtClock(state.minutes);
       $("location-tag").textContent = scene.location || ambientLocation(state.day, 0);
-      const art = document.querySelector(".room-art");
+      const art = document.querySelector ? document.querySelector(".room-art") : null;
       if (art && scene.background) art.src = scene.background;
       const dialogueHost = $("scene-dialogue");
       const dialogueLines = scene.dialogue || [];
