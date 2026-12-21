@@ -614,7 +614,7 @@ body{
   image-rendering:pixelated;filter:saturate(.9) contrast(1.04);
   transition:filter .45s ease,opacity .45s ease;
 }
-.scene-artwork[data-scene="city"]{background-position:33.333% 100%}
+.scene-artwork[data-scene="city"]{background-position:100% 100%}
 .scene-artwork[data-scene="stop"]{background-position:100% 0%}
 .scene-artwork[data-scene="cafe"]{background-position:66.666% 0%}
 .scene-artwork[data-scene="work"]{background-position:0% 50%}
