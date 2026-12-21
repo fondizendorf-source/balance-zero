@@ -8,9 +8,15 @@ const storySource = fs.readFileSync("js/story.js", "utf8");
 
 assert.match(html, /js\/story\.js/);
 assert.match(html, /js\/novel\.js/);
-assert.match(html, /assets\/room-night-mobile\.svg/);
-assert.match(html, /img\.itch\.zone/);
+assert.match(html, /class="room-art" src="assets\/scene-city\.svg"/);
+assert.match(html, /OdiStudio Games/);
 assert.match(html, /CC BY 4\.0/);
+assert.match(html, /id="scene-actors"/);
+for (const asset of ["sprite-mark.svg", "sprite-sasha.svg", "sprite-irina.svg", "sprite-mom.svg"]) {
+  assert.ok(fs.existsSync("assets/" + asset), `Missing staged character asset: ${asset}`);
+  assert.ok(core.includes("assets/" + asset), `Game core must reference ${asset}`);
+}
+assert.match(fs.readFileSync("style.css", "utf8"), /\.scene-actors/);
 
 const htmlIds = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]));
 const referencedIds = new Set(Array.from(core.matchAll(/\$\(["']([^"']+)["']\)/g), match => match[1]));
