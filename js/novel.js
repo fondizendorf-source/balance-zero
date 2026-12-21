@@ -503,11 +503,32 @@
       const art = document.querySelector(".room-art");
       if (art && scene.background) art.src = scene.background;
       const dialogueHost = $("scene-dialogue");
+      const dialogueLines = scene.dialogue || [];
       if (dialogueHost) {
-        dialogueHost.innerHTML = (scene.dialogue || []).map(line =>
-          '<article class="dialogue-line"><img class="dialogue-portrait" src="' + escapeHTML(line.portrait || "assets/portrait-mark.svg") + '" alt=""><div class="dialogue-copy"><span>' + escapeHTML(line.speaker || "Персонаж") + '</span><p>' + escapeHTML(line.text || "") + '</p></div></article>'
+        dialogueHost.innerHTML = dialogueLines.map((line, index) =>
+          '<article class="dialogue-line" style="--line-index:' + index + '"><img class="dialogue-portrait" src="' + escapeHTML(line.portrait || "assets/portrait-mark.svg") + '" alt=""><div class="dialogue-copy"><span>' + escapeHTML(line.speaker || "Персонаж") + '</span><p>' + escapeHTML(line.text || "") + '</p></div></article>'
         ).join("");
-        dialogueHost.hidden = !(scene.dialogue && scene.dialogue.length);
+        dialogueHost.hidden = !dialogueLines.length;
+      }
+      const actorHost = $("scene-actors");
+      if (actorHost) {
+        const cast = [];
+        dialogueLines.forEach(line => {
+          const portrait = line.portrait || "";
+          const sprite = portrait.includes("sasha") ? "assets/sprite-sasha.svg"
+            : portrait.includes("irina") ? "assets/sprite-irina.svg"
+            : portrait.includes("mom") ? "assets/sprite-mom.svg"
+            : "assets/sprite-mark.svg";
+          if (!cast.some(actor => actor.sprite === sprite)) {
+            cast.push({ sprite, speaker: line.speaker || "Персонаж" });
+          }
+        });
+        const visibleCast = cast.slice(0, 2);
+        actorHost.innerHTML = visibleCast.map((actor, index) =>
+          '<div class="scene-actor scene-actor--' + (visibleCast.length === 1 ? "center" : index === 0 ? "left" : "right") + (index === 0 ? " is-speaking" : "") + '" style="--actor-index:' + index + '"><img src="' + actor.sprite + '" alt=""><span>' + escapeHTML(actor.speaker) + '</span></div>'
+        ).join("");
+        actorHost.dataset.cast = visibleCast.map(actor => actor.sprite).join(" ");
+        actorHost.classList.toggle("has-actors", visibleCast.length > 0);
       }
       choicesHost.innerHTML = (scene.choices || []).map((choice, index) =>
         '<button class="story-choice" type="button" data-story-choice="' + index + '"><strong>' + escapeHTML(choice.label) + '</strong><small>' + escapeHTML(choice.note || "Выбор Марка") + '</small></button>'
@@ -522,6 +543,8 @@
       clock.textContent = fmtClock(state.minutes);
       const dialogueHost = $("scene-dialogue");
       if (dialogueHost) { dialogueHost.innerHTML = ""; dialogueHost.hidden = true; }
+      const actorHost = $("scene-actors");
+      if (actorHost) { actorHost.innerHTML = ""; actorHost.dataset.cast = ""; actorHost.classList.remove("has-actors"); }
       choicesHost.innerHTML = '<button class="continue-story-button" type="button" data-continue-story>Продолжить историю <span aria-hidden="true">→</span></button>';
     }
   }
