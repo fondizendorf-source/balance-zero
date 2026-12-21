@@ -60,7 +60,7 @@ const server = http.createServer((request, response) => {
     const openingActor = page.locator("#scene-actors .scene-actor");
     await openingActor.waitFor({ state: "visible" });
     assert.equal(await openingActor.count(), 1);
-    assert.match(await openingActor.locator("img").getAttribute("src"), /sprite-mark\\.svg/);
+    assert.match(await openingActor.locator("img").getAttribute("src"), /sprite-mark\.svg/);
     assert.equal(await openingActor.locator("img").evaluate(img => img.complete && img.naturalWidth > 0), true);
     await page.screenshot({ path: path.join(screenshots, "balance-zero-desktop.png"), fullPage: true });
 
@@ -80,7 +80,7 @@ const server = http.createServer((request, response) => {
     // Character staging and layout must remain usable on a narrow phone viewport.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator("#scene-actors .scene-actor").waitFor({ state: "visible" });
-    assert.match(await page.locator("#scene-actors .scene-actor img").getAttribute("src"), /sprite-mark\\.svg/);
+    assert.match(await page.locator("#scene-actors .scene-actor img").getAttribute("src"), /sprite-mark\.svg/);
     await page.screenshot({ path: path.join(screenshots, "balance-zero-mobile.png"), fullPage: true });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 1, `Mobile layout has horizontal overflow: ${overflow}px`);
