@@ -602,3 +602,29 @@ body{
 .scene-actor[data-expression="warm"] img{filter:drop-shadow(0 13px 10px #0509149c) saturate(1.12) brightness(1.04)}
 .scene-actor[data-expression="calm"] img{filter:drop-shadow(0 13px 10px #0509149c) saturate(.9) brightness(1.01)}
 .scene-actor[data-expression="hopeful"] img{filter:drop-shadow(0 13px 10px #0509149c) saturate(1.18) brightness(1.07)}
+
+
+/* REAL SCENE ART — cropped locations from Everyday Life (DadddyDarko).
+   The original SVGs remain underneath as an offline-safe fallback. */
+.room-art{z-index:0}
+.scene-artwork{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:url("https://img.itch.zone/aW1nLzMxMDE5NTg3LnBuZw%3D%3D/original/tCOkgi.png");
+  background-repeat:no-repeat;background-size:400% 300%;
+  image-rendering:pixelated;filter:saturate(.9) contrast(1.04);
+  transition:filter .45s ease,opacity .45s ease;
+}
+.scene-artwork[data-scene="city"]{background-position:100% 100%}
+.scene-artwork[data-scene="stop"]{background-position:100% 0%}
+.scene-artwork[data-scene="cafe"]{background-position:66.666% 0%}
+.scene-artwork[data-scene="work"]{background-position:0% 50%}
+.scene-artwork[data-scene="evening"]{background-position:0% 100%}
+.scene-artwork[data-scene="home"]{background-position:33.333% 50%}
+.scene-tint{z-index:2}
+.pixel-dust{z-index:3}
+.scene-actors{z-index:4}
+.scene-location-tag,.room-note{z-index:5}
+@media(max-width:720px){
+  .scene-artwork{background-size:400% 300%}
+}
+@media(prefers-reduced-motion:reduce){.scene-artwork{transition:none}}

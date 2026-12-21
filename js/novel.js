@@ -502,6 +502,16 @@
       $("location-tag").textContent = scene.location || ambientLocation(state.day, 0);
       const art = document.querySelector ? document.querySelector(".room-art") : null;
       if (art && scene.background) art.src = scene.background;
+      const sceneArtwork = $("scene-artwork");
+      if (sceneArtwork) {
+        const background = scene.background || "";
+        const visualScene = background.includes("scene-cafe") ? "cafe"
+          : background.includes("scene-work") ? "work"
+          : background.includes("scene-stop") ? "stop"
+          : background.includes("scene-evening") ? "evening"
+          : background.includes("scene-city") ? "city" : "home";
+        sceneArtwork.dataset.scene = visualScene;
+      }
       const dialogueHost = $("scene-dialogue");
       const dialogueLines = scene.dialogue || [];
       if (dialogueHost) {
