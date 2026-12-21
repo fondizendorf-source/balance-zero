@@ -617,7 +617,7 @@ body{
 .scene-artwork[data-scene="city"]{background-position:100% 100%}
 .scene-artwork[data-scene="stop"]{background-position:100% 0%}
 .scene-artwork[data-scene="cafe"]{background-position:66.666% 0%}
-.scene-artwork[data-scene="work"]{background-position:0% 0%}
+.scene-artwork[data-scene="work"]{background-position:0% 50%}
 .scene-artwork[data-scene="evening"]{background-position:0% 100%}
 .scene-artwork[data-scene="home"]{background-position:33.333% 50%}
 .scene-tint{z-index:2}
