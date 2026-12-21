@@ -525,7 +525,7 @@
         });
         const visibleCast = cast.slice(0, 2);
         actorHost.innerHTML = visibleCast.map((actor, index) =>
-          '<div class="scene-actor scene-actor--' + (visibleCast.length === 1 ? "center" : index === 0 ? "left" : "right") + (index === 0 ? " is-speaking" : "") + '" style="--actor-index:' + index + '"><img src="' + actor.sprite + '" alt=""><span>' + escapeHTML(actor.speaker) + '</span></div>'
+          '<div class="scene-actor scene-actor--' + (visibleCast.length === 1 ? "center" : index === 0 ? "left" : "right") + (index === 0 ? " is-speaking" : "") + '" data-expression="' + escapeHTML(scene.mood || "neutral") + '" style="--actor-index:' + index + '"><img src="' + actor.sprite + '" alt=""><span>' + escapeHTML(actor.speaker) + '</span></div>'
         ).join("");
         actorHost.dataset.cast = visibleCast.map(actor => actor.sprite).join(" ");
         actorHost.classList.toggle("has-actors", visibleCast.length > 0);
