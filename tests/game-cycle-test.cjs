@@ -125,7 +125,7 @@ function createGame(existingStorage = new Map()) {
 
   api.continueStory();
   state = api.getState();
-  assert.equal(state.currentScene.id, "ambient-1-1");
+  assert.equal(state.currentScene.id, "ambient-1-2");
   assert.equal(state.minutes, 9 * 60 + 45, "Continuing the story should advance the day between scenes");
 
   api.continueStory();
