@@ -548,6 +548,20 @@
     if (scene) Object.assign(scene, presentation);
   });
 
+  const sceneMoods = {
+    "message-3": "thoughtful",
+    "day-five-5": "warm",
+    "day-nine-9": "concerned",
+    "chapter-four-25": "warm",
+    "chapter-four-27": "calm",
+    "chapter-five-36": "calm",
+    "epilogue-final-40": "hopeful"
+  };
+  Object.entries(sceneMoods).forEach(([id, mood]) => {
+    const scene = mandatoryScenes.find(item => item.id === id);
+    if (scene) scene.mood = mood;
+  });
+
   const randomPresentation = {
     "neighbor-help": { location: "ПОДЪЕЗД · ЛЕСТНИЧНАЯ ПЛОЩАДКА", background: "assets/scene-work.svg", dialogue: [{ speaker: "Сосед", portrait: "assets/portrait-irina.svg", text: "Марк, привет! Не выручишь на минуту? Одному неудобно нести коробку." }] },
     "good-message": { location: "СЕВЕРИН · УЛИЦА", background: "assets/scene-city.svg", dialogue: [{ speaker: "Саша", portrait: "assets/portrait-sasha.svg", text: "Увидел вывеску и сразу вспомнил нашу прошлую прогулку. Как ты?" }] },
