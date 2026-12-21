@@ -21,7 +21,7 @@ for (const asset of ["sprite-mark.svg", "sprite-sasha.svg", "sprite-irina.svg", 
 const styles = fs.readFileSync("style.css", "utf8");
 assert.match(styles, /\.scene-actors/);
 assert.match(styles, /\.scene-artwork/);
-assert.match(styles, /https:\\/\\/img\\.itch\\.zone\\/aW1nLzMxMDE5NTg3/);
+assert.ok(styles.includes("https://img.itch.zone/aW1nLzMxMDE5NTg3"), "Scene art must load from the credited asset source");
 assert.match(core, /sceneArtwork\.dataset\.scene/);
 
 const htmlIds = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]));
