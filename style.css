@@ -594,3 +594,9 @@ body{
 @media(prefers-reduced-motion:reduce){
   .scene-actor,.dialogue-line{animation:none}
 }
+
+.scene-actor[data-expression="thoughtful"] img{filter:drop-shadow(0 13px 10px #0509149c) saturate(.82) brightness(.96)}
+.scene-actor[data-expression="concerned"] img{filter:drop-shadow(0 13px 10px #0509149c) saturate(.72) brightness(.91)}
+.scene-actor[data-expression="warm"] img{filter:drop-shadow(0 13px 10px #0509149c) saturate(1.12) brightness(1.04)}
+.scene-actor[data-expression="calm"] img{filter:drop-shadow(0 13px 10px #0509149c) saturate(.9) brightness(1.01)}
+.scene-actor[data-expression="hopeful"] img{filter:drop-shadow(0 13px 10px #0509149c) saturate(1.18) brightness(1.07)}
