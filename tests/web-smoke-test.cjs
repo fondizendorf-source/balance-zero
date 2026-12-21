@@ -25,6 +25,8 @@ assert.ok(styles.includes("https://img.itch.zone/aW1nLzMxMDE5NTg3"), "Scene art 
 assert.ok(styles.includes('background-position:100% 0%'), "City scene must use its own artwork crop");
 assert.ok(styles.includes('.hotspot,.room-note{display:none!important}'), "Old room controls must not appear in visual-novel mode");
 assert.ok(html.includes('style.css?v=20261221-visual2'), "Stylesheet must be cache-busted");
+assert.ok(html.includes('js/story.js?v=20261221-visual2'), "Story data must be cache-busted");
+assert.ok(html.includes('js/novel.js?v=20261221-visual2'), "Game renderer must be cache-busted");
 assert.match(core, /sceneArtwork\.dataset\.scene/);
 
 const htmlIds = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]));
