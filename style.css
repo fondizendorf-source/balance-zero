@@ -604,27 +604,74 @@ body{
 .scene-actor[data-expression="hopeful"] img{filter:drop-shadow(0 13px 10px #0509149c) saturate(1.18) brightness(1.07)}
 
 
-/* REAL SCENE ART — cropped locations from Everyday Life (DadddyDarko).
-   The original SVGs remain underneath as an offline-safe fallback. */
-.room-art{z-index:0}
-.scene-artwork{
-  position:absolute;inset:0;z-index:1;pointer-events:none;
-  background-image:url("https://img.itch.zone/aW1nLzMxMDE5NTg3LnBuZw%3D%3D/original/tCOkgi.png");
-  background-repeat:no-repeat;background-size:400% 300%;
-  image-rendering:pixelated;filter:saturate(.9) contrast(1.04);
-  transition:filter .45s ease,opacity .45s ease;
+/* CINEMATIC VISUAL NOVEL SCENE — local scene framing, licensed external art sheet. */
+.room-scene{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:100%;height:clamp(320px,52vw,610px);min-height:320px;max-height:610px;
+  aspect-ratio:16/9;border:1px solid #6f5a47;border-radius:5px;
+  background:#202b3b;box-shadow:0 18px 48px #03071280,inset 0 0 0 1px #e6d2b01c;
 }
-.scene-artwork[data-scene="city"]{background-position:33.333% 100%}
-.scene-artwork[data-scene="stop"]{background-position:100% 0%}
-.scene-artwork[data-scene="cafe"]{background-position:66.666% 0%}
-.scene-artwork[data-scene="work"]{background-position:0% 50%}
+.room-art{z-index:0;filter:saturate(.55) brightness(.42);transform:scale(1.015)}
+.scene-artwork{
+  position:absolute;inset:0;z-index:1;display:block;pointer-events:none;
+  background-image:url("https://img.itch.zone/aW1nLzMxMDE5NTg3LnBuZw==/original/tCOkgi.png?v=2");
+  background-repeat:no-repeat;background-size:400% 300%;
+  background-position:0 0;image-rendering:pixelated;
+  filter:saturate(.96) contrast(1.04);
+  opacity:1;transition:background-position .65s ease,filter .45s ease;
+}
+.scene-artwork[data-scene="city"]{background-position:100% 0%}
+.scene-artwork[data-scene="stop"]{background-position:33.333% 100%}
+.scene-artwork[data-scene="cafe"]{background-position:33.333% 0%}
+.scene-artwork[data-scene="work"]{background-position:0% 0%}
 .scene-artwork[data-scene="evening"]{background-position:0% 100%}
-.scene-artwork[data-scene="home"]{background-position:33.333% 50%}
-.scene-tint{z-index:2}
-.pixel-dust{z-index:3}
+.scene-artwork[data-scene="home"]{background-position:66.666% 100%}
+.scene-tint{
+  z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,#0b102025 0%,#10152200 34%,#080d19a8 100%);
+}
+.pixel-dust{z-index:3;opacity:.045}
+.protagonist-sprite{display:none!important}
+.hotspot,.room-note{display:none!important}
 .scene-actors{z-index:4}
-.scene-location-tag,.room-note{z-index:5}
-@media(max-width:720px){
+.scene-location-tag{
+  z-index:5;top:auto;left:16px;bottom:15px;
+  padding:8px 12px;border:1px solid #e8c99a66;border-radius:3px;
+  background:#101725d9;color:#f0d7b0;
+  box-shadow:0 5px 18px #0008;backdrop-filter:blur(8px);
+  letter-spacing:.14em;
+}
+.narrative-card{
+  margin-top:14px;padding:clamp(16px,2.4vw,25px);
+  border:1px solid #b69a714f;border-left:3px solid #e0b87e;border-radius:5px;
+  background:linear-gradient(145deg,#202a3beF,#111827f7 76%);
+  box-shadow:0 15px 40px #02061166;
+}
+.narrative-card h2{font-size:clamp(19px,2.2vw,27px);letter-spacing:-.04em}
+.narrative-card>p{font-size:14px;line-height:1.75;color:#e0e3e8}
+.scene-dialogue{gap:10px;margin-top:18px}
+.dialogue-line{
+  grid-template-columns:clamp(58px,7vw,82px) minmax(0,1fr);
+  padding:12px 14px;border:1px solid #8c9bb32b;border-left:2px solid #d5b17b;
+  border-radius:4px;background:linear-gradient(90deg,#26354bdc,#1b2638c7);
+}
+.dialogue-portrait{width:100%;height:88px;border-radius:3px;object-fit:cover}
+.dialogue-copy p{font-size:13px;line-height:1.65}
+.story-choices{gap:9px}
+.story-choice{
+  min-height:58px;padding:13px 15px;border-radius:4px;
+  border:1px solid #b89a6b80;background:linear-gradient(135deg,#313447,#202638);
+  box-shadow:0 5px 14px #0003;
+}
+.story-choice:hover{transform:translateY(-2px);border-color:#f0cf9a;background:linear-gradient(135deg,#454052,#29364a)}
+@media(max-width:760px){
+  .room-scene{height:min(56svh,440px);min-height:260px;max-height:440px;aspect-ratio:auto}
   .scene-artwork{background-size:400% 300%}
+  .scene-location-tag{left:10px;bottom:10px;font-size:8px}
+  .narrative-card{padding:14px;margin-top:10px}
+  .dialogue-line{grid-template-columns:48px minmax(0,1fr);gap:9px;padding:8px}
+  .dialogue-portrait{width:48px;height:58px}
+  .dialogue-copy p{font-size:11px;line-height:1.5}
+  .story-choice{max-width:100%;min-height:54px}
 }
 @media(prefers-reduced-motion:reduce){.scene-artwork{transition:none}}
