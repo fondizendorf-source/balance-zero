@@ -314,13 +314,29 @@
     render();
   }
 
-  function maybeRandomEvent() {
-    if (state.currentScene || state.randomEventToday || state.minutes < 12 * 60 || state.completed) return;
-    if (Math.random() > 0.24) return;
-    const available = STORY.randomEvents.filter(item => !state.randomEventHistory[item.id] || state.day - state.randomEventHistory[item.id] >= 4);
-    if (!available.length) return;
+  function eligibleRandomEvents() {
+    return STORY.randomEvents.filter(item => {
+      if (state.randomEventHistory[item.id] && state.day - state.randomEventHistory[item.id] < 3) return false;
+      if (item.requiresFlag && !state.flags[item.requiresFlag]) return false;
+      if (item.excludesFlag && state.flags[item.excludesFlag]) return false;
+      if (item.requiresFlags && !item.requiresFlags.every(flag => state.flags[flag])) return false;
+      if (item.excludesFlags && item.excludesFlags.some(flag => state.flags[flag])) return false;
+      if (item.requiresRelationship && !Object.entries(item.requiresRelationship).every(([name, value]) => (state.relationships[name] || 0) >= value)) return false;
+      return true;
+    });
+  }
+  function pickRandomEvent() {
+    const available = eligibleRandomEvents();
+    if (!available.length) return null;
     const event = available[Math.floor(Math.random() * available.length)];
     state.randomEventHistory[event.id] = state.day;
+    return event;
+  }
+  function maybeRandomEvent() {
+    if (state.currentScene || state.randomEventToday || state.minutes < 10 * 60 || state.completed) return;
+    if (Math.random() > 0.34) return;
+    const event = pickRandomEvent();
+    if (!event) return;
     showScene(event, true);
     addLog("Случайное событие: " + event.title + ".");
   }
@@ -476,12 +492,10 @@
     }
     state.storyBeatsToday = (state.storyBeatsToday || 0) + 1;
     state.minutes = Math.min(21 * 60, state.minutes + 90);
-    const availableEvent = state.day % 3 === 0 && !state.randomEventToday
-      ? STORY.randomEvents.find(item => !state.randomEventHistory[item.id] || state.day - state.randomEventHistory[item.id] >= 4)
-      : null;
+    const availableEvent = !state.randomEventToday && Math.random() < 0.52 ? pickRandomEvent() : null;
     if (availableEvent) {
-      state.randomEventHistory[availableEvent.id] = state.day;
       showScene(availableEvent, true);
+      addLog("Случайное событие: " + availableEvent.title + ".");
     } else {
       createAmbientScene();
     }

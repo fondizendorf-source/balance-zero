@@ -52,6 +52,10 @@ for (const day of [1, 2, 3, 4, 8, 11, 18, 25, 32, 39, 40]) {
   assert.ok(story.mandatoryScenes.some(scene => scene.day === day), `Missing mandatory scene on day ${day}`);
 }
 assert.ok(story.randomEvents.length >= 5, "Random events should be available");
+assert.ok(story.randomEvents.length >= 15, "The expanded story should contain at least fifteen random encounters");
+assert.ok(story.randomEvents.some(event => event.requiresFlag === "sharedRainWalk"), "Past choices must unlock delayed follow-up events");
+assert.ok(story.randomEvents.some(event => event.requiresRelationship && event.requiresRelationship.sasha >= 1), "Relationships must affect which random events can appear");
+assert.ok(story.randomEvents.every(event => event.choices && event.choices.length >= 2 && event.choices.every(choice => choice.effects)), "Every random event choice must carry persistent effects");
 assert.ok(story.messages.length >= 3, "The phone should have several story messages");
 assert.ok(!/депресс|биполяр|генерализованн|\bГТР\b/i.test(storySource), "The game story must not name medical diagnoses");
 
