@@ -312,6 +312,105 @@
         { label: "Вернуться к своим делам", note: "Без затрат времени", effects: {}, result: "Марк открыл список дел и выбрал, что делать дальше." }
       ]
     }
+
+    ,
+    {
+      id: "sasha-rain", type: "СЛУЧАЙНОЕ СОБЫТИЕ", title: "Зонт на двоих",
+      requiresRelationship: { sasha: 1 },
+      text: "На улице начинается дождь. Саша неожиданно оказывается рядом с остановкой и машет Марку рукой. У него один зонт на двоих.",
+      choices: [
+        { label: "Пойти вместе до кафе", note: "25 минут · −120 ₽", effects: { minutes: 25, money: -120, relationship: { sasha: 2 }, flag: "sharedRainWalk" }, result: "Они добрались до кафе промокшими, но разговор получился удивительно лёгким. Саша запомнил эту встречу." },
+        { label: "Поблагодарить и поехать домой", note: "Без затрат", effects: { relationship: { sasha: -1 }, flag: "declinedRainWalk" }, result: "Саша пожал плечами и пожелал хорошего вечера. В переписке позже появилось короткое: «В другой раз»." }
+      ]
+    },
+    {
+      id: "sasha-followup-rain", type: "СЛУЧАЙНОЕ СОБЫТИЕ", title: "Фотография после дождя",
+      requiresFlag: "sharedRainWalk",
+      text: "Через пару дней Саша присылает фотографию мокрой улицы: «Кажется, тот дождь был не таким уж плохим».",
+      choices: [
+        { label: "Предложить повторить прогулку", note: "5 минут", effects: { relationship: { sasha: 2 }, flag: "sashaSecondWalk" }, result: "Саша отвечает почти сразу. Теперь он сам предлагает выбрать день." },
+        { label: "Ответить короткой шуткой", note: "2 минуты", effects: { relationship: { sasha: 1 }, flag: "sashaRainJoke" }, result: "Переписка остаётся лёгкой. Саша присылает ещё одну фотографию." }
+      ]
+    },
+    {
+      id: "irina-extra-shift", type: "СЛУЧАЙНОЕ СОБЫТИЕ", title: "Неожиданная просьба",
+      requiresRelationship: { irina: 1 },
+      text: "Ирина пишет, что коллега заболел. Она спрашивает, сможет ли Марк подменить его на короткой смене в другой день.",
+      choices: [
+        { label: "Согласиться, если заранее уточнят время", note: "+600 ₽ · −10 энергии", effects: { money: 600, energy: -10, relationship: { irina: 2 }, flag: "coveredExtraShift" }, result: "Ирина благодарит за готовность помочь и обещает прислать точное расписание. Она стала чаще доверять Марку." },
+        { label: "Честно сказать, что график уже заполнен", note: "Без затрат", effects: { relationship: { irina: 1 }, flag: "declinedExtraShift" }, result: "Ирина отвечает, что понимает. За прямой ответ она благодарит отдельно." }
+      ]
+    },
+    {
+      id: "irina-trust-followup", type: "СЛУЧАЙНОЕ СОБЫТИЕ", title: "Тебе доверяют",
+      requiresFlag: "coveredExtraShift",
+      text: "Ирина присылает Марку сообщение: после подмены коллеги она хочет поручить ему небольшой самостоятельный участок работы.",
+      choices: [
+        { label: "Взять задачу и согласовать этапы", note: "20 минут · −3 энергии", effects: { minutes: 20, energy: -3, relationship: { irina: 2 }, flag: "acceptedTrustedTask" }, result: "Ирина прислала план и отметила, что Марк умеет держать слово." },
+        { label: "Попросить вернуться к этому позже", note: "Без затрат", effects: { relationship: { irina: 0 }, flag: "postponedTrustedTask" }, result: "Ирина оставила предложение открытым, но пока передала задачу другому коллеге." }
+      ]
+    },
+    {
+      id: "neighbor-package", type: "СЛУЧАЙНОЕ СОБЫТИЕ", title: "Посылка не по адресу",
+      text: "Сосед снизу стучит в дверь: курьер оставил у Марка чужую посылку. На наклейке знакомая фамилия.",
+      choices: [
+        { label: "Отнести посылку соседу", note: "10 минут", effects: { minutes: 10, relationship: { neighbor: 2 }, flag: "returnedPackage" }, result: "Сосед искренне благодарит. Через день на ручке двери появляется пакет с домашним печеньем." },
+        { label: "Написать соседу и договориться позже", note: "2 минуты", effects: { minutes: 2, relationship: { neighbor: 1 }, flag: "packageMessage" }, result: "Сосед отвечает, что заберёт посылку вечером." }
+      ]
+    },
+    {
+      id: "neighbor-thanks", type: "СЛУЧАЙНОЕ СОБЫТИЕ", title: "Пакет у двери",
+      requiresFlag: "returnedPackage",
+      text: "У двери стоит небольшой пакет. Сосед оставил записку: «Спасибо, что выручил тогда».",
+      choices: [
+        { label: "Зайти поблагодарить", note: "5 минут", effects: { minutes: 5, relationship: { neighbor: 1 }, flag: "neighborThanked" }, result: "Вы перекинулись парой слов. Теперь лестничная площадка кажется чуть менее чужой." },
+        { label: "Оставить записку в ответ", note: "2 минуты", effects: { minutes: 2, flag: "neighborNote" }, result: "Марк оставил короткое «Спасибо!» на двери соседа." }
+      ]
+    },
+    {
+      id: "lost-wallet", type: "СЛУЧАЙНОЕ СОБЫТИЕ", title: "На скамейке",
+      text: "На скамейке возле остановки лежит кошелёк. Внутри — документы и номер телефона на небольшой карточке.",
+      choices: [
+        { label: "Позвонить владельцу", note: "10 минут", effects: { minutes: 10, relationship: { neighbor: 1 }, flag: "returnedWallet" }, result: "Владелец приезжает за кошельком и благодарит Марка. Вечером приходит сообщение с благодарностью." },
+        { label: "Передать находку сотруднику рядом", note: "5 минут", effects: { minutes: 5, flag: "walletHandedOver" }, result: "Кошелёк передан ответственному сотруднику. Марк не стал вмешиваться в чужие дела." }
+      ]
+    },
+    {
+      id: "book-club", type: "СЛУЧАЙНОЕ СОБЫТИЕ", title: "Знакомая обложка",
+      requiresFlag: "foundBook",
+      text: "В кафе Марк замечает человека с такой же книгой, которую недавно нашёл у магазина. Тот улыбается и спрашивает, понравились ли рассказы.",
+      choices: [
+        { label: "Поделиться впечатлением", note: "15 минут", effects: { minutes: 15, relationship: { sasha: 1 }, flag: "bookConversation" }, result: "Разговор неожиданно затягивается. Марк узнаёт о маленьком книжном клубе неподалёку." },
+        { label: "Вежливо попрощаться", note: "Без затрат", effects: { flag: "bookConversationSkipped" }, result: "Марк улыбается и возвращается к своим делам. Возможно, ещё встретятся." }
+      ]
+    },
+    {
+      id: "family-memory", type: "СЛУЧАЙНОЕ СОБЫТИЕ", title: "Старый снимок",
+      requiresRelationship: { family: 1 },
+      text: "Мама присылает старую фотографию: Марк, Саша и она на летней прогулке. «Нашла случайно. Помнишь этот день?»",
+      choices: [
+        { label: "Позвонить и вспомнить подробности", note: "15 минут", effects: { minutes: 15, relationship: { family: 2 }, flag: "sharedFamilyMemory" }, result: "Они долго вспоминают смешные детали. Мама говорит, что давно хотела поговорить именно об этом." },
+        { label: "Ответить фотографией из телефона", note: "5 минут", effects: { minutes: 5, relationship: { family: 1 }, flag: "sentOldPhoto" }, result: "Мама присылает несколько сердечных сообщений и обещает поискать ещё снимки." }
+      ]
+    },
+    {
+      id: "missed-promise", type: "СЛУЧАЙНОЕ СОБЫТИЕ", title: "Ты обещал",
+      requiresFlag: "sashaAccepted",
+      excludesFlag: "metSasha",
+      text: "Саша пишет, что освободил вечер, о котором вы договаривались. Он не давит, но спрашивает, всё ли в силе.",
+      choices: [
+        { label: "Объяснить ситуацию и предложить новую дату", note: "5 минут", effects: { minutes: 5, relationship: { sasha: 1 }, flag: "rescheduledSashaMeet" }, result: "Саша соглашается перенести встречу. Он ценит, что Марк предупредил заранее." },
+        { label: "Не отвечать пока", note: "Без затрат", effects: { relationship: { sasha: -2 }, flag: "ignoredSashaPromise" }, result: "Вечер проходит тихо. На следующий день Саша отвечает уже заметно короче." }
+      ]
+    },
+    {
+      id: "quiet-opportunity", type: "СЛУЧАЙНОЕ СОБЫТИЕ", title: "Свободное место",
+      text: "На доске объявлений в кофейне висит приглашение на бесплатную городскую лекцию. Начало через час.",
+      choices: [
+        { label: "Зайти ненадолго", note: "45 минут · −4 энергии", effects: { minutes: 45, energy: -4, relationship: { sasha: 1 }, flag: "attendedLecture" }, result: "Марк услышал несколько интересных мыслей и познакомился с человеком, который тоже живёт неподалёку." },
+        { label: "Сфотографировать объявление", note: "1 минута", effects: { minutes: 1, flag: "savedLectureInvite" }, result: "Приглашение осталось в телефоне. Можно вернуться к нему в другой раз." }
+      ]
+    }
   ];
 
   const messages = [
