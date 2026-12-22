@@ -57,3 +57,9 @@ assert.ok(!/депресс|биполяр|генерализованн|\bГТР\
 
 console.log("Web prototype smoke test passed.");
 console.log(`Checked ${referencedIds.size} interface IDs, ${story.mandatoryScenes.length} story scenes, ${story.randomEvents.length} random events and ${story.messages.length} messages.`);
+
+assert.match(html, /id="scene-overlay"/, "Scene must contain an overlay layer for in-world dialogue");
+assert.ok(core.includes('phoneSceneIds = ["message-3", "day-five-5", "chapter-three-18"]'), "Phone messages must render as an open chat");
+assert.ok(core.includes("scene-subtitle"), "Face-to-face dialogue must use a compact subtitle");
+assert.ok(styles.includes(".phone-chat-window"), "Phone chat must have a dedicated messenger layout");
+assert.ok(styles.includes(".scene-subtitle"), "Character dialogue must not use a large text panel");
