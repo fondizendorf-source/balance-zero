@@ -24,9 +24,9 @@ assert.match(styles, /\.scene-artwork/);
 assert.ok(styles.includes("https://img.itch.zone/aW1nLzMxMDE5NTg3"), "Scene art must load from the credited asset source");
 assert.ok(styles.includes('background-position:100% 0%'), "City scene must use its own artwork crop");
 assert.ok(styles.includes('.hotspot,.room-note{display:none!important}'), "Old room controls must not appear in visual-novel mode");
-assert.ok(html.includes('style.css?v=20261221-visual2'), "Stylesheet must be cache-busted");
-assert.ok(html.includes('js/story.js?v=20261221-visual2'), "Story data must be cache-busted");
-assert.ok(html.includes('js/novel.js?v=20261221-visual2'), "Game renderer must be cache-busted");
+assert.ok(html.includes('style.css?v=20261222-dialogue'), "Stylesheet must be cache-busted");
+assert.ok(html.includes('js/story.js?v=20261222-dialogue'), "Story data must be cache-busted");
+assert.ok(html.includes('js/novel.js?v=20261222-dialogue'), "Game renderer must be cache-busted");
 assert.match(core, /sceneArtwork\.dataset\.scene/);
 
 const htmlIds = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]));
@@ -57,3 +57,9 @@ assert.ok(!/депресс|биполяр|генерализованн|\bГТР\
 
 console.log("Web prototype smoke test passed.");
 console.log(`Checked ${referencedIds.size} interface IDs, ${story.mandatoryScenes.length} story scenes, ${story.randomEvents.length} random events and ${story.messages.length} messages.`);
+
+assert.match(html, /id="scene-overlay"/, "Scene must contain an overlay layer for in-world dialogue");
+assert.ok(core.includes('phoneSceneIds = ["message-3", "day-five-5", "chapter-three-18"]'), "Phone messages must render as an open chat");
+assert.ok(core.includes("scene-subtitle"), "Face-to-face dialogue must use a compact subtitle");
+assert.ok(styles.includes(".phone-chat-window"), "Phone chat must have a dedicated messenger layout");
+assert.ok(styles.includes(".scene-subtitle"), "Character dialogue must not use a large text panel");
