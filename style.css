@@ -675,3 +675,55 @@ body{
   .story-choice{max-width:100%;min-height:54px}
 }
 @media(prefers-reduced-motion:reduce){.scene-artwork{transition:none}}
+
+/* DIALOGUE AS PART OF THE SCENE — keep the artwork visible. */
+.scene-overlay{position:absolute;inset:0;z-index:6;pointer-events:none}
+.scene-overlay:empty{display:none}
+.scene-subtitle{
+  position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);
+  width:min(680px,82%);padding:10px 16px 11px;
+  color:#f6f0e5;background:linear-gradient(100deg,#101827e8,#182235e8);
+  border:1px solid #d5b17b99;border-left:3px solid #e8c48b;
+  box-shadow:0 7px 24px #0206117a;backdrop-filter:blur(7px);
+  text-align:left;
+}
+.scene-subtitle span{display:block;margin-bottom:3px;color:#edc98e;font:9px 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
+.scene-subtitle p{margin:0;font-size:clamp(12px,1.3vw,15px);line-height:1.45}
+.phone-chat-window{
+  position:absolute;right:3.5%;bottom:4%;width:min(310px,43%);
+  max-height:72%;display:flex;flex-direction:column;overflow:hidden;
+  color:#edf3f7;background:#111b27ed;border:1px solid #d2dbe766;
+  border-radius:17px;box-shadow:0 16px 44px #0009;backdrop-filter:blur(12px);
+  pointer-events:none;
+}
+.phone-chat-top{display:flex;align-items:center;gap:9px;padding:10px 12px;background:#202d3beF;border-bottom:1px solid #ffffff16}
+.phone-chat-back{font-size:25px;line-height:1;color:#e5c28a}
+.phone-chat-avatar{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#c59b6d;color:#172131;font-weight:800}
+.phone-chat-contact{font-size:12px;font-weight:700}
+.phone-chat-contact small{display:block;margin-top:2px;color:#9eb8a9;font-size:9px;font-weight:400}
+.phone-chat-dots{margin-left:auto;color:#c5cfda;letter-spacing:2px}
+.phone-chat-messages{display:flex;flex-direction:column;gap:8px;padding:12px;overflow:auto}
+.phone-bubble{max-width:88%;padding:8px 10px;border-radius:12px;font-size:11px;line-height:1.45;box-shadow:0 2px 6px #0003}
+.phone-bubble.is-theirs{align-self:flex-start;background:#2b3a4b;border-bottom-left-radius:3px}
+.phone-bubble.is-own{align-self:flex-end;background:#516d65;border-bottom-right-radius:3px}
+.phone-chat-compose{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;margin:0 9px 9px;border:1px solid #ffffff24;border-radius:16px;color:#9caabb;font-size:10px}
+.phone-chat-compose b{color:#e8c48b}
+.narrative-card.is-scene-dialogue{padding:0;margin-top:9px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.narrative-card.is-scene-dialogue .narrative-label{display:none}
+.narrative-card.is-scene-dialogue h2,.narrative-card.is-scene-dialogue>p{display:none}
+.narrative-card.is-scene-dialogue .story-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0}
+.narrative-card.is-scene-dialogue .story-choice{flex:1 1 190px;max-width:320px;min-height:44px;padding:9px 12px;text-align:left;background:#172233ed}
+.narrative-card.is-scene-dialogue .story-choice small{display:none}
+@media(max-width:760px){
+ .scene-subtitle{width:92%;bottom:2.5%;padding:8px 10px}
+ .scene-subtitle p{font-size:11px;line-height:1.38}
+ .scene-subtitle span{font-size:8px}
+ .phone-chat-window{right:3%;bottom:3%;width:min(270px,72%);max-height:68%;border-radius:14px}
+ .phone-chat-top{padding:7px 9px}
+ .phone-chat-messages{padding:9px;gap:6px}
+ .phone-bubble{font-size:10px;padding:7px 9px}
+ .phone-chat-compose{margin:0 7px 7px;padding:7px 9px}
+ .narrative-card.is-scene-dialogue{margin-top:7px}
+ .narrative-card.is-scene-dialogue .story-choices{display:grid;grid-template-columns:1fr;gap:6px}
+ .narrative-card.is-scene-dialogue .story-choice{max-width:none;min-height:40px;padding:8px 11px}
+}
