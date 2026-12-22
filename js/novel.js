@@ -514,11 +514,27 @@
       }
       const dialogueHost = $("scene-dialogue");
       const dialogueLines = scene.dialogue || [];
+      const phoneSceneIds = ["message-3", "day-five-5", "chapter-three-18"];
+      const isPhoneChat = phoneSceneIds.includes(scene.id);
+      const sceneHost = $("room-scene");
+      if (sceneHost) {
+        sceneHost.classList.toggle("is-phone-chat", isPhoneChat);
+        sceneHost.classList.toggle("is-character-conversation", dialogueLines.length > 1 && !isPhoneChat);
+      }
+      const overlayHost = $("scene-overlay");
+      if (overlayHost) {
+        if (isPhoneChat && dialogueLines.length) {
+          overlayHost.innerHTML = '<div class="phone-chat-window"><div class="phone-chat-top"><span class="phone-chat-back">‹</span><span class="phone-chat-avatar">' + escapeHTML((dialogueLines[0].speaker || "Собеседник").slice(0,1)) + '</span><span class="phone-chat-contact">' + escapeHTML(dialogueLines[0].speaker || "Собеседник") + '<small>в сети</small></span><span class="phone-chat-dots">•••</span></div><div class="phone-chat-messages">' + dialogueLines.map((line,index) => '<div class="phone-bubble ' + (index % 2 ? "is-own" : "is-theirs") + '">' + escapeHTML(line.text || "") + '</div>').join("") + '</div><div class="phone-chat-compose"><span>Сообщение…</span><b>➤</b></div></div>';
+        } else if (dialogueLines.length) {
+          const line = dialogueLines[dialogueLines.length - 1];
+          overlayHost.innerHTML = '<div class="scene-subtitle"><span>' + escapeHTML(line.speaker || "Персонаж") + '</span><p>' + escapeHTML(line.text || "") + '</p></div>';
+        } else {
+          overlayHost.innerHTML = "";
+        }
+      }
       if (dialogueHost) {
-        dialogueHost.innerHTML = dialogueLines.map((line, index) =>
-          '<article class="dialogue-line" style="--line-index:' + index + '"><img class="dialogue-portrait" src="' + escapeHTML(line.portrait || "assets/portrait-mark.svg") + '" alt=""><div class="dialogue-copy"><span>' + escapeHTML(line.speaker || "Персонаж") + '</span><p>' + escapeHTML(line.text || "") + '</p></div></article>'
-        ).join("");
-        dialogueHost.hidden = !dialogueLines.length;
+        dialogueHost.innerHTML = "";
+        dialogueHost.hidden = true;
       }
       const actorHost = $("scene-actors");
       if (actorHost) {
@@ -533,13 +549,16 @@
             cast.push({ sprite, speaker: line.speaker || "Персонаж" });
           }
         });
-        const visibleCast = cast.slice(0, 2);
+        const visibleCast = isPhoneChat ? [] : cast.slice(0, 2);
         actorHost.innerHTML = visibleCast.map((actor, index) =>
-          '<div class="scene-actor scene-actor--' + (visibleCast.length === 1 ? "center" : index === 0 ? "left" : "right") + (index === 0 ? " is-speaking" : "") + '" data-expression="' + escapeHTML(scene.mood || "neutral") + '" style="--actor-index:' + index + '"><img src="' + actor.sprite + '" alt=""><span>' + escapeHTML(actor.speaker) + '</span></div>'
+          '<div class="scene-actor scene-actor--' + (visibleCast.length === 1 ? "center" : index === 0 ? "left" : "right") + (index === dialogueLines.length - 1 ? " is-speaking" : "") + '" data-expression="' + escapeHTML(scene.mood || "neutral") + '" style="--actor-index:' + index + '"><img src="' + actor.sprite + '" alt=""><span>' + escapeHTML(actor.speaker) + '</span></div>'
         ).join("");
         actorHost.dataset.cast = visibleCast.map(actor => actor.sprite).join(" ");
         actorHost.classList.toggle("has-actors", visibleCast.length > 0);
       }
+      const titleNode = $("narrative-title"), textNode = $("narrative-text");
+      if (titleNode) titleNode.hidden = dialogueLines.length > 0;
+      if (textNode) textNode.hidden = dialogueLines.length > 0;
       choicesHost.innerHTML = (scene.choices || []).map((choice, index) =>
         '<button class="story-choice" type="button" data-story-choice="' + index + '"><strong>' + escapeHTML(choice.label) + '</strong><small>' + escapeHTML(choice.note || "Выбор Марка") + '</small></button>'
       ).join("");
@@ -553,6 +572,13 @@
       clock.textContent = fmtClock(state.minutes);
       const dialogueHost = $("scene-dialogue");
       if (dialogueHost) { dialogueHost.innerHTML = ""; dialogueHost.hidden = true; }
+      const overlayHost = $("scene-overlay");
+      if (overlayHost) overlayHost.innerHTML = "";
+      const sceneHost = $("room-scene");
+      if (sceneHost) { sceneHost.classList.remove("is-phone-chat", "is-character-conversation"); }
+      const titleNode = $("narrative-title"), textNode = $("narrative-text");
+      if (titleNode) titleNode.hidden = false;
+      if (textNode) textNode.hidden = false;
       const actorHost = $("scene-actors");
       if (actorHost) { actorHost.innerHTML = ""; actorHost.dataset.cast = ""; actorHost.classList.remove("has-actors"); }
       choicesHost.innerHTML = '<button class="continue-story-button" type="button" data-continue-story>Продолжить историю <span aria-hidden="true">→</span></button>';
