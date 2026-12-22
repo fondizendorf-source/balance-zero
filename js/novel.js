@@ -514,6 +514,8 @@
       }
       const dialogueHost = $("scene-dialogue");
       const dialogueLines = scene.dialogue || [];
+      const narrativeCard = $("narrative-card");
+      if (narrativeCard) narrativeCard.classList.toggle("is-scene-dialogue", dialogueLines.length > 0);
       const phoneSceneIds = ["message-3", "day-five-5", "chapter-three-18"];
       const isPhoneChat = phoneSceneIds.includes(scene.id);
       const sceneHost = $("room-scene");
@@ -579,6 +581,8 @@
       const titleNode = $("narrative-title"), textNode = $("narrative-text");
       if (titleNode) titleNode.hidden = false;
       if (textNode) textNode.hidden = false;
+      const narrativeCard = $("narrative-card");
+      if (narrativeCard) narrativeCard.classList.remove("is-scene-dialogue");
       const actorHost = $("scene-actors");
       if (actorHost) { actorHost.innerHTML = ""; actorHost.dataset.cast = ""; actorHost.classList.remove("has-actors"); }
       choicesHost.innerHTML = '<button class="continue-story-button" type="button" data-continue-story>Продолжить историю <span aria-hidden="true">→</span></button>';
